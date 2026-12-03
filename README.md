@@ -3,6 +3,7 @@
 Um board estilo Figma para ver todos os mockups de UI dos mods de Skyrim num lugar só.
 Cada tela é um HTML/CSS autocontido renderizado ao vivo num frame 1920×1080.
 
+- Cada mod é uma **página** com endereço próprio (`/guildmaster`, `/ui-overhaul`), como as pages do Figma.
 - **Arrastar** move o board. **Scroll** dá zoom no ponto do cursor (Shift + scroll move na horizontal).
 - **Clique** seleciona a tela e abre o painel com descrição, favorito, nota e ações.
 - **Dois cliques** liberam a tela para interagir (útil no protótipo). **Esc** sai.
@@ -18,7 +19,7 @@ Tudo fica em `public/screens/`. O app lê `public/screens/manifest.json` e monta
 1. Copie a pasta dos mockups (o HTML junto com o CSS, as fontes e os fundos que ele usa) para
    `public/screens/<mod>/<conjunto>/`. Exemplo: `public/screens/guild-mod/v3/`.
 2. Registre no `manifest.json`:
-   - Pasta nova de mod: adicione um item em `folders` com `id`, `name` e `description`.
+   - Página nova de mod: adicione um item em `folders` com `id`, `slug` (o endereço, ex.: `guildmaster` vira `/guildmaster`), `name` e `description`.
    - Conjunto novo (v3, protótipo, etc.): adicione em `sets` da pasta `{ "id": "v3", "name": "Mockups v3", "path": "guild-mod/v3/" }`.
    - Cada tela: adicione em `screens`:
 

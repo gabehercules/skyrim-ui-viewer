@@ -3,9 +3,12 @@ import { Board, type BoardHandle } from './Board'
 import { boundsOf, groupTopics, frameId, layoutBoard, SCREENS_BASE } from './layout'
 import { useUserData } from './store'
 import { exportFramePng } from './exportPng'
-import type { Camera, Manifest } from './types'
+import type { Camera, FolderDef, Manifest } from './types'
 
 const INSPECTOR_W = 320
+
+const slugOf = (f: FolderDef) => f.slug ?? f.id
+const pathSlug = () => decodeURIComponent(location.pathname.replace(/^\/+|\/+$/g, ''))
 
 export default function App() {
   const [manifest, setManifest] = useState<Manifest | null>(null)
@@ -13,14 +16,38 @@ export default function App() {
   const { data, toggleFavorite, setNote, replaceAll } = useUserData()
   const [onlyFav, setOnlyFav] = useState(false)
   const [query, setQuery] = useState('')
-  const [hidden, setHidden] = useState<Record<string, boolean>>({})
-  const [collapsed, setCollapsed] = useState<Record<string, boolean>>({})
+  const [route, setRoute] = useState(pathSlug)
   const [selectedId, setSelectedId] = useState<string | null>(null)
   const [interactiveId, setInteractiveId] = useState<string | null>(null)
   const [zoom, setZoom] = useState(0.1)
   const [busy, setBusy] = useState<string | null>(null)
   const board = useRef<BoardHandle>(null)
-  const didInitialFit = useRef(false)
+  const fittedPage = useRef<string | null>(null)
+  const didInitialFit = { current: fittedPage.current !== null }
+
+  useEffect(() => {
+    const onPop = () => setRoute(pathSlug())
+    window.addEventListener('popstate', onPop)
+    return () => window.removeEventListener('popstate', onPop)
+  }, [])
+
+  const page = manifest ? manifest.folders.find((f) => slugOf(f) === route) ?? manifest.folders[0] : null
+  // Endereço desconhecido ou raiz: vai para a primeira página.
+  useEffect(() => {
+    if (page && slugOf(page) !== route) {
+      history.replaceState(null, '', '/' + slugOf(page) + location.hash)
+      setRoute(slugOf(page))
+    }
+  }, [page, route])
+
+  const goPage = (f: FolderDef) => {
+    if (slugOf(f) === route) return
+    setSelectedId(null)
+    setInteractiveId(null)
+    setQuery('')
+    history.pushState(null, '', '/' + slugOf(f))
+    setRoute(slugOf(f))
+  }
 
   useEffect(() => {
     fetch(SCREENS_BASE + 'manifest.json', { cache: 'no-cache' })
@@ -42,11 +69,10 @@ export default function App() {
   )
 
   const visibleManifest = useMemo<Manifest | null>(() => {
-    if (!manifest) return null
+    if (!manifest || !page) return null
     return {
       ...manifest,
-      folders: manifest.folders
-        .filter((f) => !hidden[f.id])
+      folders: [page]
         .map((f) => ({
           ...f,
           screens: f.screens.filter((s) => {
@@ -59,7 +85,7 @@ export default function App() {
           }),
         })),
     }
-  }, [manifest, hidden, q, data.notes])
+  }, [manifest, page, q, data.notes])
 
   const layout = useMemo(
     () => (visibleManifest ? layoutBoard(visibleManifest, include) : { frames: [], labels: [], folderRects: new Map() }),
@@ -87,20 +113,20 @@ export default function App() {
 
   // Primeira abertura: abre a tela do link (#tela=...) ou mostra tudo.
   useEffect(() => {
-    if (didInitialFit.current || layout.frames.length === 0) return
-    didInitialFit.current = true
+    if (!page || fittedPage.current === page.id || layout.frames.length === 0) return
+    fittedPage.current = page.id
     const fromHash = decodeURIComponent(location.hash.replace(/^#tela=/, ''))
     if (fromHash && frameById.has(fromHash)) {
       setSelectedId(fromHash)
       const f = frameById.get(fromHash)!
       board.current?.fit({ x: f.x, y: f.y - 40, w: f.w, h: f.h + 40 }, { animate: false, rightPad: INSPECTOR_W })
     } else fitAll(false)
-  }, [layout.frames.length, frameById, fitAll])
+  }, [page, layout.frames.length, frameById, fitAll])
 
   useEffect(() => {
-    if (!didInitialFit.current) return
+    if (fittedPage.current === null) return
     const h = selectedId ? '#tela=' + encodeURIComponent(selectedId) : ' '
-    history.replaceState(null, '', h === ' ' ? location.pathname : h)
+    history.replaceState(null, '', location.pathname + (h === ' ' ? '' : h))
   }, [selectedId])
 
   // Ao mudar filtros, reenquadra o que sobrou no board.
@@ -110,7 +136,7 @@ export default function App() {
     if (!didInitialFit.current) return
     const t = window.setTimeout(() => fitAllRef.current(), 30)
     return () => window.clearTimeout(t)
-  }, [onlyFav, hidden, q])
+  }, [onlyFav, q])
 
   // Atalhos
   useEffect(() => {
@@ -186,7 +212,7 @@ export default function App() {
   if (error) return <div className="fatal">Não consegui carregar a lista de telas. {error}</div>
   if (!manifest) return <div className="fatal">Carregando…</div>
 
-  const favCount = Object.keys(data.favorites).length
+  const favCount = page ? Object.keys(data.favorites).filter((id) => id.startsWith(page.id + '/')).length : 0
 
   return (
     <div className={`app ${selected ? 'has-insp' : ''}`}>
@@ -205,67 +231,47 @@ export default function App() {
             Só favoritas <span className="count">{favCount}</span>
           </label>
         </div>
+        <nav className="pages">
+          <div className="pages-head">Páginas</div>
+          {manifest.folders.map((f) => (
+            <a
+              key={f.id}
+              href={'/' + slugOf(f)}
+              className={`page-link ${f.id === page?.id ? 'is-on' : ''}`}
+              onClick={(e) => {
+                e.preventDefault()
+                goPage(f)
+              }}
+            >
+              <span>{f.name}</span>
+              <small>{f.screens.length}</small>
+            </a>
+          ))}
+        </nav>
         <nav className="tree">
-          {manifest.folders.map((folder) => {
-            const isHidden = hidden[folder.id]
-            const isCollapsed = collapsed[folder.id]
-            return (
-              <section key={folder.id} className={`tree-folder ${isHidden ? 'is-hidden' : ''}`}>
-                <div className="tree-folder-head">
-                  <button className="caret" onClick={() => setCollapsed((c) => ({ ...c, [folder.id]: !c[folder.id] }))}>
-                    {isCollapsed ? '▸' : '▾'}
-                  </button>
-                  <button
-                    className="tree-folder-name"
-                    onClick={() => {
-                      const r = layout.folderRects.get(folder.id)
-                      if (r) board.current?.fit(r, { leftPad: 220 })
-                    }}
-                    title="Mostrar a pasta inteira"
-                  >
-                    {folder.name}
-                  </button>
-                  <button
-                    className="eye"
-                    title={isHidden ? 'Mostrar no board' : 'Esconder do board'}
-                    onClick={() => setHidden((h) => ({ ...h, [folder.id]: !h[folder.id] }))}
-                  >
-                    {isHidden ? '◌' : '●'}
-                  </button>
-                </div>
-                {!isCollapsed &&
-                  groupTopics(folder).map((t) => (
-                    <div key={t.topic} className="tree-topic">
-                      <div className="tree-topic-name">{t.topic}</div>
-                      {t.screens.map((s) => {
-                        const id = frameId(folder.id, s.set, s.file)
-                        const onBoard = frameById.has(id)
-                        const set = folder.sets.find((x) => x.id === s.set)
-                        return (
-                          <div
-                            key={id}
-                            className={`tree-item ${id === selectedId ? 'is-selected' : ''} ${onBoard ? '' : 'is-off'}`}
-                          >
-                            <button className="tree-item-main" disabled={!onBoard} onClick={() => focusFrame(id)}>
-                              <span className="set-badge">{set?.id}</span>
-                              <span className="tree-item-name">{s.variant ?? s.title ?? s.file}</span>
-                              {data.notes[id] && <i className="note-dot" title="Tem nota">✎</i>}
-                            </button>
-                            <button
-                              className={`fav ${data.favorites[id] ? 'is-on' : ''}`}
-                              onClick={() => toggleFavorite(id)}
-                              title="Favoritar"
-                            >
-                              {data.favorites[id] ? '★' : '☆'}
-                            </button>
-                          </div>
-                        )
-                      })}
+          {page &&
+            groupTopics(page).map((t) => (
+              <div key={t.topic} className="tree-topic">
+                <div className="tree-topic-name">{t.topic}</div>
+                {t.screens.map((s) => {
+                  const id = frameId(page.id, s.set, s.file)
+                  const onBoard = frameById.has(id)
+                  const set = page.sets.find((x) => x.id === s.set)
+                  return (
+                    <div key={id} className={`tree-item ${id === selectedId ? 'is-selected' : ''} ${onBoard ? '' : 'is-off'}`}>
+                      <button className="tree-item-main" disabled={!onBoard} onClick={() => focusFrame(id)}>
+                        <span className="set-badge">{set?.id}</span>
+                        <span className="tree-item-name">{s.variant ?? s.title ?? s.file}</span>
+                        {data.notes[id] && <i className="note-dot" title="Tem nota">✎</i>}
+                      </button>
+                      <button className={`fav ${data.favorites[id] ? 'is-on' : ''}`} onClick={() => toggleFavorite(id)} title="Favoritar">
+                        {data.favorites[id] ? '★' : '☆'}
+                      </button>
                     </div>
-                  ))}
-              </section>
-            )
-          })}
+                  )
+                })}
+              </div>
+            ))}
         </nav>
         <footer className="side-foot">
           <div className="hints">

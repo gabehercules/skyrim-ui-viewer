@@ -39,6 +39,12 @@ kbd { font: 11px/1 ui-monospace, monospace; background: var(--pn2); border: 1px 
 .search:focus { outline: none; border-color: var(--ac); }
 .toggle { display: flex; align-items: center; gap: 8px; color: var(--mu); cursor: pointer; user-select: none; }
 .toggle .count { margin-left: auto; font-size: 12px; background: var(--pn2); border-radius: 10px; padding: 0 7px; }
+.pages { padding: 10px 8px; border-bottom: 1px solid var(--bd); display: grid; gap: 2px; }
+.pages-head { font-size: 11.5px; text-transform: uppercase; letter-spacing: .08em; color: var(--mu); padding: 0 8px 6px; }
+.page-link { display: flex; align-items: center; gap: 8px; padding: 6px 10px; border-radius: 6px; color: var(--tx); text-decoration: none; }
+.page-link:hover { background: var(--pn2); }
+.page-link.is-on { background: #23262d; box-shadow: inset 2px 0 0 var(--ac); color: var(--ac2); font-weight: 600; }
+.page-link small { margin-left: auto; color: var(--mu); font-weight: normal; }
 .tree { flex: 1; overflow: auto; padding: 6px 0 12px; }
 .tree-folder { padding: 4px 0; }
 .tree-folder.is-hidden .tree-topic { opacity: .4; }
@@ -48,7 +54,7 @@ kbd { font: 11px/1 ui-monospace, monospace; background: var(--pn2); border: 1px 
 .tree-folder-name { font-weight: 600; flex: 1; text-align: left; }
 .tree-folder-name:hover { color: var(--ac2); }
 .tree-folder-head .eye { color: var(--mu); font-size: 11px; }
-.tree-topic { padding: 2px 0 4px 30px; }
+.tree-topic { padding: 2px 0 4px 16px; }
 .tree-topic-name { font-size: 11.5px; text-transform: uppercase; letter-spacing: .08em; color: var(--mu); padding: 8px 8px 3px 0; }
 .tree-item { display: flex; align-items: center; border-radius: 6px; margin-right: 8px; }
 .tree-item:hover { background: var(--pn2); }
@@ -84,8 +90,8 @@ kbd { font: 11px/1 ui-monospace, monospace; background: var(--pn2); border: 1px 
 .board-label-inner { position: absolute; left: 0; bottom: 0; transform: scale(var(--inv)); transform-origin: 0 100%; white-space: nowrap; pointer-events: none; }
 .board-label--folder .board-label-inner span { font: 600 26px/1.1 Georgia, 'Times New Roman', serif; color: var(--ac2); letter-spacing: .01em; }
 .board-label--folder .board-label-inner small { display: block; color: var(--mu); font-size: 13px; margin-top: 4px; }
-.board-label--folder .board-label-inner { transform: scale(var(--inv)) translateY(-36px); }
-.board-label--topic .board-label-inner { bottom: auto; top: 0; left: auto; right: 0; transform-origin: 100% 0; text-align: right; }
+.board-label--folder .board-label-inner { transform: scale(var(--lab)) translateY(-36px); }
+.board-label--topic .board-label-inner { bottom: auto; top: 0; left: auto; right: 0; transform: scale(var(--lab2)); transform-origin: 100% 0; text-align: right; }
 .board-label--topic .board-label-inner span { font-size: 13px; font-weight: 600; text-transform: uppercase; letter-spacing: .1em; color: #b9b4aa; }
 .board.is-far .frame-title { display: none; }
 

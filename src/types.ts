@@ -17,6 +17,8 @@ export interface SetDef {
 
 export interface FolderDef {
   id: string
+  /** Rota da página (ex.: "guildmaster" vira /guildmaster). Padrão: id. */
+  slug?: string
   name: string
   description?: string
   sets: SetDef[]

@@ -172,6 +172,9 @@ export function Board({ ref, frames, labels, selectedId, interactiveId, favorite
     transform: `translate(${cam.x}px, ${cam.y}px) scale(${cam.z})`,
     '--z': cam.z,
     '--inv': 1 / cam.z,
+    // Títulos de pasta: tamanho fixo na tela até 8% de zoom; abaixo disso diminuem junto com o board.
+    '--lab': Math.min(1 / cam.z, 1 / 0.08),
+    '--lab2': Math.min(1 / cam.z, 1 / 0.04),
   } as React.CSSProperties
 
   return (
