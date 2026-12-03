@@ -1,0 +1,65 @@
+@import url(fonts/all.css);
+/* ============ TOKENS POR TEMA (o que um Theme Pack define) ============ */
+.theme-ceu{
+  --f-disp:Cinzel,serif;--f-body:Jost,sans-serif;--disp-case:uppercase;--disp-track:.09em;--disp-w:500;
+  --tx:#e8e5de;--mu:#9b978f;--dim:#6b6862;--ac:#c8a868;--ac-ink:#16120a;
+  --ln:rgba(232,229,222,.16);--ln2:rgba(232,229,222,.32);
+  --pn:rgba(9,9,11,.8);--hl:linear-gradient(90deg,rgba(232,229,222,.16),rgba(232,229,222,.04) 70%,transparent);--hl-bar:#e8e5de;
+  --veil:linear-gradient(90deg,rgba(5,5,6,.93) 0,rgba(5,5,6,.78) 26%,rgba(5,5,6,.6) 55%,rgba(5,5,6,.85) 100%);
+  --rad:0;--bar:linear-gradient(90deg,#9e9b94,#f1eee8);--lab-track:.24em;--orn:block;--keys-bg:rgba(5,5,6,.85);--body-size:17px;
+}
+
+/* Variações do mesmo visual limpo (o que um Theme Pack muda: opacidade, ornamento, cor de destaque) */
+.theme-opaco{--veil:radial-gradient(ellipse at 50% 30%,#15151a 0,#0a0a0c 55%,#060607 100%);--pn:#0d0d0f;--keys-bg:#08080a}
+.theme-limpo{--orn:none;--pn:rgba(9,9,11,.72);--veil:linear-gradient(90deg,rgba(5,5,6,.9) 0,rgba(5,5,6,.7) 30%,rgba(5,5,6,.5) 55%,rgba(5,5,6,.8) 100%)}
+.theme-limpo .fr{border-color:rgba(232,229,222,.1)}
+.theme-gelo{--ac:#9cc3d8;--ac-ink:#0b1418;--bar:linear-gradient(90deg,#6d8fa3,#dfeef5);--hl-bar:#cfe4ef}
+/* ============ BASE ============ */
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1920px;height:1080px;overflow:hidden}
+body{font-family:var(--f-body);font-size:var(--body-size);color:var(--tx);background:#060607;position:relative;-webkit-font-smoothing:antialiased}
+.bg{position:absolute;inset:0;background-size:cover;background-position:center}
+.veil{position:absolute;inset:0;background:var(--veil)}
+.L{position:absolute;inset:0}
+.disp{font-family:var(--f-disp);font-weight:var(--disp-w);text-transform:var(--disp-case);letter-spacing:var(--disp-track);line-height:1.05}
+.lab{font-family:var(--f-body);font-size:12.5px;text-transform:uppercase;letter-spacing:var(--lab-track);color:var(--mu);font-weight:500;display:flex;align-items:center;gap:8px}
+.lab::before{content:"";width:7px;height:7px;border:1px solid var(--mu);transform:rotate(45deg);flex:none;display:var(--orn)}
+.mu{color:var(--mu)}.dim{color:var(--dim)}.ac{color:var(--ac)}
+.num{font-variant-numeric:tabular-nums}
+.row{display:flex;align-items:center;gap:12px}.sp{flex:1}.col{display:flex;flex-direction:column}
+.kv{display:flex;justify-content:space-between;gap:16px;padding:6px 0;font-size:.92em}
+.kv span:first-child{color:var(--mu)}
+.rule{height:1px;background:linear-gradient(90deg,transparent,var(--ln2),transparent);margin:14px 0}
+.bar{height:7px;border:1px solid var(--ln2);background:rgba(0,0,0,.25);border-radius:var(--rad)}
+.bar>i{display:block;height:100%;background:var(--bar);border-radius:var(--rad)}
+/* painel com moldura (cantos e losangos só nos temas com ornamento) */
+.fr{position:relative;background:var(--pn);border:1px solid var(--ln);border-radius:var(--rad)}
+.fr .c{position:absolute;width:22px;height:22px;border-color:var(--ln2);border-style:solid;display:var(--orn)}
+.fr .c1{left:-7px;top:-7px;border-width:1px 0 0 1px}.fr .c2{right:-7px;top:-7px;border-width:1px 1px 0 0}
+.fr .c3{left:-7px;bottom:-7px;border-width:0 0 1px 1px}.fr .c4{right:-7px;bottom:-7px;border-width:0 1px 1px 0}
+.fr .dt,.fr .db{position:absolute;left:50%;width:11px;height:11px;border:1px solid var(--ln2);background:var(--pn);transform:translateX(-50%) rotate(45deg);display:var(--orn)}
+.fr .dt{top:-6px}.fr .db{bottom:-6px}
+/* itens de lista */
+.it{position:relative;padding:14px 18px;display:flex;align-items:center;gap:14px;border-radius:var(--rad)}
+.it.on{background:var(--hl)}
+.it.on::before{content:"";position:absolute;left:0;top:0;bottom:0;width:2px;background:var(--hl-bar)}
+.it .nm{font-family:var(--f-disp);font-weight:var(--disp-w);text-transform:var(--disp-case);letter-spacing:var(--disp-track)}
+/* abas */
+.tabs{position:absolute;top:34px;left:0;right:0;display:flex;justify-content:center;align-items:center;gap:44px;font-size:14px;letter-spacing:.24em;text-transform:uppercase;color:var(--mu);font-weight:500}
+.tabs .on{color:var(--tx);position:relative}
+.tabs .on::after{content:"";position:absolute;left:0;right:0;bottom:-10px;height:1px;background:var(--tx)}
+.k{border:1px solid var(--ln2);padding:1px 7px;font-size:11.5px;letter-spacing:.05em;color:var(--mu);border-radius:var(--rad)}
+/* rodapé de teclas */
+.keys{position:absolute;left:0;right:0;bottom:0;height:64px;display:flex;align-items:center;gap:30px;padding:0 44px;border-top:1px solid var(--ln);background:var(--keys-bg);font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:var(--mu)}
+.kb{display:inline-flex;align-items:center;gap:10px}
+.kb b{font-family:var(--f-body);font-weight:500;color:var(--tx);border:1px solid var(--ln2);padding:3px 8px;font-size:11.5px;letter-spacing:.06em;min-width:28px;text-align:center;border-radius:var(--rad)}
+.kb b.g{border-radius:50%;width:26px;height:26px;padding:0;display:inline-grid;place-items:center;min-width:0}
+/* botões e etiquetas */
+.btn{border:1px solid var(--ln2);padding:13px 18px;text-align:center;font-size:13.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--tx);border-radius:var(--rad)}
+.btn.pri{background:var(--ac);border-color:var(--ac);color:var(--ac-ink);font-weight:600}
+.tag{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;padding:3px 9px;border:1px solid var(--ln2);color:var(--mu);border-radius:var(--rad);white-space:nowrap}
+.tag.ac{border-color:var(--ac);color:var(--ac)}
+.dmd{display:inline-block;width:8px;height:8px;border:1px solid currentColor;transform:rotate(45deg)}.dmd.f{background:currentColor}
+/* nota de ideia (só nos mockups) */
+.idea{position:absolute;font-family:Inter,sans-serif;font-size:12px;letter-spacing:.06em;text-transform:uppercase;font-weight:700;color:#16120a;background:#e9c46a;padding:3px 8px;border-radius:4px}
+/* texto direto sobre o mundo (sem painel): no tema claro vira tinta clara */

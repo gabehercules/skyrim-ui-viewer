@@ -1,0 +1,33 @@
+<!doctype html><html lang="pt-br"><head><meta charset="utf-8"><link rel="stylesheet" href="ui.css"><link rel="stylesheet" href="menu.css"><style>.opt{display:grid;grid-template-columns:1fr 330px;gap:24px;align-items:center;padding:16px 0;border-bottom:1px solid var(--ln);font-size:16.5px}
+.opt .d{font-size:14px;color:var(--mu);margin-top:3px}
+.tog{width:52px;height:26px;border:1px solid var(--ln2);position:relative;justify-self:end}
+.tog i{position:absolute;top:3px;left:3px;width:18px;height:18px;background:var(--mu)}
+.tog.on{border-color:var(--ac)}.tog.on i{left:29px;background:var(--ac)}
+.sl{display:flex;align-items:center;gap:14px}.sl .bar{flex:1}
+.sel{border:1px solid var(--ln2);padding:9px 14px;display:flex;justify-content:space-between;font-size:15px}
+.ptabs{display:flex;gap:30px;font-size:13px;letter-spacing:.22em;text-transform:uppercase;color:var(--mu);margin-top:24px;border-bottom:1px solid var(--ln);padding-bottom:12px}
+.ptabs .on{color:var(--tx);position:relative}.ptabs .on::after{content:"";position:absolute;left:0;right:0;bottom:-13px;height:1px;background:var(--tx)}</style></head>
+<body class="theme-ceu theme-opaco"><div class="veil"></div><div class="L">
+<div data-top></div><nav class="tabs" data-tabs="Mods"></nav><div class="topline"></div>
+
+<div class="fr" style="position:absolute;left:64px;top:128px;width:500px;bottom:104px;padding:20px 0">
+ <div style="margin:0 22px 18px;padding:11px 16px;color:var(--mu);font-size:15px;border:1px solid var(--ln2)">⌕ Buscar mod ou opção</div>
+ <div class="lab" style="padding:0 22px 8px">37 mods com menu</div>
+ <div class="it on"><div class="col"><span class="nm" style="font-size:16px">GuildMaster</span><span class="sub">Menu da guilda · configurações</span></div><span class="sp"></span><span class="tag ac">Nativo</span></div><div class="it "><div class="col"><span class="nm" style="font-size:16px">Hearthfire extras</span><span class="sub">página de opções</span></div><span class="sp"></span><span class="tag ac">Nativo</span></div><div class="it "><div class="col"><span class="nm" style="font-size:16px">Immersive HUD</span><span class="sub">página de opções</span></div><span class="sp"></span><span class="tag ">MCM</span></div><div class="it "><div class="col"><span class="nm" style="font-size:16px">Photo Mode</span><span class="sub">abre o próprio menu</span></div><span class="sp"></span><span class="tag ">ImGui</span></div><div class="it "><div class="col"><span class="nm" style="font-size:16px">Community Shaders</span><span class="sub">abre o próprio menu</span></div><span class="sp"></span><span class="tag ">ImGui</span></div><div class="it "><div class="col"><span class="nm" style="font-size:16px">Horde</span><span class="sub">abre o próprio menu</span></div><span class="sp"></span><span class="tag ">Prisma</span></div><div class="it "><div class="col"><span class="nm" style="font-size:16px">Alternate Start</span><span class="sub">página de opções</span></div><span class="sp"></span><span class="tag ">MCM</span></div>
+</div>
+<div class="fr" style="position:absolute;left:600px;top:128px;right:64px;bottom:104px;padding:34px 40px">
+ <div class="row"><div class="lab">GuildMaster · versão 0.9</div><span class="sp"></span><div class="btn pri" style="width:320px;white-space:nowrap">Abrir menu da guilda</div></div>
+ <div class="disp" style="font-size:40px;margin-top:6px">GuildMaster</div>
+ <div class="ptabs"><span class="on">Geral</span><span>Missões</span><span>Membros</span><span>Avançado</span></div>
+ <div style="margin-top:8px">
+  <div class="opt"><div><div>Notificar relatórios no HUD</div><div class="d">Mostra um aviso quando um membro volta de missão.</div></div><div class="tog on"><i></i></div></div>
+  <div class="opt"><div><div>Mostrar a guilda na aba Sistema</div><div class="d">Entrada "Guilda" em Seus mods.</div></div><div class="tog on"><i></i></div></div>
+  <div class="opt"><div><div>Ouro por missão</div><div class="d">Multiplicador da recompensa das missões da guilda.</div></div><div class="sl"><div class="bar"><i style="width:50%"></i></div><span class="num" style="width:44px;text-align:right">1,5×</span></div></div>
+  <div class="opt"><div><div>Dificuldade das missões</div><div class="d">Ajusta o risco de um membro voltar ferido.</div></div><div class="sel"><span>Normal</span><span class="mu">‹ ›</span></div></div>
+  <div class="opt"><div><div>Interface</div><div class="d">Usar este menu ou o menu próprio do mod (SKSE Menu Framework).</div></div><div class="sel"><span>UI Remaster</span><span class="mu">‹ ›</span></div></div>
+ </div>
+</div>
+<span class="idea" style="left:600px;top:106px">Página gerada a partir de um JSON do mod</span>
+
+<div class="keys"><span class="kb"><b class="g">A</b>Alterar</span><span class="kb"><b class="g">X</b>Padrão</span><span class="kb"><b class="g">Y</b>Abrir menu do mod</span><span class="kb"><b>LB</b><b>RB</b>Abas</span><span class="kb"><b class="g">B</b>Voltar</span><span class="sp"></span><span>Start / Esc fecha · abre na última aba</span></div>
+</div><script src="menu.js"></script></body></html>

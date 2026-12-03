@@ -194,8 +194,13 @@
       "id": "ui-overhaul",
       "slug": "ui-overhaul",
       "name": "UI Overhaul",
-      "description": "Menu de pausa, Central de Mods e configurações de aparência (mockups v1.1).",
+      "description": "Menu unificado com todas as abas (v2) e os primeiros mockups do menu de pausa, Central de Mods e aparência (v1.1).",
       "sets": [
+        {
+          "id": "v2",
+          "name": "Menu unificado v2",
+          "path": "ui-overhaul/v2/"
+        },
         {
           "id": "v1",
           "name": "Mockups v1",
@@ -203,6 +208,62 @@
         }
       ],
       "screens": [
+        {
+          "topic": "Menu de pausa",
+          "set": "v2",
+          "file": "08-sistema.html",
+          "variant": "Aba Sistema (menu unificado)",
+          "description": "O antigo menu de pausa vira a aba Sistema: ações à esquerda, resumo da sessão no centro, mods e atalhos à direita. Sem grade de saves."
+        },
+        {
+          "topic": "Mapa",
+          "set": "v2",
+          "file": "01-mapa.html",
+          "variant": "Aba Mapa",
+          "description": "O mapa entra como aba. Filtros à esquerda (com marcadores de mods), detalhe do local à direita."
+        },
+        {
+          "topic": "Missões",
+          "set": "v2",
+          "file": "02-missoes.html",
+          "variant": "Aba Missões",
+          "description": "Lista agrupada e detalhe com objetivos. Mostrar no mapa troca de aba sem fechar o menu."
+        },
+        {
+          "topic": "Inventário",
+          "set": "v2",
+          "file": "03-inventario.html",
+          "variant": "Aba Inventário",
+          "description": "Categorias, tabela de itens e cartão com o modelo 3D e a comparação com o que está equipado."
+        },
+        {
+          "topic": "Magia",
+          "set": "v2",
+          "file": "04-magia.html",
+          "variant": "Aba Magia",
+          "description": "Magias, gritos e poderes na mesma aba, com a barra de magia e as almas de dragão."
+        },
+        {
+          "topic": "Habilidades",
+          "set": "v2",
+          "file": "05-habilidades.html",
+          "variant": "Aba Habilidades",
+          "description": "As 18 habilidades numa lista rápida. A constelação 3D do jogo fica a um botão."
+        },
+        {
+          "topic": "Personagem",
+          "set": "v2",
+          "file": "06-personagem.html",
+          "variant": "Aba Personagem",
+          "description": "Atributos, efeitos ativos e as estatísticas que importam (antes ficavam no Journal)."
+        },
+        {
+          "topic": "Central de Mods",
+          "set": "v2",
+          "file": "07-mods.html",
+          "variant": "Aba Mods (menu unificado)",
+          "description": "A Central de Mods vira aba. A página de opções do mod é gerada a partir de um JSON."
+        },
         {
           "topic": "Menu de pausa",
           "set": "v1",
