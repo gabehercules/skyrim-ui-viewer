@@ -1,0 +1,38 @@
+<!doctype html><html lang="pt-br"><head><meta charset="utf-8"><link rel="stylesheet" href="ui.css"><link rel="stylesheet" href="menu.css"><style>.veil{background:linear-gradient(180deg,rgba(6,6,7,.97) 0,rgba(6,6,7,.95) 86px,rgba(6,6,7,.55) 130px,rgba(6,6,7,0) 200px,rgba(6,6,7,0) 840px,rgba(6,6,7,.9) 1016px)!important}.under{position:absolute;inset:0;background:url(bg/mapa-chapado.jpg) center/cover}
+.pins{position:absolute;inset:0}
+.pin{position:absolute;width:0;height:0}
+.pin i{position:absolute;left:-11px;top:-11px;width:22px;height:22px;transform:rotate(45deg);border:2px solid #f1eee8;background:#0d0d0f;box-shadow:0 0 0 3px rgba(0,0,0,.45)}
+.pin.me i{background:#f1eee8;border-color:#0d0d0f;width:20px;height:20px;left:-10px;top:-10px;box-shadow:0 0 0 2px #f1eee8,0 0 0 9px rgba(241,238,232,.18)}
+.pin.quest i{border-color:var(--ac);background:var(--ac)}
+.pin.mine i{width:16px;height:16px;left:-8px;top:-8px;border-color:#9cc3d8}
+.pin.guild i{border-color:var(--ac)}
+.pl{position:absolute;top:-13px;white-space:nowrap;font-size:14.5px;padding:4px 10px;background:rgba(8,8,10,.86);border:1px solid var(--ln);letter-spacing:.02em}
+.pl.r{left:22px}.pl.l{right:22px}
+.pin.quest .pl{color:var(--ac);border-color:rgba(200,168,104,.5)}
+.scale{position:absolute;left:64px;right:64px;bottom:84px;display:flex;font-size:12.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--tx);text-shadow:0 1px 3px #000}</style></head>
+<body class="theme-ceu theme-opaco"><div class="under"></div><div class="veil"></div><div class="L">
+<div data-top></div><nav class="tabs" data-tabs="Mapa"></nav><div class="topline"></div>
+
+<div class="pins"><div class="pin me" style="left:1063px;top:560px"><i></i><span class="pl r">Você · Whiterun</span></div><div class="pin quest" style="left:986px;top:700px"><i></i><span class="pl l">Bleak Falls Barrow</span></div><div class="pin mine" style="left:1180px;top:505px"><i></i><span class="pl r">Meu marcador</span></div><div class="pin guild" style="left:640px;top:660px"><i></i><span class="pl l">Sede da guilda</span></div></div>
+<div class="fr" style="position:absolute;left:64px;top:118px;width:270px;padding:20px 0 10px">
+ <div class="lab" style="padding:0 20px 8px">Mostrar</div>
+ <div class="it on" style="padding:9px 20px"><span style="font-size:15px">Tudo</span></div>
+ <div class="it" style="padding:9px 20px"><span style="font-size:15px">Missões</span><span class="sp"></span><span class="sub num">3</span></div>
+ <div class="it" style="padding:9px 20px"><span style="font-size:15px">Locais descobertos</span><span class="sp"></span><span class="sub num">47</span></div>
+ <div class="it" style="padding:9px 20px"><span style="font-size:15px">Meus marcadores</span><span class="sp"></span><span class="sub num">2</span></div>
+ <div class="it" style="padding:9px 20px"><span style="font-size:15px">Sede da guilda</span><span class="sp"></span><span class="tag ac">Mod</span></div>
+</div>
+<div class="fr" style="position:absolute;right:64px;top:118px;width:360px;padding:24px 28px">
+ <div class="lab n" style="gap:10px"><span class="dmd f ac"></span>Missão ativa</div>
+ <div class="disp" style="font-size:26px;margin-top:10px">Bleak Falls Barrow</div>
+ <div class="mu" style="margin-top:4px;font-size:14.5px">Ruína nórdica · Falkreath Hold</div>
+ <div class="rule"></div>
+ <div class="kv" style="font-size:15px"><span>Missão</span><span>A Garra Dourada</span></div>
+ <div class="kv" style="font-size:15px"><span>Situação</span><span>Não limpo</span></div>
+ <div class="row" style="gap:10px;margin-top:18px"><div class="btn" style="flex:1;padding:11px 8px">Viagem rápida</div><div class="btn" style="flex:1;padding:11px 8px">Marcar</div></div>
+</div>
+<div class="scale"><span>Falkreath Hold</span><span class="sp"></span><span class="num">Zoom 2×</span></div>
+<span class="idea" style="left:64px;top:96px">Mapa chapado, como num GPS. A imagem é só referência: no mod os ícones seriam os nossos</span>
+
+<div class="keys"><span class="kb"><b class="g">A</b>Viagem rápida</span><span class="kb"><b class="g">X</b>Marcar</span><span class="kb"><b class="g">Y</b>Missões</span><span class="kb"><b>LT</b><b>RT</b>Zoom</span><span class="kb"><b>LB</b><b>RB</b>Abas</span><span class="sp"></span><span>Start / Esc fecha · abre na última aba</span></div>
+</div><script src="menu.js"></script></body></html>

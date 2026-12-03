@@ -1,0 +1,46 @@
+<!doctype html><html lang="pt-br"><head><meta charset="utf-8"><link rel="stylesheet" href="ui.css"><link rel="stylesheet" href="menu.css"><style>.sky{position:absolute;left:64px;top:118px;width:760px;bottom:104px;display:flex;flex-direction:column}
+.icrow{display:flex;gap:6px;align-items:flex-end;border-bottom:1px solid var(--ln2);padding:0 4px 0}
+.ic{width:50px;height:50px;display:grid;place-items:center;color:var(--dim);position:relative}
+.ic.on{color:var(--tx)}.ic.on::after{content:"";position:absolute;left:10px;right:10px;bottom:-1px;height:2px;background:var(--tx)}
+.cath{display:flex;align-items:center;gap:16px;margin:18px 4px 6px}
+.cath .t{font-family:var(--f-disp);font-size:26px;letter-spacing:.12em;text-transform:uppercase}
+.srch{margin-left:auto;display:flex;align-items:center;gap:10px;border-bottom:1px solid var(--ln2);padding:6px 4px;width:260px;color:var(--mu);font-size:14.5px}
+.tbl .r{padding:9px 14px;font-size:16px}
+.tbl .r .ico{color:var(--mu)}
+.prev{position:absolute;left:880px;right:64px;top:118px;bottom:104px}
+.glow{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 42%,rgba(232,229,222,.075),transparent 58%)}
+.card{position:absolute;left:50%;transform:translateX(-50%);bottom:0;width:620px;padding:24px 34px 26px;text-align:center}
+.card .nmz{font-family:var(--f-disp);font-size:30px;letter-spacing:.1em;text-transform:uppercase}
+.stats{display:flex;justify-content:center;gap:0;margin-top:16px;border-top:1px solid var(--ln);padding-top:14px}
+.stats div{flex:1;display:flex;flex-direction:column;gap:4px}.stats div+div{border-left:1px solid var(--ln)}
+.stats .v{font-size:24px}.stats .l{font-size:11.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--mu)}
+.foot{display:flex;align-items:center;gap:22px;border-top:1px solid var(--ln2);padding:14px 6px 0;margin-top:auto;font-size:14px}
+.cap{position:absolute;left:0;right:0;top:12px;text-align:center;font-size:11.5px;letter-spacing:.24em;text-transform:uppercase;color:var(--dim)}.ptabs{display:flex;gap:34px;border-bottom:1px solid var(--ln2);padding:14px 4px 14px;font-size:13.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--mu)}
+.pt.on{color:var(--tx);position:relative}.pt.on::after{content:"";position:absolute;left:0;right:0;bottom:-15px;height:2px;background:var(--tx)}
+.vit{display:grid;grid-template-columns:70px 1fr 80px;align-items:center;gap:14px;padding:6px 0;font-size:14px}.vit .num{text-align:right}</style></head>
+<body class="theme-ceu theme-opaco"><div class="veil"></div><div class="L">
+<div data-top></div><nav class="tabs" data-tabs="Personagem"></nav><div class="topline"></div>
+
+<div class="sky">
+ <div class="ptabs"><span class="pt on">Equipamento</span><span class="pt ">Atributos</span><span class="pt ">Efeitos ativos</span><span class="pt ">Estatísticas</span></div>
+ <div class="cath"><span class="t">Hjalmar</span><span class="sub">Nord · Nível 23 · Pedra do Guerreiro</span></div>
+ <div class="tbl"><div class="r th" style="grid-template-columns:170px 1fr 80px;border-bottom:1px solid var(--ln2)"><span>Espaço</span><span>Item</span><span style="text-align:right">Arm.</span></div><div class="r on" style="grid-template-columns:170px 1fr 80px"><span class="mu" style="font-size:14px;letter-spacing:.06em">Cabeça</span><span>Elmo de aço</span><span class="num mu" style="text-align:right">17</span></div><div class="r " style="grid-template-columns:170px 1fr 80px"><span class="mu" style="font-size:14px;letter-spacing:.06em">Corpo</span><span>Armadura de aço</span><span class="num mu" style="text-align:right">40</span></div><div class="r " style="grid-template-columns:170px 1fr 80px"><span class="mu" style="font-size:14px;letter-spacing:.06em">Mãos</span><span>Manoplas de aço</span><span class="num mu" style="text-align:right">12</span></div><div class="r " style="grid-template-columns:170px 1fr 80px"><span class="mu" style="font-size:14px;letter-spacing:.06em">Pés</span><span>Botas de aço</span><span class="num mu" style="text-align:right">12</span></div><div class="r " style="grid-template-columns:170px 1fr 80px"><span class="mu" style="font-size:14px;letter-spacing:.06em">Mão direita</span><span>Espada de aço</span><span class="num mu" style="text-align:right">12</span></div><div class="r " style="grid-template-columns:170px 1fr 80px"><span class="mu" style="font-size:14px;letter-spacing:.06em">Mão esquerda</span><span>Escudo de aço</span><span class="num mu" style="text-align:right">24</span></div><div class="r " style="grid-template-columns:170px 1fr 80px"><span class="mu" style="font-size:14px;letter-spacing:.06em">Colar</span><span>Amuleto de Talos</span><span class="num mu" style="text-align:right">—</span></div><div class="r " style="grid-template-columns:170px 1fr 80px"><span class="mu" style="font-size:14px;letter-spacing:.06em">Anel</span><span>Anel de ouro</span><span class="num mu" style="text-align:right">—</span></div><div class="r " style="grid-template-columns:170px 1fr 80px"><span class="mu" style="font-size:14px;letter-spacing:.06em">Poder</span><span>Grito de batalha</span><span class="num mu" style="text-align:right">—</span></div></div>
+ <div class="foot"><span class="th">Armadura</span><span class="num">287</span><span class="th" style="margin-left:18px">Dano</span><span class="num">34</span><span class="sp"></span><span class="th">Carga</span><span class="num">213 / 300</span></div>
+</div>
+<div class="prev"><div class="glow"></div><svg viewBox="0 0 300 640" width="300" height="640" style="position:absolute;left:50%;top:46%;transform:translate(-50%,-50%)">
+<defs><linearGradient id="sil" x1="0" x2="1"><stop offset="0" stop-color="#16171a"/><stop offset=".6" stop-color="#2a2c31"/><stop offset="1" stop-color="#141517"/></linearGradient>
+<linearGradient id="fade" x1="0" x2="0" y1="0" y2="1"><stop offset=".7" stop-color="#fff"/><stop offset="1" stop-color="#000"/></linearGradient><mask id="m"><rect width="300" height="640" fill="url(#fade)"/></mask>
+<filter id="soft"><feGaussianBlur stdDeviation="1.4"/></filter></defs>
+<g mask="url(#m)" filter="url(#soft)" fill="url(#sil)" stroke="rgba(232,229,222,.18)" stroke-width="1.2">
+<path d="M150 28c-20 0-32 16-32 38 0 18 9 33 18 38l-2 12c-26 4-48 12-56 26-8 30-12 80-16 128-2 20 4 30 12 30 8-40 12-80 20-110 4 50 2 90 0 120l8 30c0 80 4 170 8 260h32l6-230h4l6 230h32c4-90 8-180 8-260l8-30c-2-30-4-70 0-120 8 30 12 70 20 110 8 0 14-10 12-30-4-48-8-98-16-128-8-14-30-22-56-26l-2-12c9-5 18-20 18-38 0-22-12-38-32-38z"/>
+</g></svg><div class="cap">Personagem 3D do jogo · gire com o analógico direito</div>
+ <div class="card fr" style="text-align:left">
+  <div class="vit"><span class="th">Vida</span><div class="bar"><i style="width:100%;background:#b8625a"></i></div><span class="num">310/310</span></div>
+  <div class="vit"><span class="th">Magia</span><div class="bar"><i style="width:88%;background:#6b86b8"></i></div><span class="num">140/160</span></div>
+  <div class="vit"><span class="th">Vigor</span><div class="bar"><i style="width:88%;background:#7fa36a"></i></div><span class="num">220/250</span></div>
+ </div>
+</div>
+<span class="idea" style="left:64px;top:96px">Abas no estilo SkyUI e o personagem ao lado, como o item no inventário</span>
+
+<div class="keys"><span class="kb"><b class="g">A</b>Trocar item</span><span class="kb"><b class="g">Y</b>Detalhes</span><span class="kb"><b>LT</b><b>RT</b>Sub-aba</span><span class="kb"><b>LB</b><b>RB</b>Abas</span><span class="kb"><b class="g">B</b>Voltar</span><span class="sp"></span><span>Start / Esc fecha · abre na última aba</span></div>
+</div><script src="menu.js"></script></body></html>

@@ -194,8 +194,13 @@
       "id": "ui-overhaul",
       "slug": "ui-overhaul",
       "name": "UI Overhaul",
-      "description": "Menu unificado com todas as abas (v2) e os primeiros mockups do menu de pausa, Central de Mods e aparência (v1.1).",
+      "description": "Menu unificado com todas as abas: v3 (mais fiel ao jogo), v2 e os primeiros mockups (v1.1).",
       "sets": [
+        {
+          "id": "v3",
+          "name": "Menu unificado v3 (fiel ao jogo)",
+          "path": "ui-overhaul/v3/"
+        },
         {
           "id": "v2",
           "name": "Menu unificado v2",
@@ -208,6 +213,62 @@
         }
       ],
       "screens": [
+        {
+          "topic": "Mapa",
+          "set": "v3",
+          "file": "01-mapa.html",
+          "variant": "Mapa chapado (v3)",
+          "description": "O mapa vira uma imagem chapada vista de cima, como num GPS. A imagem é referência do UESP; no mod os ícones seriam os nossos."
+        },
+        {
+          "topic": "Missões",
+          "set": "v3",
+          "file": "02-missoes.html",
+          "variant": "Aba Missões (igual à v2)",
+          "description": "Sem mudança em relação à v2."
+        },
+        {
+          "topic": "Inventário",
+          "set": "v3",
+          "file": "03-inventario.html",
+          "variant": "Esqueleto SkyUI (v3)",
+          "description": "Linha de ícones de categoria, lista com colunas e o modelo 3D do item ao lado, com o cartão embaixo."
+        },
+        {
+          "topic": "Magia",
+          "set": "v3",
+          "file": "04-magia.html",
+          "variant": "Esqueleto SkyUI (v3)",
+          "description": "O mesmo esqueleto do inventário. Gritos e poderes viram categorias."
+        },
+        {
+          "topic": "Habilidades",
+          "set": "v3",
+          "file": "05-habilidades.html",
+          "variant": "Constelações (v3)",
+          "description": "As constelações do jogo continuam. Só o texto por cima (habilidades, talento, atributos) ganha o nosso estilo."
+        },
+        {
+          "topic": "Personagem",
+          "set": "v3",
+          "file": "06-personagem.html",
+          "variant": "Abas + personagem ao lado (v3)",
+          "description": "Sub-abas no estilo SkyUI (Equipamento, Atributos, Efeitos, Estatísticas) e o personagem 3D ao lado."
+        },
+        {
+          "topic": "Central de Mods",
+          "set": "v3",
+          "file": "07-mods.html",
+          "variant": "Aba Mods (igual à v2)",
+          "description": "Sem mudança em relação à v2."
+        },
+        {
+          "topic": "Menu de pausa",
+          "set": "v3",
+          "file": "08-sistema.html",
+          "variant": "Aba Sistema (igual à v2)",
+          "description": "Sem mudança em relação à v2."
+        },
         {
           "topic": "Menu de pausa",
           "set": "v2",
