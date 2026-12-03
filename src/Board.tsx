@@ -114,9 +114,23 @@ export function Board({ ref, frames, labels, selectedId, interactiveId, favorite
   // Arrastar = mover o board (em qualquer lugar, inclusive sobre os frames).
   const drag = useRef<{ x: number; y: number; cx: number; cy: number; moved: boolean; frame: string | null } | null>(null)
 
+  const clearSelections = () => {
+    window.getSelection()?.removeAllRanges()
+    for (const f of iframes.current.values()) {
+      try {
+        f.contentWindow?.getSelection()?.removeAllRanges()
+      } catch {
+        /* iframe de outra origem */
+      }
+    }
+  }
+
   const onPointerDown = (e: React.PointerEvent) => {
     if (e.button !== 0 && e.button !== 1) return
     const target = (e.target as HTMLElement).closest<HTMLElement>('[data-frame]')
+    // Impede a seleção nativa (texto/iframe) que o navegador começa ao arrastar.
+    e.preventDefault()
+    clearSelections()
     drag.current = { x: e.clientX, y: e.clientY, cx: cam.x, cy: cam.y, moved: false, frame: target?.dataset.frame ?? null }
     ;(e.currentTarget as HTMLElement).setPointerCapture(e.pointerId)
   }
@@ -169,6 +183,7 @@ export function Board({ ref, frames, labels, selectedId, interactiveId, favorite
       onPointerUp={onPointerUp}
       onPointerCancel={onPointerUp}
       onDoubleClick={onDoubleClick}
+      onDragStart={(e) => e.preventDefault()}
     >
       <div className={`board-world ${animating ? 'is-animating' : ''}`} style={style}>
         {labels.map((l) => (

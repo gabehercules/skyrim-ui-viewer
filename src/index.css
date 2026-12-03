@@ -70,6 +70,7 @@ kbd { font: 11px/1 ui-monospace, monospace; background: var(--pn2); border: 1px 
 .stage { position: relative; min-width: 0; background: var(--board); }
 .board {
   position: absolute; inset: 0; overflow: hidden; cursor: grab; touch-action: none;
+  user-select: none; -webkit-user-select: none;
   background-image: radial-gradient(circle, #23252a 1px, transparent 1.2px);
   background-size: 24px 24px;
 }
@@ -83,6 +84,7 @@ kbd { font: 11px/1 ui-monospace, monospace; background: var(--pn2); border: 1px 
 .board-label-inner { position: absolute; left: 0; bottom: 0; transform: scale(var(--inv)); transform-origin: 0 100%; white-space: nowrap; pointer-events: none; }
 .board-label--folder .board-label-inner span { font: 600 26px/1.1 Georgia, 'Times New Roman', serif; color: var(--ac2); letter-spacing: .01em; }
 .board-label--folder .board-label-inner small { display: block; color: var(--mu); font-size: 13px; margin-top: 4px; }
+.board-label--folder .board-label-inner { transform: scale(var(--inv)) translateY(-36px); }
 .board-label--topic .board-label-inner { bottom: auto; top: 0; left: auto; right: 0; transform-origin: 100% 0; text-align: right; }
 .board-label--topic .board-label-inner span { font-size: 13px; font-weight: 600; text-transform: uppercase; letter-spacing: .1em; color: #b9b4aa; }
 .board.is-far .frame-title { display: none; }
@@ -103,7 +105,8 @@ kbd { font: 11px/1 ui-monospace, monospace; background: var(--pn2); border: 1px 
 .frame-body { position: absolute; inset: 0; background: #060607; overflow: hidden; box-shadow: 0 0 0 calc(1px * var(--inv)) #2a2c31; }
 .frame.is-selected .frame-body { box-shadow: 0 0 0 calc(2px * var(--inv)) var(--sel); }
 .frame.is-live .frame-body { box-shadow: 0 0 0 calc(3px * var(--inv)) var(--ac); }
-.frame iframe { border: 0; display: block; background: #060607; }
+.frame iframe { border: 0; display: block; background: #060607; user-select: none; }
+.frame:not(.is-live) iframe { pointer-events: none; }
 .frame-shield { position: absolute; inset: 0; }
 .frame-placeholder { position: absolute; inset: 0; display: grid; place-items: center; color: #3a3c42; font-size: 64px; }
 .frame-live-badge {

@@ -3,7 +3,7 @@ import type { Frame, FolderDef, Label, Manifest, Rect } from './types'
 const GAP_X = 160
 const ROW_GAP = 320
 const FOLDER_GAP = 1800
-const FOLDER_LABEL = 520
+const FOLDER_LABEL = 500
 
 export const SCREENS_BASE = '/screens/'
 
@@ -34,7 +34,7 @@ export function layoutBoard(
     if (rows.length === 0) continue
 
     const top = y
-    labels.push({ key: `f:${folder.id}`, kind: 'folder', text: folder.name, sub: folder.description, x: 0, y: y + FOLDER_LABEL - 160 })
+    labels.push({ key: `f:${folder.id}`, kind: 'folder', text: folder.name, sub: folder.description, x: 0, y: y + FOLDER_LABEL })
     y += FOLDER_LABEL
     let maxW = 0
 
