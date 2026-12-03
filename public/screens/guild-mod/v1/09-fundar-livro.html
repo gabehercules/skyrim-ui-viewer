@@ -1,0 +1,65 @@
+<!doctype html><html lang="pt-br"><head><meta charset="utf-8"><link rel="stylesheet" href="gm.css">
+<style>
+body.t-livro{background:radial-gradient(ellipse at 50% 40%,#3a2a1a,#140d07 75%)}
+body.t-livro::after{display:none}
+.book{position:absolute;left:110px;top:60px;width:1700px;height:900px;display:grid;grid-template-columns:1fr 1fr;filter:drop-shadow(0 30px 40px rgba(0,0,0,.6))}
+.pg{position:relative;padding:70px 80px;background:
+ radial-gradient(ellipse at 50% 30%,rgba(255,250,235,.55),transparent 70%),
+ repeating-linear-gradient(0deg,rgba(90,60,20,.03) 0 2px,transparent 2px 5px),#e9dcbc}
+.pg.l{border-radius:14px 0 0 14px;box-shadow:inset -40px 0 50px -20px rgba(70,45,10,.45),inset 0 0 80px rgba(80,50,15,.3)}
+.pg.r{border-radius:0 14px 14px 0;box-shadow:inset 40px 0 50px -20px rgba(70,45,10,.45),inset 0 0 80px rgba(80,50,15,.3)}
+.ttl{font-family:var(--hf);font-size:54px;line-height:1;text-align:center}
+.sub{font-family:var(--hf);font-style:italic;text-align:center;color:var(--mu);font-size:20px;margin-top:8px}
+.fld{margin-top:30px}
+.fld label{font-family:var(--hf);font-size:22px;display:block;margin-bottom:10px}
+.input{font-family:var(--hf);font-size:38px;border-bottom:2px solid var(--tx);padding:4px 2px;position:relative}
+.input::after{content:"";display:inline-block;width:2px;height:34px;background:var(--ac);vertical-align:-4px;margin-left:3px}
+.opts{display:flex;flex-wrap:wrap;gap:10px}
+.op{padding:9px 16px;border:1px solid var(--bd);font-size:16px;border-radius:3px;background:rgba(255,255,255,.25)}
+.op.on{background:var(--ac);color:#f4e9d2;border-color:var(--ac)}
+.op.dark{border-style:dashed}
+.ob{display:grid;grid-template-columns:30px 1fr;gap:12px;padding:12px 14px;border:1px solid transparent;font-size:17px;line-height:1.35}
+.ob.on{border-color:var(--ac);background:rgba(142,44,34,.07)}
+.ob i{font-style:normal;font-family:var(--hf);font-size:22px;color:var(--ac)}
+.crests{display:flex;gap:18px;align-items:flex-end}
+.crests .c{padding:8px;border:1px solid transparent}
+.crests .c.on{border-color:var(--ac);background:rgba(142,44,34,.06)}
+.sign{position:absolute;left:80px;right:80px;bottom:70px}
+.sig{font-family:var(--hf);font-style:italic;font-size:40px;color:#2c3b63;transform:rotate(-3deg);display:inline-block;margin-left:30px}
+.wax{position:absolute;right:0;bottom:-6px;width:96px;height:96px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#b5392b,#5e140c);display:grid;place-items:center;box-shadow:0 4px 8px rgba(0,0,0,.35)}
+.hold{display:flex;gap:12px;align-items:center;font-size:16px;margin-top:16px}
+.hold .bar{width:200px;height:6px}
+.footb{position:absolute;left:0;right:0;bottom:16px;display:flex;justify-content:center;gap:40px;color:#eadfc6;--tx:#eadfc6}
+</style></head>
+<body class="t-livro">
+<div class="book">
+ <div class="pg l">
+  <div class="ttl">Carta da Guilda</div><div class="sub">anotações pessoais de quem decide começar algo</div>
+  <div class="fld"><label>Nome da guilda</label><div class="input">Companhia do Corvo Cinzento</div><div class="mu" style="font-size:14px;margin-top:8px">Aparece em diálogos, cartas e no estandarte.</div></div>
+  <div class="fld"><label>Rótulo <span class="mu" style="font-size:16px;font-style:italic">(só identidade, não limita nada)</span></label>
+   <div class="opts"><span class="op on">Mercenários</span><span class="op">Caçadores</span><span class="op">Ordem de cavaleiros</span><span class="op">Exploradores</span><span class="op">Companhia comercial</span><span class="op">Andarilhos</span><span class="op dark">Ladrões ☾</span><span class="op dark">Assassinos ☾</span><span class="op dark">Necromantes ☾</span><span class="op">Escrever outro…</span></div>
+   <div class="mu" style="font-size:14px;margin-top:10px">☾ = clandestina: não pode ser registrada e corre riscos com a lei.</div></div>
+  <div class="fld" style="padding:16px 18px;border:1px dashed var(--bd);font-size:16px;line-height:1.45"><b>Status inicial:</b> não registrada. Dá para registrar depois com o Steward de qualquer Jarl.</div>
+  <div class="fld"><label>Sede</label><div class="mu" style="font-size:16px;line-height:1.45">Fica para depois: vá até o lugar e use <b>Estabelecer Sede aqui</b> na aba Sede. Até lá, este livro vai com você.</div></div>
+ </div>
+ <div class="pg r">
+  <div class="fld" style="margin-top:0"><label>Objetivo da guilda</label>
+   <div class="ob on"><i>I</i><span><b>Acabar com 100 grupos de bandidos</b><br><span class="mu" style="font-size:15px">campos e fortes limpos + chefes mortos</span></span></div>
+   <div class="ob"><i>II</i><span>Destruir 25 covens de necromantes ou vampiros</span></div>
+   <div class="ob"><i>III</i><span>Honra nas nove regiões de Skyrim<br><span class="mu" style="font-size:15px">reputação alta em todos os Holds</span></span></div>
+   <div class="ob"><i>IV</i><span>Atrapalhar os Thalmor em 30 contratos</span></div>
+  </div>
+  <div class="fld"><label>Brasão <span class="mu" style="font-size:16px;font-style:italic">do Brasão Pack instalado</span></label>
+   <div class="crests"><div class="c on" data-crest="86"></div>
+    <div class="c"><svg width="86" height="99" viewBox="0 0 100 115"><path d="M6 6h88v46c0 30-20 48-44 58C26 100 6 82 6 52z" fill="#6b1d17" stroke="#2b2117" stroke-width="3"/><path d="M50 22l10 28h-20zM30 70h40v8H30z" fill="#e9dcbc"/></svg></div>
+    <div class="c"><svg width="86" height="99" viewBox="0 0 100 115"><path d="M6 6h88v46c0 30-20 48-44 58C26 100 6 82 6 52z" fill="#2f4a2b" stroke="#2b2117" stroke-width="3"/><circle cx="50" cy="50" r="18" fill="none" stroke="#d9c27a" stroke-width="5"/><path d="M50 22v56M22 50h56" stroke="#d9c27a" stroke-width="4"/></svg></div>
+    <div class="c"><svg width="86" height="99" viewBox="0 0 100 115"><path d="M6 6h88v46c0 30-20 48-44 58C26 100 6 82 6 52z" fill="#e0d2ad" stroke="#2b2117" stroke-width="3"/><path d="M6 6h44v104C26 100 6 82 6 52z" fill="#232a33"/></svg></div>
+    <div class="op" style="margin-bottom:30px">+ 9 outros</div></div></div>
+  <div class="sign"><div class="row" style="align-items:flex-end"><span style="font-family:var(--hf);font-size:20px">Assinado,</span><span class="sig">Hrolf, o Fundador</span><span class="sp"></span></div>
+   <div style="height:2px;background:var(--tx);margin-top:4px;width:72%"></div>
+   <div class="hold"><span class="gp a">A</span><span>Segure para assinar e fundar</span><div class="bar"><i style="width:45%;background:var(--ac)"></i></div><span class="idea">ideia</span></div>
+   <div class="wax"><svg width="56" height="56" viewBox="0 0 100 100"><circle cx="50" cy="50" r="40" fill="none" stroke="#e8b9a4" stroke-width="4" opacity=".6"/><path d="M50 24l7 18 19 1-15 12 5 19-16-11-16 11 5-19-15-12 19-1z" fill="#e8b9a4" opacity=".75"/></svg></div></div>
+ </div>
+</div>
+<div class="footb"><span class="btn"><span class="gp a">A</span>Escolher</span><span class="btn"><span class="gp sh" style="background:#eadfc6;color:#2b2117">LB</span><span class="gp sh" style="background:#eadfc6;color:#2b2117">RB</span>Virar página</span><span class="btn"><span class="gp b">B</span>Fechar o livro</span></div>
+<script src="parts.js"></script></body></html>

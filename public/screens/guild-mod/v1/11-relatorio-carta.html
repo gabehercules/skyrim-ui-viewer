@@ -1,0 +1,31 @@
+<!doctype html><html lang="pt-br"><head><meta charset="utf-8"><link rel="stylesheet" href="gm.css">
+<style>
+.dim{position:absolute;inset:0;z-index:1;background:rgba(10,7,4,.62)}
+.letter{position:absolute;z-index:2;left:50%;top:50%;transform:translate(-50%,-53%) rotate(-.4deg);width:900px;padding:70px 84px 80px;color:#2b2117;
+ background:radial-gradient(ellipse at 40% 20%,rgba(255,250,235,.7),transparent 60%),radial-gradient(ellipse at 80% 95%,rgba(120,80,30,.25),transparent 55%),repeating-linear-gradient(0deg,rgba(90,60,20,.03) 0 2px,transparent 2px 5px),#e7d8b4;
+ box-shadow:0 30px 60px rgba(0,0,0,.6),inset 0 0 90px rgba(90,55,15,.4);border-radius:3px;font-family:'IM Fell English',serif}
+.letter p{font-size:23px;line-height:1.5;margin-bottom:14px}
+.hd{display:flex;justify-content:space-between;font-style:italic;color:#7a6649;font-size:19px;margin-bottom:26px}
+.res{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:1px solid #b9a37a;border-bottom:1px solid #b9a37a;margin:18px 0;font-family:Inter}
+.res div{padding:14px 10px;text-align:center;font-size:13px;color:#7a6649;letter-spacing:.12em;text-transform:uppercase;font-weight:600}
+.res b{display:block;font-family:'IM Fell English';font-size:32px;color:#2b2117;letter-spacing:0;text-transform:none;font-weight:400;margin-bottom:2px}
+.ch{display:flex;flex-direction:column;gap:10px;font-family:Inter;margin-top:8px}
+.ch div{display:flex;align-items:center;gap:14px;padding:12px 16px;border:1px solid #b9a37a;font-size:16px;background:rgba(255,255,255,.25)}
+.ch div.on{border-color:#8e2c22;background:rgba(142,44,34,.08)}
+.wax{position:absolute;left:84px;bottom:58px;width:84px;height:84px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#b5392b,#5e140c);box-shadow:0 4px 8px rgba(0,0,0,.35)}
+.toast{position:absolute;z-index:2;right:46px;top:46px;width:420px;padding:16px 18px;border-radius:12px;background:rgba(14,19,26,.7);backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,.18);color:#f1f5f7;font-family:Inter;display:flex;gap:14px;align-items:center}
+.foot5{position:absolute;z-index:2;left:0;right:0;bottom:24px;display:flex;justify-content:center;gap:40px;--tx:#f1e7cf;color:#f1e7cf}
+</style></head>
+<body class="t-livro" style="background:#000"><div class="bgimg" style="background-image:url(bg/base-02-vale.jpg)"></div><div class="dim"></div>
+<div class="toast"><span style="font-size:28px">🪶</span><div><div style="font-weight:600">Chegou uma carta da guilda</div><div style="font-size:14px;opacity:.7">aviso no HUD, sem pausar o jogo <span class="idea">ideia</span></div></div></div>
+<div class="letter"><span class="wax"></span>
+ <div class="hd"><span>Relatório de missão</span><span>Tirdas, 18 de Last Seed</span></div>
+ <p>Mestre,</p>
+ <p>O Forte Greymoor é nosso. Eram onze bandidos e um chefe que se dizia “Barão”. Marcurio queimou metade do pátio, mas ninguém de nós caiu. Erik levou um corte feio no braço e vai precisar de uns dias.</p>
+ <div class="res"><div><b>600</b>ouro</div><div><b>+220</b>XP da guilda</div><div><b>+1</b>grupo (38/100)</div></div>
+ <p>Achamos também um baú com <i>3 gemas e uma espada fina</i>. Como dividimos?</p>
+ <div class="ch"><div class="on"><span class="gp a">A</span>Para o baú da Sede<span class="sp"></span><span style="color:#7a6649">regra da casa</span></div><div><span class="gp x">X</span>Fica com a equipe<span class="sp"></span><span style="color:#3f6b37">ânimo ↑</span></div><div><span class="gp y">Y</span>Mandar a espada para mim</div></div>
+ <p style="text-align:right;margin-top:22px;font-style:italic">— Uthgerd, a Inquebrável</p>
+</div>
+<div class="foot5"><span class="btn"><span class="gp a">A</span>Escolher</span><span class="btn"><span class="gp st">☰</span>Guardar no livro-razão</span><span class="btn"><span class="gp b">B</span>Ler depois</span></div>
+<script src="parts.js"></script></body></html>

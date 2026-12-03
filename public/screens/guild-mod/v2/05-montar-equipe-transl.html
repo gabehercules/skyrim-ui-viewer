@@ -1,0 +1,45 @@
+<!doctype html><html lang="pt-br"><head><meta charset="utf-8"><link rel="stylesheet" href="sky.css">
+<style>
+.hd{position:absolute;left:0;right:0;top:60px;text-align:center}
+.left{position:absolute;left:120px;top:210px;width:360px}
+.mid{position:absolute;left:560px;top:210px;width:800px}
+.det{position:absolute;right:120px;top:210px;width:340px;padding:30px;display:flex;flex-direction:column;bottom:150px}
+.mm{display:grid;grid-template-columns:26px 1fr 160px;gap:14px;padding:15px 18px}
+.ck{width:16px;height:16px;border:1px solid var(--ln2);transform:rotate(45deg);margin-left:4px}
+.on .ck,.sel .ck{background:var(--tx);border-color:var(--tx)}
+.seg{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--ln2)}
+.seg div{padding:12px;text-align:center;font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:var(--mu)}
+.seg .s{background:rgba(232,229,222,.12);color:var(--tx)}
+.big{font-family:Cinzel;font-size:84px;text-align:center;line-height:1}
+</style></head>
+<body class="transl"><div class="bg" style="background-image:url(bg/base-01-pedras.jpg)"></div><div class="veil"></div><div class="L">
+<div class="hd"><div class="lab n" style="justify-content:center">Torre de Bilegulch</div><div class="t1" style="font-size:38px;margin-top:10px">Montar equipe</div></div>
+<div class="left">
+ <div class="lab">Contrato</div>
+ <div class="col" style="margin-top:10px"><div class="kv"><span>Pedido por</span><span>Jarl de Falkreath</span></div><div class="kv"><span>Perigo</span><span>Alto</span></div><div class="kv"><span>Distância</span><span>1 dia e meio</span></div><div class="kv"><span>Recompensa</span><span>750 ouro</span></div></div>
+ <div class="lab" style="margin-top:34px">Modo</div>
+ <div class="seg" style="margin-top:12px"><div class="s">Em campo</div><div>Por relatório</div></div>
+ <div class="mu" style="font-size:14.5px;line-height:1.5;margin-top:12px">Em campo, a equipe viaja de verdade e pode ser encontrada no caminho. Por relatório, o resultado chega por carta.</div>
+</div>
+<div class="mid">
+ <div class="lab">Membros disponíveis · 3 de 4</div>
+ <div class="col" style="margin-top:10px">
+  <div class="it mm sel"><span class="ck"></span><div class="col" style="gap:3px"><span class="nm">Uthgerd</span><span class="mu" style="font-size:14px">Guerreira · volta amanhã</span></div><span class="mu" style="text-align:right;font-size:14px">Duas mãos 62</span></div>
+  <div class="it mm sel"><span class="ck"></span><div class="col" style="gap:3px"><span class="nm">Marcurio</span><span class="mu" style="font-size:14px">Mago · volta amanhã</span></div><span class="mu" style="text-align:right;font-size:14px">Destruição 58</span></div>
+  <div class="it on mm"><span class="ck"></span><div class="col" style="gap:3px"><span class="nm">Borgakh</span><span class="mu" style="font-size:14px">Ferreira · na Sede</span></div><span class="mu" style="text-align:right;font-size:14px">Uma mão 49</span></div>
+  <div class="it mm"><span class="ck"></span><div class="col" style="gap:3px"><span class="nm">Erik</span><span class="mu" style="font-size:14px">Guerreiro · volta amanhã</span></div><span class="mu" style="text-align:right;font-size:14px">Uma mão 35</span></div>
+  <div class="it mm off"><span class="ck"></span><div class="col" style="gap:3px"><span class="nm">Jenassa</span><span style="font-size:14px">Ferida, descansa 2 dias</span></div><span></span></div>
+  <div class="it mm off"><span class="ck"></span><div class="col" style="gap:3px"><span class="nm">Ahtar</span><span style="font-size:14px">Em outra missão</span></div><span></span></div>
+  <div class="it mm off"><span class="ck"></span><div class="col" style="gap:3px"><span class="nm">Stenvar</span><span style="font-size:14px">Ferido, voltando</span></div><span></span></div>
+ </div>
+</div>
+<div class="det fr">
+ <div class="lab n" style="justify-content:center">Chance de sucesso</div>
+ <div class="big" style="margin-top:18px">78%</div>
+ <div class="rule d" style="margin:24px 0"></div>
+ <div class="col"><div class="kv"><span>Partida</span><span>amanhã, 10h</span></div><div class="kv"><span>Volta</span><span>21 de Last Seed</span></div><div class="kv"><span>Provisões</span><span>60 ouro</span></div></div>
+ <span class="sp"></span>
+ <div class="btn pri">Enviar equipe</div>
+</div>
+<div class="keys"><span class="kb"><b class="g">A</b>Marcar</span><span class="kb"><b class="g">X</b>Trocar modo</span><span class="kb"><b class="g">Y</b>Enviar</span><span class="kb"><b class="g">B</b>Voltar</span><span class="sp"></span><span>Livro-razão · na Sede</span></div>
+</div><script src="parts.js"></script></body></html>

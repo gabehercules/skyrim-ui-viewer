@@ -1,0 +1,57 @@
+<!doctype html><html lang="pt-br"><head><meta charset="utf-8"><link rel="stylesheet" href="sky.css">
+<style>
+.side{position:absolute;left:48px;top:40px;width:330px}
+.hd{position:absolute;left:420px;right:540px;top:84px;text-align:center}
+.tree{position:absolute;left:420px;right:540px;top:230px;bottom:80px}
+.tree svg{position:absolute;inset:0;width:100%;height:100%}
+.nd{position:absolute;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:10px}
+.nd i{width:16px;height:16px;transform:rotate(45deg);border:1px solid var(--ln2);background:#0d0d0f;display:block}
+.nd.g i{background:var(--tx);border-color:var(--tx);box-shadow:0 0 14px rgba(255,255,255,.55)}
+.nd.a i{border-color:var(--gd);box-shadow:0 0 0 4px rgba(200,168,104,.15)}
+.nd.s i{width:22px;height:22px;background:var(--tx);box-shadow:0 0 22px rgba(255,255,255,.8),0 0 0 7px rgba(255,255,255,.08)}
+.nd span{font-size:12.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--mu);white-space:nowrap}
+.nd.g span,.nd.s span{color:var(--tx)}
+.br{position:absolute;transform:translateX(-50%);font-family:Cinzel;font-size:15px;letter-spacing:.22em;color:var(--mu);text-transform:uppercase}
+.det{position:absolute;right:56px;top:150px;width:440px;padding:30px 32px}
+</style></head>
+<body class="chapado"><div class="L">
+<div class="side" data-side></div>
+<nav class="tabs" data-tabs="Objetivo"></nav>
+<div class="hd"><div class="t1" style="font-size:32px">Acabar com 100 grupos de bandidos</div>
+ <div class="mu" style="margin-top:8px;font-size:15px">37 de 100 · 2 pontos de recurso para gastar</div>
+ <div class="bar" style="width:520px;margin:16px auto 0"><i style="width:37%"></i></div></div>
+<div class="tree">
+ <svg viewBox="0 0 960 760" preserveAspectRatio="none"><g stroke="rgba(232,229,222,.22)" stroke-width="1.2" fill="none">
+  <path d="M480 690 L190 560 M480 690 L480 560 M480 690 L770 560"/>
+  <path d="M190 560 V400 M190 400 L120 250 M190 400 L260 250 M120 250 V110"/>
+  <path d="M480 560 V400 M480 400 L400 250 M480 400 L560 250 M480 250 V110"/>
+  <path d="M770 560 V400 M770 400 L700 250 M770 400 L840 250 M840 250 V110"/></g>
+  <g stroke="rgba(232,229,222,.75)" stroke-width="1.6"><path d="M480 690 L190 560 M480 690 L480 560 M480 690 L770 560"/></g></svg>
+ <div class="nd s" style="left:50%;top:90.8%"><i></i><span>Fundação</span></div>
+ <div class="br" style="left:19.8%;top:-2%">Sede</div><div class="br" style="left:50%;top:-2%">Contratos</div><div class="br" style="left:80.2%;top:-2%">Gente</div>
+ <div class="nd g" style="left:19.8%;top:73.7%"><i></i><span>Camas extras</span></div>
+ <div class="nd a" style="left:19.8%;top:52.6%"><i></i><span>Forja</span></div>
+ <div class="nd" style="left:12.5%;top:32.9%"><i></i><span>Enfermaria</span></div>
+ <div class="nd" style="left:27.1%;top:32.9%"><i></i><span>Cozinha</span></div>
+ <div class="nd" style="left:12.5%;top:14.5%"><i></i><span>Muralha</span></div>
+ <div class="nd g" style="left:50%;top:73.7%"><i></i><span>Quadro</span></div>
+ <div class="nd a" style="left:50%;top:52.6%"><i></i><span>Terceira equipe</span></div>
+ <div class="nd" style="left:41.7%;top:32.9%"><i></i><span>Contratos do Jarl</span></div>
+ <div class="nd" style="left:58.3%;top:32.9%"><i></i><span>Coleta</span></div>
+ <div class="nd" style="left:50%;top:14.5%"><i></i><span>Outras províncias</span></div>
+ <div class="nd g" style="left:80.2%;top:73.7%"><i></i><span>Recrutador</span></div>
+ <div class="nd a" style="left:80.2%;top:52.6%"><i></i><span>Treino</span></div>
+ <div class="nd" style="left:72.9%;top:32.9%"><i></i><span>Corvo</span></div>
+ <div class="nd" style="left:87.5%;top:32.9%"><i></i><span>Tabardo</span></div>
+ <div class="nd" style="left:87.5%;top:14.5%"><i></i><span>Veteranos</span></div>
+</div>
+<div class="det fr">
+ <div class="lab n" style="gap:10px"><span class="dmd f gd"></span>Sede · 1 ponto</div>
+ <div class="t1" style="font-size:32px;margin-top:14px">Forja</div>
+ <div class="rule d"></div>
+ <div style="font-size:16px;line-height:1.55">Uma forja aparece na Sede. Um membro ferreiro trabalha nela e melhora o equipamento dos outros membros.</div>
+ <div class="col" style="margin-top:18px"><div class="kv"><span>Precisa</span><span>Camas extras</span></div><div class="kv"><span>Abre</span><span>Enfermaria, Cozinha</span></div></div>
+ <div class="btn pri" style="margin-top:24px">Desbloquear</div>
+</div>
+<div class="keys"><span class="kb"><b class="g">A</b>Desbloquear</span><span class="kb"><b>L3</b>Mover</span><span class="kb"><b>LB</b><b>RB</b>Abas</span><span class="kb"><b class="g">B</b>Voltar</span><span class="sp"></span><span>Livro-razão · na Sede</span></div>
+</div><script src="parts.js"></script></body></html>

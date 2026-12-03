@@ -1,0 +1,64 @@
+{
+  "frame": { "width": 1920, "height": 1080 },
+  "folders": [
+    {
+      "id": "guild-mod",
+      "name": "Guilda (GuildMaster)",
+      "description": "Menu da Guilda: mockups v1 (temas de material), v2 (um estilo só) e o protótipo interativo.",
+      "sets": [
+        { "id": "v2", "name": "Mockups v2", "path": "guild-mod/v2/" },
+        { "id": "v1", "name": "Mockups v1", "path": "guild-mod/v1/" },
+        { "id": "proto", "name": "Protótipo", "path": "guild-mod/prototipo/" }
+      ],
+      "screens": [
+        { "topic": "Visão geral", "set": "v2", "file": "01-visao-geral-transl.html", "variant": "Levemente translúcido", "description": "Contratos em andamento e o registro dos últimos dias. O painel da direita detalha a linha escolhida." },
+        { "topic": "Visão geral", "set": "v2", "file": "02-visao-geral-chapado.html", "variant": "Chapado", "description": "A mesma tela sem o jogo atrás, para comparar." },
+        { "topic": "Visão geral", "set": "v1", "file": "01-visao-geral-ferro.html", "variant": "Ferro & Latão · opaco", "description": "KPIs da semana, missões em andamento, crônica da guilda e alertas." },
+        { "topic": "Visão geral", "set": "v1", "file": "02-visao-geral-bruma.html", "variant": "Bruma · translúcido", "description": "O mesmo conteúdo da 01 em vidro sobre o vale." },
+        { "topic": "Visão geral", "set": "proto", "file": "index.html#visao", "variant": "Interativo", "description": "Protótipo navegável. Dê dois cliques no frame para usar (Q/E troca de aba)." },
+
+        { "topic": "Membros", "set": "v2", "file": "03-membros-chapado.html", "variant": "Chapado", "description": "Lista de membros com função e onde estão. O detalhe mostra habilidades, feitos na guilda e os comandos." },
+        { "topic": "Membros", "set": "v1", "file": "03-membros-ferro.html", "variant": "Ferro & Latão · opaco", "description": "Cartões por membro com vigor, ânimo, o que está fazendo agora e o registro de estatísticas." },
+
+        { "topic": "Quadro de contratos", "set": "v2", "file": "04-contratos-transl.html", "variant": "Levemente translúcido", "description": "Contratos disponíveis e em andamento. O losango dourado marca os que contam para o objetivo." },
+        { "topic": "Quadro de contratos", "set": "v1", "file": "04-missoes-livro.html", "variant": "Livro-razão · opaco", "description": "Contratos como papéis pregados, com quem pediu, modo, risco, prazo e se contam para o objetivo." },
+
+        { "topic": "Montar equipe", "set": "v2", "file": "05-montar-equipe-transl.html", "variant": "Levemente translúcido", "description": "Escolher o modo (em campo ou por relatório) e os membros. A chance de sucesso aparece como um número só." },
+        { "topic": "Montar equipe", "set": "v1", "file": "05-montar-equipe-translucido.html", "variant": "Translúcido sem desfoque", "description": "Escolher membros, modo e ver a chance de sucesso explicada linha a linha." },
+
+        { "topic": "Objetivo e recursos", "set": "v2", "file": "06-objetivo-chapado.html", "variant": "Chapado", "description": "O progresso do objetivo no topo e a árvore em três ramos: Sede, Contratos e Gente." },
+        { "topic": "Objetivo e recursos", "set": "v1", "file": "06-objetivo-recursos-ferro.html", "variant": "Ferro & Latão · opaco", "description": "Progresso do objetivo com marcos e recompensas, contagem por região e a árvore em três ramos." },
+
+        { "topic": "Tesouro", "set": "v2", "file": "07-tesouro-chapado.html", "variant": "Chapado", "description": "O ouro do baú, o livro-caixa e as despesas fixas da semana." },
+        { "topic": "Tesouro", "set": "v1", "file": "07-recursos-bruma.html", "variant": "Bruma · translúcido", "description": "Entradas e saídas, livro-caixa, custos fixos, salários por função e o baú da Sede." },
+
+        { "topic": "Sede", "set": "v2", "file": "08-sede-transl.html", "variant": "Translúcido nas bordas", "description": "A Sede atual e a validação de “Estabelecer Sede aqui”. O centro fica aberto para ver o lugar." },
+        { "topic": "Sede", "set": "v1", "file": "08-sede-hud.html", "variant": "HUD · transparente", "description": "Dados da Sede atual e a validação de “Estabelecer Sede aqui”, com o perímetro no chão." },
+
+        { "topic": "Fundar a guilda", "set": "v2", "file": "09-fundar-transl.html", "variant": "Levemente translúcido", "description": "A primeira página do livro-razão: nome, rótulo, objetivo e brasão." },
+        { "topic": "Fundar a guilda", "set": "v1", "file": "09-fundar-livro.html", "variant": "Livro-razão · opaco", "description": "A Carta da Guilda como um livro aberto: nome, rótulo, objetivo e brasão." },
+
+        { "topic": "Modo remoto", "set": "v2", "file": "10-remoto-transl.html", "variant": "Levemente translúcido", "description": "Aberto pelo menu do jogo, longe da Sede. Só acompanhar e ordens simples." },
+        { "topic": "Modo remoto", "set": "v1", "file": "10-modo-remoto-bruma.html", "variant": "Bruma · translúcido", "description": "Mostra tudo, mas só libera ordens simples. O resto fica com cadeado." },
+
+        { "topic": "Relatório de missão", "set": "v2", "file": "11-relatorio-transl.html", "variant": "Levemente translúcido", "description": "O resultado de um contrato por relatório chega como carta do líder da equipe." },
+        { "topic": "Relatório de missão", "set": "v1", "file": "11-relatorio-carta.html", "variant": "Livro-razão · opaco", "description": "A missão por relatório chega como carta escrita pelo líder da equipe, com o resultado e uma escolha." }
+      ]
+    },
+    {
+      "id": "ui-overhaul",
+      "name": "UI Overhaul",
+      "description": "Menu de pausa, Central de Mods e configurações de aparência (mockups v1.1).",
+      "sets": [
+        { "id": "v1", "name": "Mockups v1", "path": "ui-overhaul/v1/" }
+      ],
+      "screens": [
+        { "topic": "Menu de pausa", "set": "v1", "file": "01-pausa-ceu.html", "variant": "Céu (padrão)", "description": "Personagem, missão ativa, ações, “Seus mods” e saves com foto." },
+        { "topic": "Menu de pausa", "set": "v1", "file": "02-pausa-opaco.html", "variant": "Céu opaco", "description": "Mesma tela e mesmo HTML. O Theme Pack só troca o fundo translúcido por um sólido." },
+        { "topic": "Menu de pausa", "set": "v1", "file": "03-pausa-limpo.html", "variant": "Céu limpo", "description": "Mesma tela sem cantos nem losangos, painéis mais leves." },
+        { "topic": "Central de Mods", "set": "v1", "file": "04-central-mods-ceu.html", "variant": "Céu", "description": "Todos os menus de mods num lugar só, e opções de mods desenhadas pelo overhaul." },
+        { "topic": "Configurações · Aparência", "set": "v1", "file": "05-aparencia-ceu.html", "variant": "Céu", "description": "Troca de tema em jogo. Os temas variam fundo, ornamento e cor de destaque." }
+      ]
+    }
+  ]
+}

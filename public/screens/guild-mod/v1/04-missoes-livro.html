@@ -1,0 +1,71 @@
+<!doctype html><html lang="pt-br"><head><meta charset="utf-8"><link rel="stylesheet" href="gm.css">
+<style>
+.board{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;flex:1;grid-auto-rows:1fr}
+.ct{background:#f4ebd5;border:1px solid var(--bd);padding:22px 22px 18px;position:relative;display:flex;flex-direction:column;gap:10px;box-shadow:0 2px 0 rgba(90,60,20,.15),0 8px 18px rgba(70,45,10,.15)}
+.ct:nth-child(3n+1){transform:rotate(-.6deg)}.ct:nth-child(3n+2){transform:rotate(.4deg)}.ct:nth-child(3n){transform:rotate(-.2deg)}
+.ct .t{font-family:var(--hf);font-size:25px;line-height:1.05}
+.ct .giver{font-family:var(--hf);font-style:italic;color:var(--mu);font-size:16px}
+.ct .meta{display:flex;gap:6px;flex-wrap:wrap}
+.ct .ft{margin-top:auto;display:flex;align-items:center;border-top:1px dashed var(--bd);padding-top:10px;font-size:14.5px}
+.chip{white-space:nowrap}.seal+.giver+.t{padding-right:52px}
+.ct.sel{outline:3px solid var(--ac);outline-offset:3px}
+.pin{position:absolute;top:-8px;left:50%;width:16px;height:16px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#c9564a,#6e1c15);box-shadow:0 2px 3px rgba(0,0,0,.35)}
+.seal{position:absolute;right:16px;top:14px;width:46px;height:46px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#b23a2c,#6b1810);display:grid;place-items:center;color:#f1d9c0;font-family:var(--hf);font-size:13px;box-shadow:0 2px 4px rgba(0,0,0,.3)}
+.letter{font-family:var(--hf);font-style:italic;font-size:19px;line-height:1.45;color:#3b2d1f}
+.btnp{padding:14px 18px;background:var(--ac);color:#f4e9d2;font-weight:600;display:flex;align-items:center;gap:12px;justify-content:center;font-size:16px}
+.t-livro .gp.sh{background:#eadfc6;color:#2b2117}
+.t-livro .side .gname{font-weight:400}
+</style></head>
+<body class="t-livro"><div class="app">
+<aside class="side" data-side></aside>
+<nav class="top row" data-nav="Missões"></nav>
+<main class="main">
+ <div class="row"><div class="col" style="gap:2px"><span class="h" style="font-size:36px;white-space:nowrap">Quadro de contratos</span><span class="mu" style="font-family:var(--hf);font-style:italic;font-size:18px">6 disponíveis · 3 em andamento</span></div><span class="sp"></span>
+  <span class="chip on">Todos</span><span class="chip">Pelo objetivo</span><span class="chip">Em campo</span><span class="chip">Por relatório</span></div>
+ <div class="board">
+  <div class="ct sel"><span class="pin"></span><span class="seal">JARL</span><span class="giver">do Jarl de Falkreath</span><div class="t">Bandidos na Torre de Bilegulch</div>
+   <div class="meta"><span class="tag ac">Em campo</span><span class="tag ok">★ Objetivo</span><span class="tag">Risco alto</span></div>
+   <div class="mu" style="font-size:15px;line-height:1.4">Um bando ataca viajantes na estrada do sul. O Jarl paga pela cabeça do chefe.</div>
+   <div class="ft"><span class="num">750 ouro · 260 XP</span><span class="sp"></span><span class="warn">expira em 4 dias</span></div></div>
+  <div class="ct"><span class="pin"></span><span class="giver">quadro da Sede</span><div class="t">Escoltar mineiros até Kynesgrove</div>
+   <div class="meta"><span class="tag">Por relatório</span><span class="tag">Risco baixo</span></div>
+   <div class="mu" style="font-size:15px;line-height:1.4">Trabalho simples. Bom para treinar novatos.</div>
+   <div class="ft"><span class="num">220 ouro · 80 XP</span><span class="sp"></span><span class="mu">3 dias de viagem</span></div></div>
+  <div class="ct"><span class="pin"></span><span class="giver">taberna Bannered Mare</span><div class="t">Lobos atacando a fazenda Pelagia</div>
+   <div class="meta"><span class="tag ac">Em campo</span><span class="tag">Risco baixo</span></div>
+   <div class="mu" style="font-size:15px;line-height:1.4">Severio pede ajuda. Perto da Sede.</div>
+   <div class="ft"><span class="num">120 ouro · 60 XP</span><span class="sp"></span><span class="mu">meio dia</span></div></div>
+  <div class="ct"><span class="pin"></span><span class="giver">carta anônima</span><div class="t">Recuperar carga roubada em Riften</div>
+   <div class="meta"><span class="tag">Por relatório</span><span class="tag bad">Fama −</span><span class="tag">Risco médio</span></div>
+   <div class="mu" style="font-size:15px;line-height:1.4">Paga bem e não faz perguntas. Pode irritar a guarda de Riften.</div>
+   <div class="ft"><span class="num">900 ouro · 150 XP</span><span class="sp"></span><span class="warn">expira em 2 dias</span></div></div>
+  <div class="ct"><span class="pin"></span><span class="seal">JARL</span><span class="giver">do Jarl de Whiterun</span><div class="t">Necromantes em Rannveig's Fast</div>
+   <div class="meta"><span class="tag ac">Em campo</span><span class="tag">Risco muito alto</span></div>
+   <div class="mu" style="font-size:15px;line-height:1.4">Exige guilda <b>registrada</b>.</div>
+   <div class="ft"><span class="num">1.400 ouro · 420 XP</span><span class="sp"></span><span class="bad">🔒 bloqueado</span></div></div>
+  <div class="ct"><span class="pin"></span><span class="giver">Belethor, mercador</span><div class="t">Trazer 20 peles de lobo</div>
+   <div class="meta"><span class="tag">Por relatório</span><span class="tag">Caçadores</span><span class="idea">ideia</span></div>
+   <div class="mu" style="font-size:15px;line-height:1.4">Contrato de coleta: o caçador volta com o material, e o excedente vai para o baú da Sede.</div>
+   <div class="ft"><span class="num">300 ouro · 70 XP</span><span class="sp"></span><span class="mu">2 dias</span></div></div>
+ </div>
+</main>
+<aside class="det">
+ <span class="cap">Contrato</span>
+ <div class="h" style="font-size:36px;line-height:1.05;font-weight:400">Bandidos na Torre de Bilegulch</div>
+ <div class="letter">“Ao mestre da Companhia: há duas semanas um bando atacou carroças na estrada do sul. Tragam-me a cabeça do chefe e a estrada de volta.”<br><span style="float:right">— Siddgeir, Jarl de Falkreath</span></div>
+ <div class="hr" style="margin:6px 0"></div>
+ <div class="col">
+  <div class="kv"><span>Modo</span><span>Em campo (viagem real)</span></div>
+  <div class="kv"><span>Local</span><span>Falkreath Hold · 1,5 dia</span></div>
+  <div class="kv"><span>Inimigos estimados</span><span>8–12 bandidos + chefe</span></div>
+  <div class="kv"><span>Recompensa</span><span class="ac">750 ouro · 260 XP (+30% objetivo)</span></div>
+  <div class="kv"><span>Vagas em campo</span><span class="bad">0 de 2 livres</span></div>
+ </div>
+ <div style="padding:14px;border:1px dashed var(--bd);font-size:15px;line-height:1.45"><span class="idea">ideia</span> <b>Equipe sugerida:</b> 2 guerreiros + 1 mago. Uthgerd volta amanhã. Dá para <b>reservar</b> o contrato até lá.</div>
+ <span class="sp"></span>
+ <div class="btnp"><span class="gp a">A</span>Montar equipe</div>
+ <div class="row" style="justify-content:center;gap:26px"><span class="btn"><span class="gp y">Y</span>Reservar</span><span class="btn"><span class="gp x">X</span>Recusar</span></div>
+</aside>
+<footer class="foot"><span style="font-size:14.5px;opacity:.75">📖 Livro-razão · Sede (acesso completo)</span><span class="sp"></span>
+ <span class="btn"><span class="gp a">A</span>Abrir</span><span class="btn"><span class="gp st">R3</span>Filtrar</span><span class="btn"><span class="gp sh">LB</span><span class="gp sh">RB</span>Abas</span><span class="btn"><span class="gp b">B</span>Voltar</span></footer>
+</div><script src="parts.js"></script></body></html>

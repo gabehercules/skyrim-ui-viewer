@@ -1,0 +1,36 @@
+<!doctype html><html lang="pt-br"><head><meta charset="utf-8"><link rel="stylesheet" href="sky.css">
+<style>
+.transl .veil{background:linear-gradient(90deg,rgba(5,5,6,.85),rgba(5,5,6,.3) 30%,rgba(5,5,6,.15) 50%,rgba(5,5,6,.3) 70%,rgba(5,5,6,.85))!important}
+.p1{position:absolute;left:60px;top:110px;width:430px;padding:30px 32px}
+.p2{position:absolute;right:60px;top:110px;width:430px;padding:30px 32px}
+.ring{position:absolute;left:540px;top:640px;width:760px;height:250px;border:2px dashed rgba(232,229,222,.95);border-radius:50%;box-shadow:0 0 30px rgba(255,255,255,.12) inset}
+.you{position:absolute;left:920px;top:760px;transform:translate(-50%,-50%) rotate(45deg);width:14px;height:14px;background:var(--tx);box-shadow:0 0 16px #fff}
+.ck{display:grid;grid-template-columns:22px 1fr;gap:10px;padding:6px 0;font-size:16px}
+.cnr{position:absolute;width:46px;height:46px;border-color:var(--ln2);border-style:solid}
+</style></head>
+<body class="transl"><div class="bg" style="background-image:url(bg/base-03-vila.jpg)"></div><div class="veil"></div><div class="mask"></div><div class="L">
+<i class="cnr" style="left:24px;top:24px;border-width:1px 0 0 1px"></i><i class="cnr" style="right:24px;top:24px;border-width:1px 1px 0 0"></i><i class="cnr" style="left:24px;bottom:86px;border-width:0 0 1px 1px"></i><i class="cnr" style="right:24px;bottom:86px;border-width:0 1px 1px 0"></i>
+<nav class="tabs" data-tabs="Sede"></nav>
+<div class="p1 fr">
+ <div class="lab n" style="gap:10px"><span class="dmd f gd"></span>Sede atual</div>
+ <div class="t1" style="font-size:30px;margin-top:14px">Halted Stream Camp</div>
+ <div class="mu" style="margin-top:6px">Whiterun Hold · acampamento e mina</div>
+ <div class="rule d"></div>
+ <div class="col"><div class="kv"><span>Camas</span><span>8 (7 ocupadas)</span></div><div class="kv"><span>Estandarte</span><span>Plantado</span></div><div class="kv"><span>Forja</span><span>Sim</span></div><div class="kv"><span>Quadro de contratos</span><span>Sim</span></div></div>
+ <div class="btn" style="margin-top:22px">Viajar para a Sede</div>
+</div>
+<div class="p2 fr">
+ <div class="lab n" style="gap:10px">Estabelecer Sede aqui</div>
+ <div class="t1" style="font-size:30px;margin-top:14px">Riverwood</div>
+ <div class="mu" style="margin-top:6px">Vila · Whiterun Hold</div>
+ <div class="rule d"></div>
+ <div class="ck"><span>✕</span><span>Vilas e cidades não podem ser Sede.</span></div>
+ <div class="ck mu"><span>✓</span><span>Não pertence a outra guilda.</span></div>
+ <div class="ck mu"><span>✓</span><span>Nenhum inimigo por perto.</span></div>
+ <div class="mu" style="font-size:14.5px;line-height:1.5;margin-top:14px">Lugares possíveis por perto: Embershard Mine (limpar antes) ou campo aberto a 300 passos.</div>
+ <div class="btn dis" style="margin-top:22px">Estabelecer Sede aqui</div>
+</div>
+<div class="ring"></div><div class="you"></div>
+<div class="tag" style="position:absolute;left:1180px;top:700px;color:var(--tx)">Raio da Sede</div>
+<div class="keys"><span class="kb"><b class="g">A</b>Estabelecer Sede</span><span class="kb"><b class="g">Y</b>Viajar para a Sede</span><span class="kb"><b>R3</b>Mostrar raio</span><span class="kb"><b class="g">B</b>Voltar</span><span class="sp"></span><span>Livro-razão · na Sede</span></div>
+</div><script src="parts.js"></script></body></html>

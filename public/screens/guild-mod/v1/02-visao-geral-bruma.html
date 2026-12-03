@@ -1,0 +1,120 @@
+<!doctype html><html lang="pt-br"><head><meta charset="utf-8"><link rel="stylesheet" href="gm.css">
+<style>
+.side{padding:40px 34px;display:flex;flex-direction:column;gap:22px}
+.gname{font-size:34px;line-height:1.05}
+.main{padding:30px 34px;display:flex;flex-direction:column;gap:22px;overflow:hidden}
+.kpi{padding:20px 22px;display:flex;flex-direction:column;gap:10px}
+.kpi small{font-size:14px}
+.sec{padding:22px 24px}
+.sech{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.sech .h{font-size:25px}
+.mrow{display:grid;grid-template-columns:1.5fr 1fr 150px 120px;gap:18px;align-items:center;padding:13px 4px;border-top:1px solid var(--bd)}
+.mrow:first-of-type{border-top:0}
+.avs{display:flex}.avs .av{width:34px;height:34px;font-size:15px;margin-left:-8px;border:2px solid var(--pn)}.avs .av:first-child{margin-left:0}
+.feed li{list-style:none;display:grid;grid-template-columns:120px 1fr;gap:14px;padding:9px 0;border-top:1px dashed var(--bd);font-size:15.5px}
+.feed li:first-child{border-top:0}
+.det{padding:34px 30px;display:flex;flex-direction:column;gap:16px}
+.alert{display:flex;gap:12px;padding:12px 14px;border-radius:8px;background:var(--pn2);font-size:15px;line-height:1.4;border-left:3px solid var(--warn)}
+.alert.b{border-left-color:var(--bad)}.alert.o{border-left-color:var(--ok)}
+.mapbox{height:180px;border-radius:10px;border:1px solid var(--bd);background:
+ radial-gradient(circle at 62% 46%,rgba(201,164,92,.5) 0 5px,transparent 6px),
+ radial-gradient(circle at 38% 64%,rgba(235,228,212,.7) 0 4px,transparent 5px),
+ linear-gradient(135deg,#232830,#1b1f25);position:relative;overflow:hidden}
+.mapbox svg{position:absolute;inset:0}
+.app{padding:22px;gap:18px;grid-template-rows:84px 1fr 60px}
+.side,.det,.top,.foot{background:var(--pn);backdrop-filter:blur(22px) saturate(1.2);border:1px solid var(--bd);border-radius:var(--r)}
+.top{padding-right:30px}.foot{padding:0 28px}
+.pn{background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.12)}
+.main{padding:0;background:var(--pn);backdrop-filter:blur(22px);border:1px solid var(--bd);border-radius:var(--r);padding:24px}
+.tab{padding-bottom:18px}.tabs .gp{margin-bottom:18px}
+.alert{background:rgba(255,255,255,.06)}
+.mapbox{background:radial-gradient(circle at 62% 46%,rgba(159,214,226,.7) 0 5px,transparent 6px),radial-gradient(circle at 38% 64%,rgba(255,255,255,.8) 0 4px,transparent 5px),rgba(255,255,255,.04)}
+.mapbox path{stroke:#9fd6e2}
+.avs .av{border-color:rgba(20,26,34,.9)}
+</style></head>
+<body class="t-bruma"><div class="bgimg" style="background-image:url(bg/base-02-vale.jpg)"></div><div class="shade"></div><div class="app">
+<aside class="side">
+ <div class="row" style="align-items:flex-start;gap:18px"><div data-crest="86"></div>
+  <div class="col" style="gap:8px;padding-top:6px"><span class="cap">Guilda</span><div class="h gname">Companhia do Corvo Cinzento</div></div></div>
+ <div class="row" style="flex-wrap:wrap;gap:8px"><span class="tag">Rótulo: Mercenários</span><span class="tag warn">● Não registrada</span></div>
+ <div class="col" style="gap:8px"><div class="row"><span class="cap">Nível da guilda</span><span class="sp"></span><span class="h ac" style="font-size:26px">4</span></div>
+  <div class="bar"><i style="width:62%"></i></div><div class="row mu" style="font-size:14px"><span class="num">1.860 / 3.000 XP</span><span class="sp"></span><span>2 pontos de recurso</span></div></div>
+ <div class="hr" style="margin:2px 0"></div>
+ <div class="col">
+  <div class="kv"><span>Membros</span><span class="num">7 / 8 camas <span class="mu">(teto 10)</span></span></div>
+  <div class="kv"><span>Tesouro</span><span class="num ac">4.820 ouro</span></div>
+  <div class="kv"><span>Fama</span><span class="num">312</span></div>
+  <div class="kv"><span>Dívida de registro</span><span class="num warn">640 ouro</span></div>
+ </div>
+ <div class="hr" style="margin:2px 0"></div>
+ <div class="col" style="gap:8px"><span class="cap">Objetivo</span><div style="font-size:16.5px;line-height:1.35">Acabar com 100 grupos de bandidos</div>
+  <div class="bar ok"><i style="width:37%"></i></div><div class="row mu num" style="font-size:14px"><span>37 / 100</span><span class="sp"></span><span>+4 esta semana</span></div></div>
+ <span class="sp"></span>
+ <div class="col" style="gap:6px"><span class="cap">Sede</span><div>Halted Stream Camp</div><div class="mu" style="font-size:14.5px">Whiterun Hold · por location</div></div>
+</aside>
+
+<nav class="top row" style="padding-right:34px">
+ <div class="tabs"><span class="gp sh">LB</span>
+  <div class="tab on">Visão geral</div><div class="tab">Membros</div><div class="tab">Missões</div><div class="tab">Objetivo</div><div class="tab">Recursos</div><div class="tab">Sede</div>
+  <span class="gp sh">RB</span></div>
+ <span class="sp"></span>
+ <div class="col" style="align-items:flex-end;gap:4px"><span class="h" style="font-size:22px">Morndas, 17 de Last Seed</span><span class="mu" style="font-size:14px">4E 202 · 14h20</span></div>
+</nav>
+
+<main class="main">
+ <div class="grid4">
+  <div class="pn kpi"><span class="cap">Missões ativas</span><div class="stat"><b>3</b></div><small class="mu">2 em campo · 1 por relatório</small></div>
+  <div class="pn kpi"><span class="cap">Ouro nesta semana</span><div class="stat"><b class="ok">+1.240</b></div><small class="mu">−310 de manutenção e salários</small></div>
+  <div class="pn kpi"><span class="cap">Abates da guilda</span><div class="stat"><b>218</b></div><small class="mu">142 bandidos · 31 mortos-vivos</small></div>
+  <div class="pn kpi"><span class="cap">Ânimo <span class="idea">ideia</span></span><div class="stat"><b>Bom</b></div><small class="mu">Jenassa está ferida e irritada</small></div>
+ </div>
+ <section class="pn sec">
+  <div class="sech"><span class="h">Em andamento</span><span class="sp"></span><span class="tag">2 / 2 vagas em campo</span></div>
+  <div class="mrow" style="background:var(--sel);border-radius:8px;outline:1px solid var(--ac2);padding:13px 12px">
+   <div class="col" style="gap:4px"><b style="font-weight:600">Limpar o Forte Greymoor</b><span class="mu" style="font-size:14px">Em campo · contribui para o objetivo</span></div>
+   <div class="avs"><span class="av">U</span><span class="av">M</span><span class="av">E</span></div>
+   <div class="col" style="gap:6px"><div class="bar"><i style="width:55%"></i></div><span class="mu num" style="font-size:13px">em combate</span></div>
+   <span class="num" style="text-align:right">~1 dia</span></div>
+  <div class="mrow"><div class="col" style="gap:4px"><b style="font-weight:600">Escoltar a caravana de Ri'saad</b><span class="mu" style="font-size:14px">Por relatório · Whiterun → Markarth</span></div>
+   <div class="avs"><span class="av">B</span><span class="av">A</span></div><div class="col" style="gap:6px"><div class="bar"><i style="width:30%"></i></div><span class="mu num" style="font-size:13px">na estrada</span></div><span class="num" style="text-align:right">3 dias</span></div>
+  <div class="mrow"><div class="col" style="gap:4px"><b style="font-weight:600">Caçar o troll de Ivarstead</b><span class="mu" style="font-size:14px">Em campo</span></div>
+   <div class="avs"><span class="av">S</span></div><div class="col" style="gap:6px"><div class="bar warn"><i style="width:80%"></i></div><span class="warn num" style="font-size:13px">voltando, ferido</span></div><span class="num" style="text-align:right">6 h</span></div>
+ </section>
+ <section class="pn sec" style="flex:1">
+  <div class="sech"><span class="h">Crônica da guilda</span><span class="idea">ideia</span><span class="sp"></span><span class="mu" style="font-size:14px">registro automático do livro-razão</span></div>
+  <ul class="feed">
+   <li><span class="mu num">hoje, 09h</span><span>Uthgerd abateu o chefe do Forte Greymoor. <span class="ok">+1 grupo de bandidos (37/100)</span></span></li>
+   <li><span class="mu num">ontem</span><span>Stenvar foi ferido por um troll e está voltando para a Sede.</span></li>
+   <li><span class="mu num">15 Last Seed</span><span>Ahtar entrou para a guilda como <b>caçador</b>. A Sede tem 1 cama livre.</span></li>
+   <li><span class="mu num">14 Last Seed</span><span>Belrand e Ahtar voltaram da escolta com 300 ouro. Ânimo da guilda subiu.</span></li>
+   <li><span class="mu num">14 Last Seed</span><span>Um mensageiro do Jarl Balgruuf perguntou sobre o <span class="warn">registro da guilda</span>.</span></li>
+  </ul>
+ </section>
+</main>
+
+<aside class="det">
+ <span class="cap">Missão selecionada</span>
+ <div class="h" style="font-size:32px;line-height:1.05">Limpar o Forte Greymoor</div>
+ <div class="row" style="gap:8px"><span class="tag ac">Em campo</span><span class="tag ok">Objetivo +1</span><span class="tag">Risco alto</span></div>
+ <div class="mapbox"><svg viewBox="0 0 380 180"><path d="M144 115 C180 100 200 92 236 83" stroke="#c9a45c" stroke-width="2" stroke-dasharray="6 6" fill="none"/></svg>
+  <span style="position:absolute;left:24%;top:70%;font-size:13px" class="mu">Sede</span><span style="position:absolute;left:66%;top:34%;font-size:13px" class="ac">Greymoor</span></div>
+ <div class="col">
+  <div class="kv"><span>Equipe</span><span>Uthgerd, Marcurio, Erik</span></div>
+  <div class="kv"><span>Partiu</span><span class="num">16 Last Seed, 06h</span></div>
+  <div class="kv"><span>Recompensa</span><span class="num ac">600 ouro + 220 XP</span></div>
+  <div class="kv"><span>Chance estimada</span><span class="num ok">78%</span></div>
+ </div>
+ <span class="cap" style="margin-top:6px">Alertas</span>
+ <div class="alert"><span>⚠</span><span>Sua fama passou de 300. O <b>cobrador do Jarl</b> pode aparecer se a guilda continuar sem registro.</span></div>
+ <div class="alert o"><span>✓</span><span>1 cama livre. Dá para recrutar mais um membro.</span></div>
+</aside>
+
+<footer class="foot">
+ <span class="mu" style="font-size:14.5px">📖 Livro-razão · Sede <span class="ok">(acesso completo)</span></span><span class="sp"></span>
+ <span class="btn"><span class="gp a">A</span>Abrir missão</span>
+ <span class="btn"><span class="gp x">X</span>Chamar de volta</span>
+ <span class="btn"><span class="gp y">Y</span>Crônica completa</span>
+ <span class="btn"><span class="gp sh">LB</span><span class="gp sh">RB</span>Abas</span>
+ <span class="btn"><span class="gp b">B</span>Fechar o livro</span>
+</footer>
+</div><script src="parts.js"></script></body></html>

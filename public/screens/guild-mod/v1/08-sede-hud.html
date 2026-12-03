@@ -1,0 +1,50 @@
+<!doctype html><html lang="pt-br"><head><meta charset="utf-8"><link rel="stylesheet" href="gm.css">
+<style>
+.shade{background:linear-gradient(90deg,rgba(0,0,0,.85) 0,rgba(0,0,0,.55) 24%,rgba(0,0,0,0) 45%,rgba(0,0,0,0) 58%,rgba(0,0,0,.6) 74%,rgba(0,0,0,.88) 100%),linear-gradient(0deg,rgba(0,0,0,.6),transparent 18%)}
+.l{position:absolute;z-index:2;left:70px;top:70px;width:470px;display:flex;flex-direction:column;gap:18px}
+.r{position:absolute;z-index:2;right:70px;top:70px;width:500px;display:flex;flex-direction:column;gap:16px}
+.ln{height:1px;background:linear-gradient(90deg,rgba(255,255,255,.6),transparent)}
+.r .ln{background:linear-gradient(270deg,rgba(255,255,255,.6),transparent)}
+.chk{display:grid;grid-template-columns:28px 1fr;gap:10px;font-size:17px;line-height:1.4;padding:4px 0}
+.foot3{position:absolute;z-index:2;left:0;right:0;bottom:34px;display:flex;justify-content:center;gap:44px}
+.ring{position:absolute;z-index:2;left:540px;top:640px;width:760px;height:250px;border:2px dashed rgba(243,208,138,.85);border-radius:50%;box-shadow:0 0 40px rgba(243,208,138,.25) inset}
+.pin{position:absolute;z-index:2;transform:translate(-50%,-100%);display:flex;flex-direction:column;align-items:center;gap:4px;font-size:15px}
+.pin i{width:14px;height:14px;border-radius:50%;background:var(--ac);box-shadow:0 0 0 4px rgba(243,208,138,.25);display:block}
+.big{font-family:var(--hf);font-size:52px;line-height:1;font-weight:600}
+.cta{display:flex;gap:12px;align-items:center;font-size:18px;font-weight:600}
+</style></head>
+<body class="t-hud"><div class="bgimg" style="background-image:url(bg/base-03-vila.jpg)"></div><div class="shade"></div>
+<div class="l">
+ <div class="row" style="gap:14px"><span class="gp sh" style="background:#fff;color:#000">LB</span><span class="cap" style="color:#fff;white-space:nowrap;font-size:11.5px">Membros · Missões · Objetivo · Recursos · <span style="color:var(--ac)">Sede</span></span><span class="gp sh" style="background:#fff;color:#000">RB</span></div>
+ <div class="big">Sede</div><div class="ln"></div>
+ <div style="font-size:19px">Halted Stream Camp</div>
+ <div class="mu" style="font-size:16px;margin-top:-10px">Whiterun Hold · Sede por location (exterior + mina)</div>
+ <div class="col">
+  <div class="kv"><span>Camas</span><span>8 <span class="mu">(7 ocupadas)</span></span></div>
+  <div class="kv"><span>Teto de membros</span><span>10</span></div>
+  <div class="kv"><span>Pontos da Sede</span><span>cama · forja · quadro · reunião</span></div>
+  <div class="kv"><span>Estandarte</span><span class="ok">plantado</span></div>
+  <div class="kv"><span>Defesa <span class="idea" style="text-shadow:none">ideia</span></span><span class="warn">fraca · sem vigias</span></div>
+ </div>
+ <div class="ln"></div>
+ <div class="cta"><span class="gp y">Y</span>Viajar para a Sede <span class="mu" style="font-weight:400">(se não estiver em combate)</span></div>
+ <div class="cta"><span class="gp x">X</span>Ajustar pontos da Sede</div>
+</div>
+<div class="ring"></div>
+<div class="pin" style="left:920px;top:760px"><i></i><span>você</span></div>
+<div class="pin" style="left:1200px;top:700px"><span class="mu">raio 40 m</span></div>
+<div class="r">
+ <span class="cap" style="color:#fff;text-align:right">Estabelecer Sede aqui</span>
+ <div class="big" style="text-align:right;font-size:44px">Riverwood</div><div class="ln"></div>
+ <div class="mu" style="text-align:right;font-size:16px;margin-top:-6px">Vila · Whiterun Hold</div>
+ <div class="col">
+  <div class="chk"><span class="bad">✗</span><span>Vilas e cidades não podem ser Sede.</span></div>
+  <div class="chk"><span class="ok">✓</span><span>Não pertence a outra guilda.</span></div>
+  <div class="chk"><span class="ok">✓</span><span>Sem combate por perto.</span></div>
+ </div>
+ <div class="ln"></div>
+ <div style="font-size:16px;line-height:1.5;text-align:right"><span class="idea" style="text-shadow:none">ideia</span> Para guildas <b>clandestinas</b>, uma “Sede discreta” numa casa alugada da vila: sem estandarte, no máximo 3 membros.</div>
+ <div style="font-size:16px;line-height:1.5;text-align:right" class="mu">Mais perto: <span style="color:#fff">Riverwood Trader</span> (bloqueado) · <span style="color:#fff">Embershard Mine</span> (limpar antes) · <span style="color:#fff">campo aberto a 300 m</span> (Sede por raio)</div>
+</div>
+<div class="foot3"><span class="btn"><span class="gp a">A</span>Estabelecer Sede aqui <span class="bad">🔒</span></span><span class="btn"><span class="gp st">R3</span>Mostrar perímetro</span><span class="btn"><span class="gp b">B</span>Voltar</span></div>
+<script src="parts.js"></script></body></html>

@@ -1,0 +1,406 @@
+<!doctype html>
+<html lang="pt-br"><head><meta charset="utf-8"><title>GuildMaster · Menu da Guilda (protótipo)</title>
+<link rel="stylesheet" href="gm.css">
+<style>
+/* layouts por tela, copiados dos mockups v2 */
+.side{position:absolute;left:48px;top:40px;width:330px}
+#visao .ctr{position:absolute;left:450px;width:900px;top:96px;bottom:90px;display:flex;flex-direction:column}
+#visao .det,#objetivo .det,#tesouro .det{position:absolute;right:56px;top:150px;width:440px;padding:30px 32px}
+#visao .ms{padding:20px 18px;display:grid;grid-template-columns:1fr 200px 90px;gap:22px;align-items:center}
+#visao .log{display:grid;grid-template-columns:150px 1fr;gap:18px;padding:16px 0;border-bottom:1px solid var(--ln);font-size:16px}
+
+#membros .list{position:absolute;left:450px;top:150px;width:560px}
+#membros .mr{display:grid;grid-template-columns:1fr 150px;gap:10px;padding:15px 18px}
+#membros .det{position:absolute;left:1080px;right:56px;top:150px;bottom:110px;padding:34px 38px;display:flex;flex-direction:column}
+#membros .kc{display:grid;grid-template-columns:150px 1fr 40px;gap:14px;align-items:center;padding:6px 0;font-size:15px}
+#membros .kc .bar{height:5px}
+
+#contratos .list{position:absolute;left:450px;top:150px;width:600px}
+#contratos .cr{display:grid;grid-template-columns:22px 1fr 130px;gap:12px;padding:15px 18px}
+#contratos .det{position:absolute;left:1120px;right:56px;top:150px;bottom:110px;padding:34px 38px;display:flex;flex-direction:column}
+.q{font-family:Cinzel,serif;font-size:19px;line-height:1.6;color:#d8d4ca}
+
+#equipe .hd{position:absolute;left:0;right:0;top:60px;text-align:center}
+#equipe .left{position:absolute;left:120px;top:210px;width:360px}
+#equipe .mid{position:absolute;left:560px;top:210px;width:800px}
+#equipe .det{position:absolute;right:120px;top:210px;width:340px;padding:30px;display:flex;flex-direction:column;bottom:150px}
+#equipe .mm{display:grid;grid-template-columns:26px 1fr 160px;gap:14px;padding:15px 18px}
+.ck{width:16px;height:16px;border:1px solid var(--ln2);transform:rotate(45deg);margin-left:4px}
+.sel .ck{background:var(--tx);border-color:var(--tx)}
+.seg{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--ln2)}
+.seg div{padding:12px;text-align:center;font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:var(--mu)}
+.seg .s{background:rgba(232,229,222,.12);color:var(--tx)}
+.seg.on{border-color:var(--tx);box-shadow:0 0 0 1px rgba(232,229,222,.25)}
+.big{font-family:Cinzel;font-size:84px;text-align:center;line-height:1}
+
+#objetivo .hd{position:absolute;left:420px;right:540px;top:84px;text-align:center}
+#objetivo .tree{position:absolute;left:420px;right:540px;top:230px;bottom:80px}
+#objetivo .tree svg{position:absolute;left:0;top:0;width:100%;height:100%}
+.nd{position:absolute;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:10px;padding:8px 10px}
+.nd i{width:16px;height:16px;transform:rotate(45deg);border:1px solid var(--ln2);background:#0d0d0f;display:block}
+.nd.g i{background:var(--tx);border-color:var(--tx);box-shadow:0 0 14px rgba(255,255,255,.55)}
+.nd.a i{border-color:var(--gd);box-shadow:0 0 0 4px rgba(200,168,104,.15)}
+.nd.s i{width:22px;height:22px;background:var(--tx);box-shadow:0 0 22px rgba(255,255,255,.8),0 0 0 7px rgba(255,255,255,.08)}
+.nd span{font-size:12.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--mu);white-space:nowrap}
+.nd.g span,.nd.s span,.nd.on span{color:var(--tx)}
+.nd.on{background:rgba(232,229,222,.08);outline:1px solid var(--ln2)}
+.br{position:absolute;transform:translateX(-50%);font-family:Cinzel;font-size:15px;letter-spacing:.22em;color:var(--mu);text-transform:uppercase}
+
+#tesouro .ctr{position:absolute;left:450px;width:860px;top:96px}
+#tesouro .lg{display:grid;grid-template-columns:170px 1fr 120px;gap:18px;padding:14px 4px;border-bottom:1px solid var(--ln);font-size:16px}
+
+#sede .p1{position:absolute;left:60px;top:110px;width:430px;padding:30px 32px}
+#sede .p2{position:absolute;right:60px;top:110px;width:430px;padding:30px 32px}
+#sede .ckl{display:grid;grid-template-columns:22px 1fr;gap:10px;padding:6px 0;font-size:16px}
+.cnr{position:absolute;width:46px;height:46px;border-color:var(--ln2);border-style:solid}
+
+#fundar .pn1{position:absolute;left:370px;top:80px;width:1180px;bottom:120px;padding:44px 60px;display:grid;grid-template-columns:1fr 1fr;gap:60px}
+.inp{font-family:Cinzel;font-size:30px;border-bottom:1px solid var(--ln2);padding:6px 0 10px;letter-spacing:.04em}
+.inp.on{border-bottom-color:var(--tx)}
+.inp.on::after{content:"";display:inline-block;width:1px;height:28px;background:var(--tx);vertical-align:-3px;margin-left:4px}
+.op{padding:11px 16px;display:flex;align-items:center;gap:12px;font-size:15.5px}
+.op .dmd{color:var(--dim)}
+.op.pick .dmd{color:var(--tx);background:var(--tx)}
+.crs{display:flex;gap:22px;margin-top:14px}
+.crs>div{padding:10px;border:1px solid transparent}
+.crs>div.pick{border-color:var(--ln2);background:rgba(232,229,222,.06)}
+.crs>div.on{border-color:var(--tx);background:rgba(232,229,222,.12)}
+
+#remoto .pn1{position:absolute;left:410px;top:210px;width:1100px;height:600px;padding:40px 50px;display:grid;grid-template-columns:330px 1fr;gap:50px}
+#remoto .ms{display:grid;grid-template-columns:1fr 180px 80px;gap:18px;align-items:center;padding:14px 16px}
+#remoto .ac{padding:10px 8px;border-bottom:1px solid var(--ln);font-size:15.5px;justify-content:space-between}
+#remoto .ac.off{color:var(--dim)}
+
+#relatorio .pn1{position:absolute;left:520px;top:70px;width:880px;padding:50px 70px}
+#relatorio .pn1 p{font-family:Cinzel;font-size:19px;line-height:1.7;color:#ddd9cf;margin-bottom:16px}
+.res{display:grid;grid-template-columns:repeat(3,1fr);margin:10px 0 22px;border-top:1px solid var(--ln);border-bottom:1px solid var(--ln)}
+.res div{padding:16px;text-align:center}
+.res b{display:block;font-family:Cinzel;font-size:30px;font-weight:500}
+</style></head>
+<body>
+<div id="stage" class="transl hidden">
+<div class="veil"></div>
+
+<!-- ============ ABA: VISÃO GERAL ============ -->
+<section class="scr" id="visao" data-tab="Visão geral">
+ <div class="side" data-side></div>
+ <nav class="tabs" data-tabs></nav>
+ <div class="ctr">
+  <div style="text-align:center"><div class="t1" style="font-size:40px">Companhia do Corvo Cinzento</div>
+   <div class="mu" style="margin-top:8px;font-size:15px">Morndas, 17 de Last Seed, 4E 202 · 14h20</div></div>
+  <div class="lab" style="margin-top:70px">Em andamento</div>
+  <div class="col" style="margin-top:12px">
+   <div class="it ms" data-nav data-t="Forte Greymoor" data-s="Bandidos tomaram o forte ao norte de Whiterun. A equipe partiu ontem cedo e está em combate." data-e="Uthgerd, Marcurio, Erik" data-r="600 ouro" data-v="cerca de 1 dia"><div class="col" style="gap:4px"><span class="nm">Forte Greymoor</span><span class="mu" style="font-size:14px">Em campo · Uthgerd, Marcurio, Erik</span></div><div class="bar"><i style="width:55%"></i></div><span class="num" style="text-align:right">1 dia</span></div>
+   <div class="it ms" data-nav data-t="Caravana de Ri'saad" data-s="Escolta da caravana khajiit pela estrada de Markarth. O resultado chega por carta." data-e="Borgakh, Ahtar" data-r="300 ouro" data-v="cerca de 3 dias"><div class="col" style="gap:4px"><span class="nm">Caravana de Ri'saad</span><span class="mu" style="font-size:14px">Por relatório · Borgakh, Ahtar</span></div><div class="bar"><i style="width:30%"></i></div><span class="num" style="text-align:right">3 dias</span></div>
+   <div class="it ms" data-nav data-t="Troll de Ivarstead" data-s="O troll foi morto, mas Stenvar se feriu e está voltando devagar para a Sede." data-e="Stenvar" data-r="150 ouro" data-v="cerca de 6 horas"><div class="col" style="gap:4px"><span class="nm">Troll de Ivarstead</span><span class="mu" style="font-size:14px">Em campo · Stenvar, voltando ferido</span></div><div class="bar"><i style="width:80%"></i></div><span class="num" style="text-align:right">6 h</span></div>
+  </div>
+  <div class="lab" style="margin-top:64px">Registro</div>
+  <div class="col" style="margin-top:8px">
+   <div class="log"><span class="mu">Hoje, 9h</span><span>Uthgerd matou o chefe do Forte Greymoor. Objetivo: 37 de 100.</span></div>
+   <div class="log"><span class="mu">Ontem</span><span>Stenvar foi ferido por um troll e volta para a Sede.</span></div>
+   <div class="log"><span class="mu">15 de Last Seed</span><span>Ahtar entrou para a guilda. Resta 1 cama livre.</span></div>
+   <div class="log"><span class="mu">14 de Last Seed</span><span>Um mensageiro do Jarl Balgruuf perguntou sobre o registro da guilda.</span></div>
+  </div>
+ </div>
+ <div class="det fr">
+  <div class="lab n" style="gap:10px"><span class="dmd f gd"></span>Em campo · Objetivo</div>
+  <div class="t1" style="font-size:30px;margin-top:14px" data-b="t">Forte Greymoor</div>
+  <div class="rule d"></div>
+  <div style="font-size:16px;line-height:1.55" data-b="s"></div>
+  <div class="col" style="margin-top:18px">
+   <div class="kv"><span>Equipe</span><span data-b="e"></span></div>
+   <div class="kv"><span>Recompensa</span><span class="num" data-b="r"></span></div>
+   <div class="kv"><span>Volta em</span><span data-b="v"></span></div>
+  </div>
+  <div class="btn" style="margin-top:24px" data-nav data-act="msg:Chamado enviado (de mentira)">Chamar de volta</div>
+ </div>
+ <div class="keys" data-keys="A:Abrir,X:Chamar de volta,LBRB:Abas,B:Fechar o livro"></div>
+</section>
+
+<!-- ============ ABA: MEMBROS ============ -->
+<section class="scr" id="membros" data-tab="Membros">
+ <div class="side" data-side></div>
+ <nav class="tabs" data-tabs></nav>
+ <div style="position:absolute;left:450px;top:88px" class="row"><span class="t1" style="font-size:30px">Membros</span><span class="mu" style="margin-left:14px">7 de 8 camas</span></div>
+ <div class="list">
+  <div class="it mr" data-nav data-t="Uthgerd, a Inquebrável" data-s="Guerreira · Nord" data-l="Na guilda há 21 dias · Em missão no Forte Greymoor"><div class="col" style="gap:3px"><span class="nm">Uthgerd</span><span class="mu" style="font-size:14px">Guerreira · Forte Greymoor</span></div><span class="mu" style="text-align:right;font-size:14px">em missão</span></div>
+  <div class="it mr" data-nav data-t="Marcurio" data-s="Mago · Imperial" data-l="Na guilda há 19 dias · Em missão no Forte Greymoor"><div class="col" style="gap:3px"><span class="nm">Marcurio</span><span class="mu" style="font-size:14px">Mago · Forte Greymoor</span></div><span class="mu" style="text-align:right;font-size:14px">em missão</span></div>
+  <div class="it mr" data-nav data-t="Erik, o Matador" data-s="Guerreiro · Nord" data-l="Na guilda há 12 dias · Em missão no Forte Greymoor"><div class="col" style="gap:3px"><span class="nm">Erik</span><span class="mu" style="font-size:14px">Guerreiro · Forte Greymoor</span></div><span class="mu" style="text-align:right;font-size:14px">em missão</span></div>
+  <div class="it mr" data-nav data-t="Jenassa" data-s="Caçadora · Dunmer" data-l="Na guilda há 15 dias · Ferida, descansa na Sede"><div class="col" style="gap:3px"><span class="nm">Jenassa</span><span class="mu" style="font-size:14px">Caçadora · na Sede</span></div><span style="text-align:right;font-size:14px">ferida</span></div>
+  <div class="it mr" data-nav data-t="Borgakh, a Coração de Aço" data-s="Ferreira · Orc" data-l="Na guilda há 9 dias · Trabalhando na forja da Sede"><div class="col" style="gap:3px"><span class="nm">Borgakh</span><span class="mu" style="font-size:14px">Ferreira · na Sede</span></div><span class="mu" style="text-align:right;font-size:14px">na forja</span></div>
+  <div class="it mr" data-nav data-t="Ahtar" data-s="Caçador · Redguard" data-l="Na guilda há 2 dias · Na estrada para Markarth"><div class="col" style="gap:3px"><span class="nm">Ahtar</span><span class="mu" style="font-size:14px">Caçador · estrada para Markarth</span></div><span class="mu" style="text-align:right;font-size:14px">em missão</span></div>
+  <div class="it mr" data-nav data-t="Stenvar" data-s="Guerreiro · Nord" data-l="Na guilda há 17 dias · Ferido, voltando para a Sede"><div class="col" style="gap:3px"><span class="nm">Stenvar</span><span class="mu" style="font-size:14px">Guerreiro · voltando</span></div><span style="text-align:right;font-size:14px">ferido</span></div>
+  <div class="it mr off"><div class="col" style="gap:3px"><span class="nm">Cama livre</span><span style="font-size:14px">Converse com alguém para recrutar</span></div><span></span></div>
+ </div>
+ <div class="det fr">
+  <div class="lab n" style="gap:10px"><span class="dmd f gd"></span><span data-b="s"></span></div>
+  <div class="t1" style="font-size:38px;margin-top:14px" data-b="t"></div>
+  <div class="mu" style="margin-top:8px" data-b="l"></div>
+  <div class="rule d" style="margin:22px 0"></div>
+  <div class="lab">Habilidades</div>
+  <div class="row" style="gap:34px;margin-top:12px;font-size:16px"><span>Duas mãos <b style="font-weight:500">62</b></span><span>Armadura pesada <b style="font-weight:500">55</b></span><span>Bloqueio <b style="font-weight:500">40</b></span></div>
+  <div class="lab" style="margin-top:30px">Feitos na guilda</div>
+  <div class="col" style="margin-top:10px">
+   <div class="kc"><span class="mu">Bandidos</span><div class="bar"><i style="width:78%"></i></div><span class="num" style="text-align:right">32</span></div>
+   <div class="kc"><span class="mu">Mortos-vivos</span><div class="bar"><i style="width:15%"></i></div><span class="num" style="text-align:right">6</span></div>
+   <div class="kc"><span class="mu">Animais</span><div class="bar"><i style="width:8%"></i></div><span class="num" style="text-align:right">3</span></div>
+  </div>
+  <div class="col" style="margin-top:12px">
+   <div class="kv"><span>Missões concluídas</span><span class="num">9 (1 falhou)</span></div>
+   <div class="kv"><span>Ouro trazido</span><span class="num">1.280</span></div>
+   <div class="kv"><span>Para o objetivo</span><span class="num">11 grupos</span></div>
+  </div>
+  <span class="sp"></span>
+  <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px"><div class="btn" data-nav>Seguir-me</div><div class="btn" data-nav>Voltar à Sede</div><div class="btn" data-nav>Dispensar</div></div>
+ </div>
+ <div class="keys" data-keys="A:Ações,Y:Enviar em contrato,LBRB:Abas,B:Fechar o livro"></div>
+</section>
+
+<!-- ============ ABA: CONTRATOS ============ -->
+<section class="scr" id="contratos" data-tab="Contratos">
+ <div class="side" data-side></div>
+ <nav class="tabs" data-tabs></nav>
+ <div style="position:absolute;left:450px;top:88px" class="row"><span class="t1" style="font-size:30px">Quadro de contratos</span></div>
+ <div class="list">
+  <div class="lab" style="margin-bottom:8px">Disponíveis</div>
+  <div class="it cr" data-nav data-act="equipe" data-t="Bandidos na Torre de Bilegulch" data-s="Jarl de Falkreath · Objetivo" data-q="“Um bando ataca carroças na estrada do sul. Tragam a cabeça do chefe e devolvam a estrada.”" data-a="— Siddgeir, Jarl de Falkreath" data-r="750 ouro"><span class="dmd f gd"></span><div class="col" style="gap:3px"><span class="nm">Torre de Bilegulch</span><span class="mu" style="font-size:14px">Jarl de Falkreath · em campo</span></div><span class="num" style="text-align:right">750 ouro</span></div>
+  <div class="it cr" data-nav data-act="equipe" data-t="Mineiros de Kynesgrove" data-s="Quadro da Sede" data-q="“Precisamos de braços fortes por uns dias. Pagamos em ouro e em minério.”" data-a="— Dravynea, a Pedreira" data-r="220 ouro"><span></span><div class="col" style="gap:3px"><span class="nm">Mineiros de Kynesgrove</span><span class="mu" style="font-size:14px">Quadro da Sede · por relatório</span></div><span class="num" style="text-align:right">220 ouro</span></div>
+  <div class="it cr" data-nav data-act="equipe" data-t="Lobos na fazenda Pelagia" data-s="Bannered Mare" data-q="“Os lobos levaram mais duas vacas. Alguém tem que dar um jeito nisso.”" data-a="— Severio Pelagia" data-r="120 ouro"><span></span><div class="col" style="gap:3px"><span class="nm">Lobos na fazenda Pelagia</span><span class="mu" style="font-size:14px">Bannered Mare · em campo</span></div><span class="num" style="text-align:right">120 ouro</span></div>
+  <div class="it cr" data-nav data-act="equipe" data-t="Carga roubada em Riften" data-s="Carta anônima" data-q="“Uma carga sumiu do cais. Achem-na antes que a Guilda dos Ladrões venda tudo.”" data-a="— sem assinatura" data-r="900 ouro"><span></span><div class="col" style="gap:3px"><span class="nm">Carga roubada em Riften</span><span class="mu" style="font-size:14px">Carta anônima · por relatório</span></div><span class="num" style="text-align:right">900 ouro</span></div>
+  <div class="it cr off"><span></span><div class="col" style="gap:3px"><span class="nm">Rannveig's Fast</span><span style="font-size:14px">Exige guilda registrada</span></div><span class="num" style="text-align:right">1.400 ouro</span></div>
+  <div class="mu" style="font-size:14px;margin-top:14px;display:flex;gap:8px;align-items:center"><span class="dmd f gd"></span>conta para o objetivo da guilda</div>
+  <div class="lab" style="margin:30px 0 8px">Em andamento</div>
+  <div class="it cr" data-nav data-t="Forte Greymoor" data-s="Em andamento" data-q="“Bandidos tomaram o forte ao norte de Whiterun.”" data-a="— Jarl Balgruuf" data-r="600 ouro"><span></span><div class="col" style="gap:3px"><span class="nm">Forte Greymoor</span><span class="mu" style="font-size:14px">3 membros · volta em 1 dia</span></div><span class="mu" style="text-align:right">em campo</span></div>
+ </div>
+ <div class="det fr">
+  <div class="lab n" style="gap:10px"><span class="dmd f gd"></span><span data-b="s"></span></div>
+  <div class="t1" style="font-size:36px;margin-top:14px" data-b="t"></div>
+  <div class="rule d" style="margin:22px 0"></div>
+  <div class="q" data-b="q"></div>
+  <div class="mu" style="text-align:right;margin-top:8px" data-b="a"></div>
+  <div class="col" style="margin-top:26px">
+   <div class="kv"><span>Modo</span><span>Em campo</span></div>
+   <div class="kv"><span>Local</span><span>Falkreath Hold, 1 dia e meio</span></div>
+   <div class="kv"><span>Perigo</span><span>Alto</span></div>
+   <div class="kv"><span>Recompensa</span><span class="num" data-b="r"></span></div>
+   <div class="kv"><span>Prazo</span><span>4 dias</span></div>
+  </div>
+  <span class="sp"></span>
+  <div class="btn pri" data-nav data-act="equipe">Montar equipe</div>
+ </div>
+ <div class="keys" data-keys="A:Montar equipe,X:Recusar,LBRB:Abas,B:Fechar o livro"></div>
+</section>
+
+<!-- ============ SUBTELA: MONTAR EQUIPE (A em um contrato) ============ -->
+<section class="scr" id="equipe" data-sub="contratos">
+ <div class="hd"><div class="lab n" style="justify-content:center" data-b="contrato">Torre de Bilegulch</div><div class="t1" style="font-size:38px;margin-top:10px">Montar equipe</div></div>
+ <div class="left">
+  <div class="lab">Contrato</div>
+  <div class="col" style="margin-top:10px"><div class="kv"><span>Pedido por</span><span>Jarl de Falkreath</span></div><div class="kv"><span>Perigo</span><span>Alto</span></div><div class="kv"><span>Distância</span><span>1 dia e meio</span></div><div class="kv"><span>Recompensa</span><span>750 ouro</span></div></div>
+  <div class="lab" style="margin-top:34px">Modo</div>
+  <div class="seg" style="margin-top:12px" data-nav data-act="seg"><div class="s">Em campo</div><div>Por relatório</div></div>
+  <div class="mu" style="font-size:14.5px;line-height:1.5;margin-top:12px">Em campo, a equipe viaja de verdade e pode ser encontrada no caminho. Por relatório, o resultado chega por carta.</div>
+ </div>
+ <div class="mid">
+  <div class="lab" id="eqCount">Membros disponíveis · 2 de 4</div>
+  <div class="col" style="margin-top:10px">
+   <div class="it mm sel" data-nav data-first data-act="sel"><span class="ck"></span><div class="col" style="gap:3px"><span class="nm">Uthgerd</span><span class="mu" style="font-size:14px">Guerreira · volta amanhã</span></div><span class="mu" style="text-align:right;font-size:14px">Duas mãos 62</span></div>
+   <div class="it mm sel" data-nav data-act="sel"><span class="ck"></span><div class="col" style="gap:3px"><span class="nm">Marcurio</span><span class="mu" style="font-size:14px">Mago · volta amanhã</span></div><span class="mu" style="text-align:right;font-size:14px">Destruição 58</span></div>
+   <div class="it mm" data-nav data-act="sel"><span class="ck"></span><div class="col" style="gap:3px"><span class="nm">Borgakh</span><span class="mu" style="font-size:14px">Ferreira · na Sede</span></div><span class="mu" style="text-align:right;font-size:14px">Uma mão 49</span></div>
+   <div class="it mm" data-nav data-act="sel"><span class="ck"></span><div class="col" style="gap:3px"><span class="nm">Erik</span><span class="mu" style="font-size:14px">Guerreiro · volta amanhã</span></div><span class="mu" style="text-align:right;font-size:14px">Uma mão 35</span></div>
+   <div class="it mm off"><span class="ck"></span><div class="col" style="gap:3px"><span class="nm">Jenassa</span><span style="font-size:14px">Ferida, descansa 2 dias</span></div><span></span></div>
+   <div class="it mm off"><span class="ck"></span><div class="col" style="gap:3px"><span class="nm">Ahtar</span><span style="font-size:14px">Em outra missão</span></div><span></span></div>
+   <div class="it mm off"><span class="ck"></span><div class="col" style="gap:3px"><span class="nm">Stenvar</span><span style="font-size:14px">Ferido, voltando</span></div><span></span></div>
+  </div>
+ </div>
+ <div class="det fr">
+  <div class="lab n" style="justify-content:center">Chance de sucesso</div>
+  <div class="big" style="margin-top:18px" id="eqChance">64%</div>
+  <div class="rule d" style="margin:24px 0"></div>
+  <div class="col"><div class="kv"><span>Partida</span><span>amanhã, 10h</span></div><div class="kv"><span>Volta</span><span>21 de Last Seed</span></div><div class="kv"><span>Provisões</span><span>60 ouro</span></div></div>
+  <span class="sp"></span>
+  <div class="btn pri" data-nav data-act="msg:Equipe enviada (de mentira)">Enviar equipe</div>
+ </div>
+ <div class="keys" data-keys="A:Marcar,X:Trocar modo,Y:Enviar,B:Voltar"></div>
+</section>
+
+<!-- ============ ABA: OBJETIVO ============ -->
+<section class="scr" id="objetivo" data-tab="Objetivo">
+ <div class="side" data-side></div>
+ <nav class="tabs" data-tabs></nav>
+ <div class="hd"><div class="t1" style="font-size:32px">Acabar com 100 grupos de bandidos</div>
+  <div class="mu" style="margin-top:8px;font-size:15px">37 de 100 · 2 pontos de recurso para gastar</div>
+  <div class="bar" style="width:520px;margin:16px auto 0"><i style="width:37%"></i></div></div>
+ <div class="tree">
+  <svg viewBox="0 0 960 760" preserveAspectRatio="none"><g stroke="rgba(232,229,222,.22)" stroke-width="1.2" fill="none">
+   <path d="M480 690 L190 560 M480 690 L480 560 M480 690 L770 560"/>
+   <path d="M190 560 V400 M190 400 L120 250 M190 400 L260 250 M120 250 V110"/>
+   <path d="M480 560 V400 M480 400 L400 250 M480 400 L560 250 M480 250 V110"/>
+   <path d="M770 560 V400 M770 400 L700 250 M770 400 L840 250 M840 250 V110"/></g>
+   <g stroke="rgba(232,229,222,.75)" stroke-width="1.6"><path d="M480 690 L190 560 M480 690 L480 560 M480 690 L770 560"/></g></svg>
+  <div class="nd s" data-nav data-t="Fundação" data-s="Concedido" data-d="A guilda existe. Tudo começa aqui." style="left:50%;top:90.8%"><i></i><span>Fundação</span></div>
+  <div class="br" style="left:19.8%;top:-2%">Sede</div><div class="br" style="left:50%;top:-2%">Contratos</div><div class="br" style="left:80.2%;top:-2%">Gente</div>
+  <div class="nd g" data-nav data-t="Camas extras" data-s="Sede · desbloqueado" data-d="A Sede ganha mais quatro camas." style="left:19.8%;top:73.7%"><i></i><span>Camas extras</span></div>
+  <div class="nd a" data-nav data-first data-t="Forja" data-s="Sede · 1 ponto" data-d="Uma forja aparece na Sede. Um membro ferreiro trabalha nela e melhora o equipamento dos outros membros." style="left:19.8%;top:52.6%"><i></i><span>Forja</span></div>
+  <div class="nd" data-nav data-t="Enfermaria" data-s="Sede · 1 ponto" data-d="Membros feridos se recuperam na metade do tempo." style="left:12.5%;top:32.9%"><i></i><span>Enfermaria</span></div>
+  <div class="nd" data-nav data-t="Cozinha" data-s="Sede · 1 ponto" data-d="Comida da Sede custa menos e os membros ficam mais satisfeitos." style="left:27.1%;top:32.9%"><i></i><span>Cozinha</span></div>
+  <div class="nd" data-nav data-t="Muralha" data-s="Sede · 2 pontos" data-d="A Sede ganha uma paliçada e resiste a ataques." style="left:12.5%;top:14.5%"><i></i><span>Muralha</span></div>
+  <div class="nd g" data-nav data-t="Quadro" data-s="Contratos · desbloqueado" data-d="Um quadro de contratos aparece na Sede." style="left:50%;top:73.7%"><i></i><span>Quadro</span></div>
+  <div class="nd a" data-nav data-t="Terceira equipe" data-s="Contratos · 1 ponto" data-d="Até três equipes podem estar fora ao mesmo tempo." style="left:50%;top:52.6%"><i></i><span>Terceira equipe</span></div>
+  <div class="nd" data-nav data-t="Contratos do Jarl" data-s="Contratos · 1 ponto" data-d="Jarls passam a oferecer contratos maiores." style="left:41.7%;top:32.9%"><i></i><span>Contratos do Jarl</span></div>
+  <div class="nd" data-nav data-t="Coleta" data-s="Contratos · 1 ponto" data-d="Membros na Sede coletam ingredientes e minério." style="left:58.3%;top:32.9%"><i></i><span>Coleta</span></div>
+  <div class="nd" data-nav data-t="Outras províncias" data-s="Contratos · 2 pontos" data-d="Contratos fora de Skyrim, resolvidos por relatório." style="left:50%;top:14.5%"><i></i><span>Outras províncias</span></div>
+  <div class="nd g" data-nav data-t="Recrutador" data-s="Gente · desbloqueado" data-d="Um recrutador na Sede apresenta candidatos." style="left:80.2%;top:73.7%"><i></i><span>Recrutador</span></div>
+  <div class="nd a" data-nav data-t="Treino" data-s="Gente · 1 ponto" data-d="Membros na Sede ganham experiência devagar." style="left:80.2%;top:52.6%"><i></i><span>Treino</span></div>
+  <div class="nd" data-nav data-t="Corvo" data-s="Gente · 1 ponto" data-d="Relatórios chegam por corvo, onde você estiver." style="left:72.9%;top:32.9%"><i></i><span>Corvo</span></div>
+  <div class="nd" data-nav data-t="Tabardo" data-s="Gente · 1 ponto" data-d="Membros usam um tabardo com o brasão da guilda." style="left:87.5%;top:32.9%"><i></i><span>Tabardo</span></div>
+  <div class="nd" data-nav data-t="Veteranos" data-s="Gente · 2 pontos" data-d="Membros de nível alto ganham uma vantagem própria." style="left:87.5%;top:14.5%"><i></i><span>Veteranos</span></div>
+ </div>
+ <div class="det fr">
+  <div class="lab n" style="gap:10px"><span class="dmd f gd"></span><span data-b="s"></span></div>
+  <div class="t1" style="font-size:32px;margin-top:14px" data-b="t"></div>
+  <div class="rule d"></div>
+  <div style="font-size:16px;line-height:1.55" data-b="d"></div>
+  <div class="btn pri" style="margin-top:24px" data-act="msg:Desbloqueado (de mentira)">Desbloquear</div>
+ </div>
+ <div class="keys" data-keys="A:Desbloquear,PAD:Mover,LBRB:Abas,B:Fechar o livro"></div>
+</section>
+
+<!-- ============ ABA: TESOURO ============ -->
+<section class="scr" id="tesouro" data-tab="Tesouro">
+ <div class="side" data-side></div>
+ <nav class="tabs" data-tabs></nav>
+ <div class="ctr">
+  <div style="text-align:center"><div class="lab n" style="justify-content:center">Baú da Sede</div><div class="t1" style="font-size:56px;margin-top:10px">4.820 <span style="font-size:26px">ouro</span></div></div>
+  <div class="lab" style="margin-top:60px">Livro-caixa</div>
+  <div class="col" style="margin-top:6px">
+   <div class="lg"><span class="mu">17 de Last Seed</span><span>Recompensa do Forte Greymoor</span><span class="num" style="text-align:right">+ 300</span></div>
+   <div class="lg"><span class="mu">16 de Last Seed</span><span>Provisões para o Forte Greymoor</span><span class="num mu" style="text-align:right">− 60</span></div>
+   <div class="lg"><span class="mu">15 de Last Seed</span><span>Salários da semana</span><span class="num mu" style="text-align:right">− 210</span></div>
+   <div class="lg"><span class="mu">15 de Last Seed</span><span>Taxa de recrutamento de Ahtar</span><span class="num mu" style="text-align:right">− 500</span></div>
+   <div class="lg"><span class="mu">14 de Last Seed</span><span>Escolta da caravana de Ri'saad</span><span class="num" style="text-align:right">+ 300</span></div>
+   <div class="lg"><span class="mu">12 de Last Seed</span><span>Lobos na fazenda Pelagia</span><span class="num" style="text-align:right">+ 120</span></div>
+   <div class="lg"><span class="mu">10 de Last Seed</span><span>Venda de peles para Belethor</span><span class="num" style="text-align:right">+ 180</span></div>
+   <div class="lg"><span class="mu">8 de Last Seed</span><span>Salários da semana</span><span class="num mu" style="text-align:right">− 180</span></div>
+   <div class="lg"><span class="mu">6 de Last Seed</span><span>Mineiros de Kynesgrove</span><span class="num" style="text-align:right">+ 220</span></div>
+   <div class="lg"><span class="mu">5 de Last Seed</span><span>Cama nova para a Sede</span><span class="num mu" style="text-align:right">− 90</span></div>
+  </div>
+ </div>
+ <div class="det fr">
+  <div class="lab n" style="gap:10px"><span class="dmd f gd"></span>Por semana</div>
+  <div class="t1" style="font-size:30px;margin-top:14px">Despesas fixas</div>
+  <div class="rule d"></div>
+  <div class="col"><div class="kv"><span>Salários (7 membros)</span><span class="num">210</span></div><div class="kv"><span>Comida da Sede</span><span class="num">70</span></div><div class="kv"><span>Manutenção</span><span class="num">30</span></div></div>
+  <div class="rule"></div>
+  <div class="kv" style="font-size:17px"><span>Total</span><span class="num">310 ouro</span></div>
+  <div class="mu" style="font-size:14.5px;line-height:1.5;margin-top:16px">Os salários saem do baú todo Morndas. Se faltar ouro, os membros ficam insatisfeitos.</div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:24px"><div class="btn" data-nav data-act="msg:Depositado (de mentira)">Depositar</div><div class="btn" data-nav data-act="msg:Retirado (de mentira)">Retirar</div></div>
+ </div>
+ <div class="keys" data-keys="A:Escolher,LBRB:Abas,B:Fechar o livro"></div>
+</section>
+
+<!-- ============ ABA: SEDE (véu leve: o mundo aparece no meio) ============ -->
+<section class="scr" id="sede" data-tab="Sede" data-light>
+ <div class="mask"></div>
+ <i class="cnr" style="left:24px;top:24px;border-width:1px 0 0 1px"></i><i class="cnr" style="right:24px;top:24px;border-width:1px 1px 0 0"></i><i class="cnr" style="left:24px;bottom:86px;border-width:0 0 1px 1px"></i><i class="cnr" style="right:24px;bottom:86px;border-width:0 1px 1px 0"></i>
+ <nav class="tabs" data-tabs></nav>
+ <div class="p1 fr">
+  <div class="lab n" style="gap:10px"><span class="dmd f gd"></span>Sede atual</div>
+  <div class="t1" style="font-size:30px;margin-top:14px">Halted Stream Camp</div>
+  <div class="mu" style="margin-top:6px">Whiterun Hold · acampamento e mina</div>
+  <div class="rule d"></div>
+  <div class="col"><div class="kv"><span>Camas</span><span>8 (7 ocupadas)</span></div><div class="kv"><span>Estandarte</span><span>Plantado</span></div><div class="kv"><span>Forja</span><span>Sim</span></div><div class="kv"><span>Quadro de contratos</span><span>Sim</span></div></div>
+  <div class="btn" style="margin-top:22px" data-nav data-act="msg:Viagem rápida (de mentira)">Viajar para a Sede</div>
+ </div>
+ <div class="p2 fr">
+  <div class="lab n" style="gap:10px">Estabelecer Sede aqui</div>
+  <div class="t1" style="font-size:30px;margin-top:14px">Riverwood</div>
+  <div class="mu" style="margin-top:6px">Vila · Whiterun Hold</div>
+  <div class="rule d"></div>
+  <div class="ckl"><span>✕</span><span>Vilas e cidades não podem ser Sede.</span></div>
+  <div class="ckl mu"><span>✓</span><span>Não pertence a outra guilda.</span></div>
+  <div class="ckl mu"><span>✓</span><span>Nenhum inimigo por perto.</span></div>
+  <div class="mu" style="font-size:14.5px;line-height:1.5;margin-top:14px">Lugares possíveis por perto: Embershard Mine (limpar antes) ou campo aberto a 300 passos.</div>
+  <div class="btn dis" style="margin-top:22px" data-nav data-act="msg:Aqui não pode ser Sede">Estabelecer Sede aqui</div>
+ </div>
+ <div class="keys" data-keys="A:Escolher,LBRB:Abas,B:Fechar o livro"></div>
+</section>
+
+<!-- ============ EXTRA: FUNDAR A GUILDA ============ -->
+<section class="scr" id="fundar" data-extra="Fundar a guilda">
+ <div class="pn1 fr">
+  <div class="col">
+   <div class="lab n">Livro-razão · primeira página</div>
+   <div class="t1" style="font-size:40px;margin-top:12px">Fundar a guilda</div>
+   <div class="rule d" style="margin:24px 0"></div>
+   <div class="lab">Nome</div><div class="inp" style="margin-top:10px" data-nav data-act="msg:Aqui abre o teclado na tela">Companhia do Corvo Cinzento</div>
+   <div class="lab" style="margin-top:34px">Rótulo</div>
+   <div class="col" style="margin-top:8px" data-group="rotulo">
+    <div class="it op pick" data-nav data-act="pick"><span class="dmd"></span>Mercenários</div><div class="it op" data-nav data-act="pick"><span class="dmd"></span>Caçadores</div><div class="it op" data-nav data-act="pick"><span class="dmd"></span>Ordem de cavaleiros</div><div class="it op" data-nav data-act="pick"><span class="dmd"></span>Exploradores</div><div class="it op" data-nav data-act="pick"><span class="dmd"></span>Ladrões <span class="mu" style="font-size:13.5px">· clandestina</span></div><div class="it op" data-nav data-act="pick"><span class="dmd"></span>Escrever outro</div>
+   </div>
+  </div>
+  <div class="col">
+   <div class="lab">Objetivo</div>
+   <div class="col" style="margin-top:8px" data-group="objetivo">
+    <div class="it op pick" data-nav data-act="pick"><span class="dmd"></span>Acabar com 100 grupos de bandidos</div><div class="it op" data-nav data-act="pick"><span class="dmd"></span>Destruir 25 covens de necromantes ou vampiros</div><div class="it op" data-nav data-act="pick"><span class="dmd"></span>Honra nas nove regiões de Skyrim</div><div class="it op" data-nav data-act="pick"><span class="dmd"></span>Atrapalhar os Thalmor em 30 contratos</div>
+   </div>
+   <div class="lab" style="margin-top:34px">Brasão</div>
+   <div class="crs" data-group="brasao"><div class="pick" data-nav data-act="pick" data-crest="70"></div>
+    <div data-nav data-act="pick"><svg width="70" height="80" viewBox="0 0 100 115"><path d="M8 8h84v44c0 29-19 46-42 56C27 98 8 81 8 52z" fill="rgba(232,229,222,.06)" stroke="#9b978f" stroke-width="2"/><path d="M50 24l11 30H39zM30 72h40v7H30z" fill="#9b978f"/></svg></div>
+    <div data-nav data-act="pick"><svg width="70" height="80" viewBox="0 0 100 115"><path d="M8 8h84v44c0 29-19 46-42 56C27 98 8 81 8 52z" fill="rgba(232,229,222,.06)" stroke="#9b978f" stroke-width="2"/><circle cx="50" cy="52" r="18" fill="none" stroke="#9b978f" stroke-width="4"/><path d="M50 24v56M22 52h56" stroke="#9b978f" stroke-width="3"/></svg></div>
+    <div data-nav data-act="pick"><svg width="70" height="80" viewBox="0 0 100 115"><path d="M8 8h84v44c0 29-19 46-42 56C27 98 8 81 8 52z" fill="rgba(232,229,222,.06)" stroke="#9b978f" stroke-width="2"/><path d="M8 8h42v100C27 98 8 81 8 52z" fill="#9b978f"/></svg></div></div>
+   <span class="sp"></span>
+   <div class="mu" style="font-size:14.5px;line-height:1.5">A guilda começa não registrada. A Sede é marcada depois, na aba Sede.</div>
+   <div class="btn pri" style="margin-top:18px" data-nav data-act="msg:Guilda fundada (de mentira)">Assinar e fundar</div>
+  </div>
+ </div>
+ <div class="keys" data-keys="A:Escolher,Y:Assinar,B:Fechar o livro" data-foot="Livro-razão"></div>
+</section>
+
+<!-- ============ EXTRA: MODO REMOTO (pelo Tween Menu, longe da Sede) ============ -->
+<section class="scr" id="remoto" data-extra="Modo remoto">
+ <div class="pn1 fr">
+  <div class="col">
+   <div class="row" style="gap:16px"><div data-crest="54"></div><div class="t1" style="font-size:22px">Corvo Cinzento</div></div>
+   <div class="col" style="margin-top:22px"><div class="kv"><span>Membros</span><span>7 de 8</span></div><div class="kv"><span>Tesouro</span><span>4.820 ouro</span></div><div class="kv"><span>Objetivo</span><span>37 de 100</span></div></div>
+   <span class="sp"></span>
+   <div class="lab">Longe da Sede</div>
+   <div class="mu" style="font-size:14.5px;line-height:1.5;margin-top:10px">Daqui você acompanha a guilda e dá ordens simples. O resto só com o livro-razão, na mesa da Sede.</div>
+  </div>
+  <div class="col">
+   <div class="lab">Em andamento</div>
+   <div class="col" style="margin-top:8px">
+    <div class="it ms" data-nav><span class="nm">Forte Greymoor</span><div class="bar"><i style="width:55%"></i></div><span class="num" style="text-align:right">1 dia</span></div>
+    <div class="it ms" data-nav><span class="nm">Caravana de Ri'saad</span><div class="bar"><i style="width:30%"></i></div><span class="num" style="text-align:right">3 dias</span></div>
+    <div class="it ms" data-nav><span class="nm">Troll de Ivarstead</span><div class="bar"><i style="width:80%"></i></div><span class="num" style="text-align:right">6 h</span></div>
+   </div>
+   <div class="lab" style="margin-top:30px">Ordens</div>
+   <div class="col" style="margin-top:6px">
+    <div class="it ac" data-nav data-act="msg:Membro a caminho (de mentira)"><span>Chamar um membro até você</span><span class="mu">disponível</span></div>
+    <div class="it ac" data-nav data-act="msg:Membro voltando (de mentira)"><span>Mandar um membro voltar à Sede</span><span class="mu">disponível</span></div>
+    <div class="it ac off"><span>Aceitar contratos, recrutar, gastar pontos</span><span>só na Sede</span></div>
+   </div>
+  </div>
+ </div>
+ <div class="keys" data-keys="A:Escolher,B:Voltar" data-foot="Pelo menu do jogo · longe da Sede"></div>
+</section>
+
+<!-- ============ EXTRA: RELATÓRIO (carta) ============ -->
+<section class="scr" id="relatorio" data-extra="Relatório">
+ <div class="pn1 fr">
+  <div style="text-align:center"><div class="lab n" style="justify-content:center">Relatório · Tirdas, 18 de Last Seed</div><div class="t1" style="font-size:36px;margin-top:12px">Forte Greymoor</div></div>
+  <div class="rule d" style="margin:24px 0 28px"></div>
+  <p>Mestre, o forte é nosso. Eram onze bandidos e um chefe que se dizia “Barão”. Ninguém de nós caiu, mas Erik levou um corte feio no braço e vai precisar de uns dias de descanso.</p>
+  <div class="res"><div><b>600</b><span class="lab n" style="justify-content:center">Ouro</span></div><div><b>+220</b><span class="lab n" style="justify-content:center">Experiência</span></div><div><b>38</b><span class="lab n" style="justify-content:center">de 100 grupos</span></div></div>
+  <p>Também achamos uma espada fina no baú do chefe. Mandamos para o baú da Sede ou você quer ela?</p>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:8px"><div class="btn pri" data-nav data-act="msg:Espada no baú da Sede (de mentira)">Baú da Sede</div><div class="btn" data-nav data-act="msg:Espada enviada a você (de mentira)">Mandar para mim</div></div>
+  <div class="mu" style="text-align:right;margin-top:24px;font-family:Cinzel;font-size:17px">— Uthgerd, a Inquebrável</div>
+ </div>
+ <div class="keys" data-keys="A:Escolher,B:Ler depois" data-foot="Carta da guilda"></div>
+</section>
+
+<div id="dbg"></div>
+<div id="toast"></div>
+</div>
+<script src="gm.js"></script>
+</body></html>

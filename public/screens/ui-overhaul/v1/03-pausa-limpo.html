@@ -1,0 +1,76 @@
+<!doctype html><html lang="pt-br"><head><meta charset="utf-8"><link rel="stylesheet" href="ui.css">
+<style>
+.date{position:absolute;right:56px;top:34px;font-size:14px;color:var(--mu);letter-spacing:.06em}
+.theme-perg .date{color:#c9bca0}
+.char{position:absolute;left:64px;top:118px;width:420px;padding:30px 32px}
+.menu{position:absolute;left:540px;top:118px;width:520px;padding:18px 0}
+.menu .it{padding:15px 26px}
+.menu .nm{font-size:25px}
+.menu .sub{font-size:14px;color:var(--mu)}
+.theme-ferro .menu .nm{font-size:30px}.theme-perg .menu .nm{font-size:27px}
+.grp{padding:16px 26px 6px}
+.det{position:absolute;left:1116px;top:118px;width:744px;padding:32px 36px}
+.slots{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:22px}
+.slot{border:1px solid var(--ln);border-radius:var(--rad);overflow:hidden;background:rgba(0,0,0,.18)}
+.theme-perg .slot{background:rgba(255,250,235,.5)}
+.slot .im{height:150px;background-size:cover;background-position:center;position:relative}
+.slot .im .t{position:absolute;left:10px;top:10px}
+.slot .bd{padding:12px 14px}
+.slot.new{display:grid;place-items:center;min-height:224px;border-style:dashed;border-color:var(--ln2)}
+.slot.on{outline:2px solid var(--hl-bar);outline-offset:-1px}
+.quest{position:absolute;left:64px;top:690px;width:420px;padding:24px 32px}
+.idea{z-index:5}
+</style></head>
+<body class="theme-ceu theme-limpo"><div class="bg" style="background-image:url(bg/base-03-vila.jpg)"></div><div class="veil"></div><div class="L">
+<nav class="tabs" data-tabs="Pausa"></nav>
+<div class="date num">Fredas, 19 de Last Seed, 4E 201 · 21h40</div>
+
+<div class="char fr">
+ <div class="lab">Personagem</div>
+ <div class="disp" style="font-size:42px;margin-top:14px">Hjalmar</div>
+ <div class="mu" style="margin-top:6px">Nord · Nível 23 · Guerreiro</div>
+ <div class="col" style="gap:8px;margin-top:18px"><div class="row mu num" style="font-size:13px"><span>Nível 24</span><span class="sp"></span><span>68%</span></div><div class="bar"><i style="width:68%"></i></div></div>
+ <div class="rule"></div>
+ <div class="kv"><span>Local</span><span>Whiterun · Breezehome</span></div>
+ <div class="kv"><span>Tempo de jogo</span><span class="num">41h 12min</span></div>
+ <div class="kv"><span>Ouro</span><span class="num">3.240</span></div>
+ <div class="kv"><span>Último save</span><span>há 6 min</span></div>
+</div>
+
+<div class="quest fr">
+ <div class="lab">Missão ativa</div>
+ <div class="disp" style="font-size:26px;margin-top:12px">A Garra Dourada</div>
+ <div style="margin-top:10px;font-size:.92em">Recupere a garra dourada em Bleak Falls Barrow.</div>
+ <div class="mu" style="margin-top:8px;font-size:14px">2 de 4 objetivos · Falkreath Hold</div>
+</div>
+
+<div class="menu onworld">
+ <div class="it"><span class="nm">Continuar</span><span class="sp"></span><span class="sub">Esc</span></div>
+ <div class="it on"><span class="nm">Salvar</span><span class="sp"></span><span class="sub">48 saves</span></div>
+ <div class="it"><span class="nm">Carregar</span><span class="sp"></span><span class="sub">último: há 6 min</span></div>
+ <div class="it"><span class="nm">Configurações</span></div>
+ <div class="it"><span class="nm">Controles</span></div>
+ <div class="it"><span class="nm">Ajuda</span></div>
+ <div class="grp lab">Seus mods</div>
+ <div class="it"><span class="nm">Guilda</span><span class="sp"></span><span class="tag ac">Corvo Cinzento</span></div>
+ <div class="it"><span class="nm">Central de mods</span><span class="sp"></span><span class="sub">37 com menu</span></div>
+ <div class="grp" style="padding-top:4px"><div class="rule" style="margin:6px 0"></div></div>
+ <div class="it"><span class="nm">Sair</span></div>
+</div>
+
+<div class="det fr">
+ <div class="lab">Salvar jogo</div>
+ <div class="row" style="margin-top:14px;align-items:flex-end"><div class="disp" style="font-size:32px;white-space:nowrap">Escolha um espaço</div><span class="sp"></span><span class="mu" style="font-size:14px">Autosave a cada 15 min · F5 salva rápido</span></div>
+ <div class="slots">
+  <div class="slot new"><div class="col" style="align-items:center;gap:10px"><div class="disp" style="font-size:44px;line-height:1">+</div><div class="disp" style="font-size:20px">Novo save</div><div class="mu" style="font-size:14px">Breezehome · 21h40</div></div></div>
+  <div class="slot on"><div class="im" style="background-image:url(bg/base-03-vila.jpg)"><span class="tag t" style="background:rgba(0,0,0,.55);color:#e8e5de;border-color:rgba(255,255,255,.3)">Save 48</span></div><div class="bd"><div class="row"><b style="font-weight:500">Whiterun</b><span class="sp"></span><span class="mu num" style="font-size:14px">há 6 min</span></div><div class="mu" style="font-size:14px;margin-top:3px">Nível 23 · 41h 06min</div></div></div>
+  <div class="slot"><div class="im" style="background-image:url(bg/base-02-vale.jpg)"><span class="tag t" style="background:rgba(0,0,0,.55);color:#e8e5de;border-color:rgba(255,255,255,.3)">Autosave</span></div><div class="bd"><div class="row"><b style="font-weight:500">Estrada para Riverwood</b><span class="sp"></span><span class="mu" style="font-size:14px">ontem</span></div><div class="mu" style="font-size:14px;margin-top:3px">Nível 23 · 40h 31min</div></div></div>
+  <div class="slot"><div class="im" style="background-image:url(bg/base-01-pedras.jpg)"><span class="tag t" style="background:rgba(0,0,0,.55);color:#e8e5de;border-color:rgba(255,255,255,.3)">Save 47</span></div><div class="bd"><div class="row"><b style="font-weight:500">Bleak Falls Barrow</b><span class="sp"></span><span class="mu" style="font-size:14px">ontem</span></div><div class="mu" style="font-size:14px;margin-top:3px">Nível 22 · 39h 50min</div></div></div>
+ </div>
+ <div class="row" style="margin-top:22px;gap:14px"><div class="btn pri" style="flex:1">Sobrescrever Save 48</div><div class="btn" style="width:200px">Renomear</div></div>
+</div>
+<span class="idea" style="left:1116px;top:96px">Ideia: saves com foto e nome</span>
+<span class="idea" style="left:540px;top:96px">Mods entram por API</span>
+
+<div class="keys"><span class="kb"><b class="g gA">A</b>Selecionar</span><span class="kb"><b class="g gB">B</b>Voltar</span><span class="kb"><b class="g gX">X</b>Apagar save</span><span class="kb"><b class="g gY">Y</b>Renomear</span><span class="kb"><b>LB</b><b>RB</b>Abas</span><span class="sp"></span><span>Tema: Céu · sem ornamentos</span></div>
+</div><script src="parts.js"></script></body></html>

@@ -1,0 +1,85 @@
+<!doctype html><html lang="pt-br"><head><meta charset="utf-8"><link rel="stylesheet" href="gm.css">
+<style>
+.side{padding:40px 34px;display:flex;flex-direction:column;gap:22px}
+.gname{font-size:34px;line-height:1.05}
+.main{padding:30px 34px;display:flex;flex-direction:column;gap:22px;overflow:hidden}
+.kpi{padding:20px 22px;display:flex;flex-direction:column;gap:10px}
+.kpi small{font-size:14px}
+.sec{padding:22px 24px}
+.sech{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.sech .h{font-size:25px}
+.mrow{display:grid;grid-template-columns:1.5fr 1fr 150px 120px;gap:18px;align-items:center;padding:13px 4px;border-top:1px solid var(--bd)}
+.mrow:first-of-type{border-top:0}
+.avs{display:flex}.avs .av{width:34px;height:34px;font-size:15px;margin-left:-8px;border:2px solid var(--pn)}.avs .av:first-child{margin-left:0}
+.feed li{list-style:none;display:grid;grid-template-columns:120px 1fr;gap:14px;padding:9px 0;border-top:1px dashed var(--bd);font-size:15.5px}
+.feed li:first-child{border-top:0}
+.det{padding:34px 30px;display:flex;flex-direction:column;gap:16px}
+.alert{display:flex;gap:12px;padding:12px 14px;border-radius:8px;background:var(--pn2);font-size:15px;line-height:1.4;border-left:3px solid var(--warn)}
+.alert.b{border-left-color:var(--bad)}.alert.o{border-left-color:var(--ok)}
+.mapbox{height:180px;border-radius:10px;border:1px solid var(--bd);background:
+ radial-gradient(circle at 62% 46%,rgba(201,164,92,.5) 0 5px,transparent 6px),
+ radial-gradient(circle at 38% 64%,rgba(235,228,212,.7) 0 4px,transparent 5px),
+ linear-gradient(135deg,#232830,#1b1f25);position:relative;overflow:hidden}
+.mapbox svg{position:absolute;inset:0}
+.app{padding:22px;gap:18px;grid-template-rows:84px 1fr 60px}
+.side,.det,.top,.foot{background:var(--pn);backdrop-filter:blur(22px) saturate(1.2);border:1px solid var(--bd);border-radius:var(--r)}
+.top{padding-right:30px}.foot{padding:0 28px}
+.pn{background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.12)}
+.main{padding:0;background:var(--pn);backdrop-filter:blur(22px);border:1px solid var(--bd);border-radius:var(--r);padding:24px}
+.tab{padding-bottom:18px}.tabs .gp{margin-bottom:18px}
+.alert{background:rgba(255,255,255,.06)}
+.mapbox{background:radial-gradient(circle at 62% 46%,rgba(159,214,226,.7) 0 5px,transparent 6px),radial-gradient(circle at 38% 64%,rgba(255,255,255,.8) 0 4px,transparent 5px),rgba(255,255,255,.04)}
+.mapbox path{stroke:#9fd6e2}
+.avs .av{border-color:rgba(20,26,34,.9)}
+.ch{display:flex;align-items:flex-end;gap:14px;height:210px;padding:10px 6px 0;border-bottom:1px solid var(--bd)}
+.ch .c{flex:1;display:flex;flex-direction:column;justify-content:flex-end;gap:3px;align-items:center;font-size:12.5px;color:var(--mu)}
+.ch .c i{display:block;width:100%;border-radius:4px 4px 0 0}
+.lg{display:grid;grid-template-columns:120px 1fr 130px;gap:14px;padding:10px 4px;border-top:1px solid var(--bd);font-size:15px}
+.lg:first-child{border-top:0}
+.inv{display:grid;grid-template-columns:repeat(6,1fr);gap:10px}
+.it{aspect-ratio:1;border-radius:10px;background:rgba(255,255,255,.05);border:1px solid var(--bd);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:13px;color:var(--mu)}
+.it b{font-size:26px;color:var(--tx)}
+</style></head>
+<body class="t-bruma"><div class="bgimg" style="background-image:url(bg/base-03-vila.jpg)"></div><div class="shade"></div><div class="app">
+<aside class="side" data-side></aside>
+<nav class="top row" data-nav="Recursos"></nav>
+<main class="main">
+ <div class="grid3">
+  <div class="pn kpi"><span class="cap">Tesouro</span><div class="stat"><b class="ac">4.820</b></div><small class="mu">ouro no baú da Sede</small></div>
+  <div class="pn kpi"><span class="cap">Saldo da semana</span><div class="stat"><b class="ok">+930</b></div><small class="mu">+1.240 entradas · −310 saídas</small></div>
+  <div class="pn kpi"><span class="cap">Fôlego</span><div class="stat"><b>15 semanas</b></div><small class="mu">se nenhum contrato pagar</small></div>
+ </div>
+ <div class="grid2" style="flex:1;grid-template-columns:1.15fr 1fr">
+  <section class="pn sec col" style="gap:14px"><div class="sech"><span class="h">Entradas e saídas</span><span class="sp"></span><span class="chip on">Semana</span><span class="chip">Mês</span></div>
+   <div class="ch"><div class="c"><i style="height:60px;background:var(--ok);opacity:.85"></i><i style="height:20px;background:var(--bad);opacity:.75;border-radius:0 0 4px 4px"></i><span>11</span></div><div class="c"><i style="height:75px;background:var(--ok);opacity:.85"></i><i style="height:30px;background:var(--bad);opacity:.75;border-radius:0 0 4px 4px"></i><span>12</span></div><div class="c"><i style="height:40px;background:var(--ok);opacity:.85"></i><i style="height:45px;background:var(--bad);opacity:.75;border-radius:0 0 4px 4px"></i><span>13</span></div><div class="c"><i style="height:90px;background:var(--ok);opacity:.85"></i><i style="height:25px;background:var(--bad);opacity:.75;border-radius:0 0 4px 4px"></i><span>14</span></div><div class="c"><i style="height:55px;background:var(--ok);opacity:.85"></i><i style="height:30px;background:var(--bad);opacity:.75;border-radius:0 0 4px 4px"></i><span>15</span></div><div class="c"><i style="height:110px;background:var(--ok);opacity:.85"></i><i style="height:35px;background:var(--bad);opacity:.75;border-radius:0 0 4px 4px"></i><span>16</span></div><div class="c"><i style="height:124px;background:var(--ok);opacity:.85"></i><i style="height:31px;background:var(--bad);opacity:.75;border-radius:0 0 4px 4px"></i><span>17</span></div></div>
+   <div class="col">
+    <div class="lg"><span class="mu num">17 Last Seed</span><span>Recompensa: Forte Greymoor (parcial)</span><span class="ok num" style="text-align:right">+300</span></div>
+    <div class="lg"><span class="mu num">16 Last Seed</span><span>Provisões: Forte Greymoor</span><span class="bad num" style="text-align:right">−60</span></div>
+    <div class="lg"><span class="mu num">15 Last Seed</span><span>Taxa de recrutamento: Ahtar</span><span class="bad num" style="text-align:right">−500</span></div>
+    <div class="lg"><span class="mu num">14 Last Seed</span><span>Recompensa: escolta de Ri'saad</span><span class="ok num" style="text-align:right">+300</span></div>
+   </div></section>
+  <section class="pn sec col" style="gap:14px"><div class="sech"><span class="h">Baú da Sede</span><span class="idea">ideia</span><span class="sp"></span><span class="mu" style="font-size:14px">o que os membros trazem</span></div>
+   <div class="inv"><div class="it"><b>34</b>peles</div><div class="it"><b>12</b>lingotes</div><div class="it"><b>21</b>ervas</div><div class="it"><b>8</b>poções</div><div class="it"><b>40</b>flechas</div><div class="it"><b>3</b>gemas</div></div>
+   <div class="hr" style="margin:4px 0"></div>
+   <span class="cap">Custos fixos (por semana)</span>
+   <div class="col"><div class="kv"><span>Salários (7 membros)</span><span class="num">−210</span></div><div class="kv"><span>Comida da Sede</span><span class="num">−70</span></div><div class="kv"><span>Manutenção</span><span class="num">−30</span></div><div class="kv"><span>Taxa do Jarl (se registrada)</span><span class="mu num">—</span></div></div>
+   <div class="alert" style="margin-top:auto"><span>⚠</span><span>Sem comida suficiente, o ânimo cai 1 nível por semana.</span></div>
+  </section>
+ </div>
+</main>
+<aside class="det">
+ <span class="cap">Divisão do espólio <span class="idea">ideia</span></span>
+ <div class="h" style="font-size:32px;line-height:1.05">Como a guilda paga</div>
+ <div class="mu" style="font-size:15px;line-height:1.45">Uma regra da casa que vale para todo contrato. Muda ânimo e lucro.</div>
+ <div class="col" style="gap:10px">
+  <div class="li"><span class="ck" style="width:22px;height:22px;border-radius:50%;border:2px solid var(--mu)"></span><div class="col"><b>Tudo para o tesouro</b><span class="mu" style="font-size:14px">mais ouro · ânimo cai</span></div></div>
+  <div class="li sel"><span style="width:22px;height:22px;border-radius:50%;border:6px solid var(--ac)"></span><div class="col"><b>Meio a meio</b><span class="mu" style="font-size:14px">equilíbrio · padrão</span></div></div>
+  <div class="li"><span style="width:22px;height:22px;border-radius:50%;border:2px solid var(--mu)"></span><div class="col"><b>Quem lutou leva mais</b><span class="mu" style="font-size:14px">ânimo sobe · tesouro cresce devagar</span></div></div>
+ </div>
+ <div class="hr" style="margin:4px 0"></div>
+ <span class="cap">Salário por função</span>
+ <div class="col"><div class="kv"><span>Guerreiro</span><span class="num">30 / semana</span></div><div class="kv"><span>Mago</span><span class="num">40 / semana</span></div><div class="kv"><span>Caçador</span><span class="num">25 / semana</span></div><div class="kv"><span>Ferreiro</span><span class="num">35 / semana</span></div></div>
+</aside>
+<footer class="foot"><span class="mu" style="font-size:14.5px">📖 Livro-razão · Sede <span class="ok">(acesso completo)</span></span><span class="sp"></span>
+ <span class="btn"><span class="gp a">A</span>Escolher</span><span class="btn"><span class="gp y">Y</span>Livro-caixa completo</span><span class="btn"><span class="gp sh">LB</span><span class="gp sh">RB</span>Abas</span><span class="btn"><span class="gp b">B</span>Voltar</span></footer>
+</div><script src="parts.js"></script></body></html>

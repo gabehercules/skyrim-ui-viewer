@@ -1,0 +1,56 @@
+<!doctype html><html lang="pt-br"><head><meta charset="utf-8"><link rel="stylesheet" href="ui.css">
+<style>
+.date{position:absolute;right:56px;top:34px;font-size:14px;color:var(--mu);letter-spacing:.06em}
+.list{position:absolute;left:64px;top:118px;width:520px;bottom:96px}
+.search{border:1px solid var(--ln2);padding:12px 16px;color:var(--mu);font-size:15px;display:flex;gap:10px;align-items:center}
+.list .it{padding:11px 16px}
+.list .nm{font-size:17px}
+.list .sub{font-size:13.5px;color:var(--mu)}
+.page{position:absolute;left:640px;top:118px;right:64px;bottom:96px;padding:34px 40px}
+.opt{display:grid;grid-template-columns:1fr 330px;gap:24px;align-items:center;padding:15px 0;border-bottom:1px solid var(--ln)}
+.opt .d{font-size:14px;color:var(--mu);margin-top:3px}
+.tog{width:52px;height:26px;border:1px solid var(--ln2);position:relative;justify-self:end}
+.tog i{position:absolute;top:3px;left:3px;width:18px;height:18px;background:var(--mu)}
+.tog.on{border-color:var(--ac)}.tog.on i{left:29px;background:var(--ac)}
+.sl{display:flex;align-items:center;gap:14px}.sl .bar{flex:1}
+.sel{border:1px solid var(--ln2);padding:9px 14px;display:flex;justify-content:space-between;font-size:15px}
+.ptabs{display:flex;gap:30px;font-size:13px;letter-spacing:.22em;text-transform:uppercase;color:var(--mu);margin-top:24px;border-bottom:1px solid var(--ln);padding-bottom:12px}
+.ptabs .on{color:var(--tx);position:relative}.ptabs .on::after{content:"";position:absolute;left:0;right:0;bottom:-13px;height:1px;background:var(--tx)}
+</style></head>
+<body class="theme-ceu"><div class="bg" style="background-image:url(bg/base-01-pedras.jpg)"></div><div class="veil"></div><div class="L">
+<nav class="tabs" data-tabs="Mods"></nav>
+<div class="date num">Fredas, 19 de Last Seed, 4E 201 · 21h40</div>
+
+<div class="list col">
+ <div class="search"><span>⌕</span>Buscar mod ou opção</div>
+ <div class="lab" style="margin:24px 0 8px">Menus de mods</div>
+ <div class="it on"><div class="col"><span class="nm">GuildMaster</span><span class="sub">Menu da Guilda · configurações</span></div><span class="sp"></span><span class="tag ac">Nativo</span></div>
+ <div class="it"><div class="col"><span class="nm">Photo Mode</span><span class="sub">abre o próprio menu</span></div><span class="sp"></span><span class="tag">ImGui</span></div>
+ <div class="it"><div class="col"><span class="nm">Community Shaders</span><span class="sub">abre o próprio menu</span></div><span class="sp"></span><span class="tag">ImGui</span></div>
+ <div class="it"><div class="col"><span class="nm">Horde</span><span class="sub">abre o próprio menu</span></div><span class="sp"></span><span class="tag">Prisma</span></div>
+ <div class="lab" style="margin:22px 0 8px">Configurações (MCM)</div>
+ <div class="it"><div class="col"><span class="nm">SkyUI</span><span class="sub">desenhado pelo overhaul</span></div><span class="sp"></span><span class="tag">MCM</span></div>
+ <div class="it"><div class="col"><span class="nm">moreHUD</span><span class="sub">desenhado pelo overhaul</span></div><span class="sp"></span><span class="tag">MCM Helper</span></div>
+ <div class="it"><div class="col"><span class="nm">TrueHUD</span><span class="sub">desenhado pelo overhaul</span></div><span class="sp"></span><span class="tag">MCM Helper</span></div>
+ <div class="dim" style="padding:10px 16px;font-size:14px">▾ 31 mais</div>
+</div>
+
+<div class="page fr">
+ <div class="row" style="align-items:flex-start">
+  <div class="col"><div class="lab">Menu de mod · nativo</div><div class="disp" style="font-size:40px;margin-top:12px">GuildMaster</div><div class="mu" style="margin-top:6px;font-size:15px">v0.4 · Gabe · usa o tema ativo do overhaul</div></div>
+  <span class="sp"></span><div class="btn pri" style="width:300px">Abrir Menu da Guilda</div>
+ </div>
+ <div class="ptabs"><span class="on">Geral</span><span>Missões</span><span>Brasão</span><span>Teclas</span><span>Sobre</span></div>
+ <div class="col" style="margin-top:8px">
+  <div class="opt"><div><div>Interface do Menu da Guilda</div><div class="d">Se não quiser o overhaul, o mod usa outra interface.</div></div><div class="sel"><span>UI Overhaul (nativo)</span><span class="mu">▾</span></div></div>
+  <div class="opt"><div><div>Missões em campo ao mesmo tempo</div><div class="d">Mais missões pesam mais na engine.</div></div><div class="sl"><div class="bar"><i style="width:40%"></i></div><span class="num" style="width:24px;text-align:right">2</span></div></div>
+  <div class="opt"><div><div>Notificar relatórios no HUD</div><div class="d">Mostra um aviso quando um membro volta.</div></div><div class="tog on"><i></i></div></div>
+  <div class="opt"><div><div>Mostrar a guilda no menu de pausa</div><div class="d">Entrada "Guilda" em Seus mods.</div></div><div class="tog on"><i></i></div></div>
+  <div class="opt"><div><div>Opacidade dos painéis</div><div class="d">Vale só para este mod. O padrão segue o tema.</div></div><div class="sl"><div class="bar"><i style="width:80%"></i></div><span class="num" style="width:44px;text-align:right">80%</span></div></div>
+ </div>
+</div>
+<span class="idea" style="left:640px;top:96px">Página de opções gerada de JSON (estilo MCM Helper)</span>
+<span class="idea" style="left:64px;top:96px">Um lugar só para todo menu de mod</span>
+
+<div class="keys"><span class="kb"><b class="g">A</b>Alterar</span><span class="kb"><b class="g">X</b>Padrão</span><span class="kb"><b class="g">Y</b>Buscar</span><span class="kb"><b>LT</b><b>RT</b>Páginas</span><span class="kb"><b>LB</b><b>RB</b>Abas</span><span class="kb"><b class="g">B</b>Voltar</span><span class="sp"></span><span>Tema: Céu</span></div>
+</div><script src="parts.js"></script></body></html>

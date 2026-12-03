@@ -1,0 +1,50 @@
+<!doctype html><html lang="pt-br"><head><meta charset="utf-8"><link rel="stylesheet" href="ui.css">
+<style>
+.date{position:absolute;right:56px;top:34px;font-size:14px;color:var(--mu);letter-spacing:.06em}
+.side{position:absolute;left:64px;top:118px;width:380px;padding:14px 0}
+.side .it{padding:13px 22px}.side .nm{font-size:22px}
+.main{position:absolute;left:500px;top:118px;right:64px;bottom:96px;padding:34px 40px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:24px}
+.th{border:1px solid var(--ln)}
+.th.on{border-color:var(--tx);box-shadow:inset 0 0 0 1px var(--tx)}
+.pv{height:150px;position:relative;padding:14px;background-size:cover;background-position:center}
+.pv .p{position:absolute;left:18px;right:18px;bottom:18px;top:44px;padding:12px}
+.pv .l{height:5px;margin-bottom:8px}
+.th .bd{padding:12px 14px}
+.opt{display:grid;grid-template-columns:1fr 360px;gap:24px;align-items:center;padding:15px 0;border-bottom:1px solid var(--ln)}
+.opt .d{font-size:14px;color:var(--mu);margin-top:3px}
+.sl{display:flex;align-items:center;gap:14px}.sl .bar{flex:1}
+.seg{display:flex;border:1px solid var(--ln2)}.seg span{flex:1;text-align:center;padding:9px 0;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--mu)}.seg .on{background:rgba(232,229,222,.14);color:var(--tx)}
+</style></head>
+<body class="theme-ceu"><div class="bg" style="background-image:url(bg/base-03-vila.jpg)"></div><div class="veil"></div><div class="L">
+<nav class="tabs" data-tabs="Pausa"></nav>
+<div class="date num">Fredas, 19 de Last Seed, 4E 201 · 21h40</div>
+<div class="side onworld">
+ <div class="lab" style="padding:0 22px 10px">Configurações</div>
+ <div class="it"><span class="nm">Jogabilidade</span></div>
+ <div class="it"><span class="nm">Vídeo</span></div>
+ <div class="it"><span class="nm">Áudio</span></div>
+ <div class="it on"><span class="nm">Aparência</span><span class="sp"></span><span class="tag ac">Novo</span></div>
+ <div class="it"><span class="nm">HUD</span></div>
+ <div class="it"><span class="nm">Acessibilidade</span></div>
+</div>
+<div class="main fr">
+ <div class="lab">Aparência da interface</div>
+ <div class="row" style="margin-top:12px;align-items:flex-end"><div class="disp" style="font-size:38px">Tema</div><span class="sp"></span><span class="mu" style="font-size:14px">4 temas instalados</span></div>
+ <div class="grid">
+  <div class="th on"><div class="pv" style="background-image:linear-gradient(90deg,rgba(5,5,6,.85),rgba(5,5,6,.55)),url(bg/base-02-vale.jpg)"><span class="lab n" style="font-size:11px">Céu</span><div class="p" style="background:rgba(9,9,11,.8);border:1px solid rgba(232,229,222,.3)"><div class="l" style="background:#e8e5de;width:60%"></div><div class="l" style="background:#9b978f;width:80%"></div><div class="l" style="background:#c8a868;width:30%"></div></div></div><div class="bd"><div class="row"><span class="disp" style="font-size:17px">Céu</span><span class="sp"></span><span class="mu" style="font-size:13px">em uso</span></div><div class="mu" style="font-size:13.5px;margin-top:2px">Translúcido, padrão</div></div></div>
+  <div class="th"><div class="pv" style="background:radial-gradient(ellipse at 50% 30%,#15151a,#060607)"><span class="lab n" style="font-size:11px">Opaco</span><div class="p" style="background:#0d0d0f;border:1px solid rgba(232,229,222,.3)"><div class="l" style="background:#e8e5de;width:60%"></div><div class="l" style="background:#9b978f;width:80%"></div><div class="l" style="background:#c8a868;width:30%"></div></div></div><div class="bd"><div class="row"><span class="disp" style="font-size:17px">Céu opaco</span></div><div class="mu" style="font-size:13.5px;margin-top:2px">Fundo sólido, sem o mundo atrás</div></div></div>
+  <div class="th"><div class="pv" style="background-image:linear-gradient(90deg,rgba(5,5,6,.8),rgba(5,5,6,.45)),url(bg/base-03-vila.jpg)"><span class="lab n" style="font-size:11px">Limpo</span><div class="p" style="background:rgba(9,9,11,.72);border:1px solid rgba(232,229,222,.1)"><div class="l" style="background:#e8e5de;width:60%"></div><div class="l" style="background:#9b978f;width:80%"></div><div class="l" style="background:#c8a868;width:30%"></div></div></div><div class="bd"><div class="row"><span class="disp" style="font-size:17px">Céu limpo</span></div><div class="mu" style="font-size:13.5px;margin-top:2px">Sem cantos nem losangos</div></div></div>
+  <div class="th" style="border-style:dashed"><div class="pv" style="background-image:linear-gradient(90deg,rgba(5,5,6,.85),rgba(5,5,6,.55)),url(bg/base-01-pedras.jpg)"><span class="lab n" style="font-size:11px">Gelo</span><div class="p" style="background:rgba(9,9,11,.8);border:1px solid rgba(232,229,222,.3)"><div class="l" style="background:#e8e5de;width:60%"></div><div class="l" style="background:#9b978f;width:80%"></div><div class="l" style="background:#9cc3d8;width:30%"></div></div></div><div class="bd"><div class="row"><span class="disp" style="font-size:17px">Gelo</span><span class="sp"></span><span class="tag">outro autor</span></div><div class="mu" style="font-size:13.5px;margin-top:2px">Mesmo visual, destaque azul</div></div></div>
+ </div>
+ <div class="col" style="margin-top:20px">
+  <div class="opt"><div><div>Fundo dos menus</div><div class="d">Translúcido deixa o jogo aparecer atrás.</div></div><div class="seg"><span class="on">Translúcido</span><span>Opaco</span><span>Do tema</span></div></div>
+  <div class="opt"><div><div>Opacidade dos painéis</div></div><div class="sl"><div class="bar"><i style="width:80%"></i></div><span class="num" style="width:44px;text-align:right">80%</span></div></div>
+  <div class="opt"><div><div>Tamanho do texto</div><div class="d">Vale para as telas do overhaul e dos mods nativos.</div></div><div class="sl"><div class="bar"><i style="width:55%"></i></div><span class="num" style="width:44px;text-align:right">110%</span></div></div>
+  <div class="opt"><div><div>Ícones de controle</div></div><div class="seg"><span>Teclado</span><span class="on">Xbox</span><span>PlayStation</span></div></div>
+ </div>
+</div>
+<span class="idea" style="left:500px;top:96px">Troca de tema na hora, sem reiniciar</span>
+<span class="idea" style="left:1520px;top:96px">Temas de outros autores aparecem aqui</span>
+<div class="keys"><span class="kb"><b class="g">A</b>Aplicar tema</span><span class="kb"><b class="g">X</b>Restaurar padrão</span><span class="kb"><b class="g">B</b>Voltar</span><span class="sp"></span><span>Tema: Céu</span></div>
+</div><script src="parts.js"></script></body></html>

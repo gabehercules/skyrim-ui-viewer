@@ -1,0 +1,70 @@
+<!doctype html><html lang="pt-br"><head><meta charset="utf-8"><link rel="stylesheet" href="gm.css">
+<style>
+.obj{padding:24px 28px;display:grid;grid-template-columns:1fr 360px;gap:30px}
+.ms{position:relative;height:56px;margin-top:8px}
+.ms .bar{position:absolute;left:0;right:0;top:12px;height:10px}
+.mk{position:absolute;top:0;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:6px;font-size:13px}
+.mk i{width:34px;height:34px;border-radius:50%;border:2px solid var(--bd);background:var(--pn);display:grid;place-items:center;font-style:normal;font-size:14px}
+.mk.done i{border-color:var(--ok);color:var(--ok)}
+.holds{display:grid;grid-template-columns:1fr 1fr;gap:4px 18px;font-size:14px}
+.holds div{display:flex;justify-content:space-between;padding:3px 0;border-bottom:1px dashed var(--bd)}
+.tree{position:relative;flex:1}
+.tree svg{position:absolute;inset:0;width:100%;height:100%}
+.nd{position:absolute;width:176px;padding:12px 14px;border-radius:10px;border:1px solid var(--bd);background:#1b1e23;font-size:14px;transform:translate(-50%,-50%)}
+.nd b{display:block;font-size:15.5px;margin-bottom:3px}
+.nd.got{border-color:var(--ok);background:#1c241f}
+.nd.got b::before{content:"✓ ";color:var(--ok)}
+.nd.avl{border-color:var(--ac);box-shadow:0 0 0 1px var(--ac2),0 0 24px rgba(201,164,92,.18)}
+.nd.lk{color:#6f6b63}.nd.lk .mu{color:#5c5953}
+.nd.sel{outline:2px solid var(--ac);outline-offset:4px}
+.br{position:absolute;top:8px;font-family:var(--hf);font-size:24px;transform:translateX(-50%);color:var(--ac)}
+</style></head>
+<body class="t-ferro"><div class="app">
+<aside class="side" data-side></aside>
+<nav class="top row" data-nav="Objetivo"></nav>
+<main class="main">
+ <section class="pn obj">
+  <div class="col" style="gap:10px">
+   <span class="cap">Objetivo da guilda</span>
+   <div class="row"><span class="h" style="font-size:38px">Acabar com 100 grupos de bandidos</span></div>
+   <div class="mu" style="font-size:15px">Conta o que você e os membros fazem. Contratos marcados com ★ dão +30% de XP.</div>
+   <div class="ms"><div class="bar ok"><i style="width:37%"></i></div>
+    <div class="mk done" style="left:10%"><i>✓</i>10 · Estandarte</div><div class="mk done" style="left:25%"><i>✓</i>25 · +1 vaga</div><div class="mk" style="left:50%"><i>◆</i>50 · Título</div><div class="mk" style="left:75%"><i>◆</i>75 · Arsenal</div><div class="mk" style="left:99%"><i>★</i>100</div></div>
+  </div>
+  <div class="col" style="gap:8px"><span class="cap">Por região <span class="idea">ideia</span></span>
+   <div class="holds"><div><span>Whiterun</span><b class="num">14</b></div><div><span>Falkreath</span><b class="num">7</b></div><div><span>The Rift</span><b class="num">6</b></div><div><span>The Reach</span><b class="num">5</b></div><div><span>Eastmarch</span><b class="num">3</b></div><div><span>Haafingar</span><b class="num">2</b></div><div><span>Hjaalmarch</span><b class="num">0</b></div><div><span>Pale · Winterhold</span><b class="num">0</b></div></div>
+   <span class="mu" style="font-size:13.5px">Regiões limpas mudam diálogos de guardas e preços locais.</span></div>
+ </section>
+ <section class="pn tree">
+  <div class="row" style="position:absolute;left:28px;top:20px;right:28px;z-index:2"><span class="h" style="font-size:26px">Árvore de recursos</span><span class="sp"></span><span class="tag ac">2 pontos disponíveis</span></div>
+  <svg viewBox="0 0 1086 640" preserveAspectRatio="none"><g stroke="#3a4049" stroke-width="2" fill="none">
+   <path d="M181 170 V300 M181 300 V430 M181 430 V500"/><path d="M543 170 V300 M543 300 L445 430 M543 300 L641 430 M445 430 L543 500"/><path d="M905 170 V300 M905 300 V430 M905 430 V500"/></g>
+   <g stroke="#79b47a" stroke-width="2.5"><path d="M181 170 V300 M543 170 V300 M905 170 V300"/></g></svg>
+  <div class="br" style="left:17%;top:88px">Sede</div><div class="br" style="left:50%;top:88px">Contratos</div><div class="br" style="left:83.3%;top:88px">Gente</div>
+  <div class="nd got" style="left:16.7%;top:28%"><b>Camas extras I</b><span class="mu">+2 camas na Sede</span></div>
+  <div class="nd avl sel" style="left:16.7%;top:47%"><b>Forja da Sede</b><span class="mu">ferreiro melhora o equipamento</span></div>
+  <div class="nd lk" style="left:16.7%;top:67%"><b>Enfermaria</b><span class="mu">feridos curam 2× mais rápido</span></div>
+  <div class="nd lk" style="left:16.7%;top:86%"><b>Muralha e vigias</b><span class="mu">defesa contra batidas</span></div>
+  <div class="nd got" style="left:50%;top:28%"><b>Quadro de contratos</b><span class="mu">contratos na Sede</span></div>
+  <div class="nd avl" style="left:50%;top:47%"><b>+1 vaga em campo</b><span class="mu">3 missões em campo ao mesmo tempo</span></div>
+  <div class="nd lk" style="left:41%;top:67%"><b>Contratos do Jarl</b><span class="mu">exige guilda registrada</span></div>
+  <div class="nd lk" style="left:59%;top:67%"><b>Contratos de coleta</b><span class="mu">peles, minério, ervas</span></div>
+  <div class="nd lk" style="left:50%;top:86%"><b>Contratos de outra província</b><span class="mu">só por relatório</span></div>
+  <div class="nd got" style="left:83.3%;top:28%"><b>Recrutador</b><span class="mu">recrutar com taxa</span></div>
+  <div class="nd avl" style="left:83.3%;top:47%"><b>Treino na Sede</b><span class="mu">membros sobem habilidades parados</span></div>
+  <div class="nd lk" style="left:83.3%;top:67%"><b>Corvo mensageiro</b><span class="mu">ordens à distância</span></div>
+  <div class="nd lk" style="left:83.3%;top:86%"><b>Uniforme da guilda</b><span class="mu">tabardo com o brasão</span></div>
+ </section>
+</main>
+<aside class="det">
+ <span class="cap">Recurso</span><div class="h" style="font-size:36px;line-height:1">Forja da Sede</div>
+ <div class="row" style="gap:8px"><span class="tag ac">Disponível</span><span class="tag">custa 1 ponto</span></div>
+ <div style="font-size:16px;line-height:1.5">Uma forja na Sede. Um membro com função <b>ferreiro</b> passa o dia nela e melhora as armas e armaduras dos outros membros.</div>
+ <div class="col"><div class="kv"><span>Efeito</span><span>+5% de qualidade por semana (até +25%)</span></div><div class="kv"><span>Precisa</span><span>1 ferreiro na Sede · <span class="ok">Borgakh</span></span></div><div class="kv"><span>No mundo</span><span>coloca uma forja usável na Sede</span></div><div class="kv"><span>Libera</span><span>Enfermaria</span></div></div>
+ <div style="padding:14px;border-radius:8px;background:var(--pn2);font-size:15px;line-height:1.45"><span class="idea">ideia</span> Cada recurso da Sede aparece fisicamente no lugar (forja, quadro, camas). A Sede “cresce” junto com a árvore.</div>
+ <span class="sp"></span>
+ <div style="padding:15px;border-radius:10px;background:var(--ac);color:#1a1307;font-weight:700;display:flex;gap:12px;justify-content:center;align-items:center"><span class="gp a">A</span>Desbloquear (1 ponto)</div>
+</aside>
+<footer class="foot"><span class="mu" style="font-size:14.5px">📖 Livro-razão · Sede <span class="ok">(acesso completo)</span></span><span class="sp"></span>
+ <span class="btn"><span class="gp a">A</span>Desbloquear</span><span class="btn"><span class="gp st">L3</span>Mover</span><span class="btn"><span class="gp sh">LB</span><span class="gp sh">RB</span>Abas</span><span class="btn"><span class="gp b">B</span>Voltar</span></footer>
+</div><script src="parts.js"></script></body></html>

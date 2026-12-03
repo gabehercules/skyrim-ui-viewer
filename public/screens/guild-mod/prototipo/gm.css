@@ -1,0 +1,98 @@
+/* GuildMaster · Menu da Guilda (protótipo Prisma UI)
+   Base: mockups v2 (sky.css). Diferenças para o jogo:
+   - o fundo da página é transparente: o jogo aparece atrás;
+   - tudo é desenhado num palco de 1920x1080 que o gm.js escala para a resolução do jogo;
+   - fontes em TTF estático (o Ultralight do Prisma não garante WOFF2 nem fontes variáveis). */
+
+@font-face{font-family:Cinzel;font-weight:400;src:url(fonts/Cinzel-400.ttf) format('truetype')}
+@font-face{font-family:Cinzel;font-weight:500;src:url(fonts/Cinzel-500.ttf) format('truetype')}
+@font-face{font-family:Cinzel;font-weight:600;src:url(fonts/Cinzel-600.ttf) format('truetype')}
+@font-face{font-family:Jost;font-weight:400;src:url(fonts/Jost-400.ttf) format('truetype')}
+@font-face{font-family:Jost;font-weight:400;font-style:italic;src:url(fonts/Jost-400i.ttf) format('truetype')}
+@font-face{font-family:Jost;font-weight:500;src:url(fonts/Jost-500.ttf) format('truetype')}
+
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --tx:#e8e5de;--mu:#9b978f;--dim:#6b6862;--ln:rgba(232,229,222,.16);--ln2:rgba(232,229,222,.32);--gd:#c8a868;
+  /* ajustáveis em jogo (LT/RT ou [ ]): opacidade dos painéis e do véu */
+  --a:.8;
+}
+html,body{width:100%;height:100%;overflow:hidden;background:transparent}
+body{font-family:Jost,sans-serif;font-size:17px;color:var(--tx);-webkit-font-smoothing:antialiased;letter-spacing:.01em;user-select:none;cursor:default}
+body.browser{background:#2a2d30 url(preview-bg.jpg) center/cover}
+
+#stage{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0}
+#stage.hidden{display:none}
+
+/* fundo: translúcido (véu sobre o jogo) ou chapado (opaco) */
+.veil{position:absolute;left:0;top:0;right:0;bottom:0}
+.transl .veil{background:linear-gradient(90deg,rgba(5,5,6,calc(var(--a) + .13)) 0,rgba(5,5,6,var(--a)) 24%,rgba(5,5,6,calc(var(--a) - .08)) 50%,rgba(5,5,6,var(--a)) 76%,rgba(5,5,6,calc(var(--a) + .13)) 100%)}
+.chapado .veil{background:radial-gradient(ellipse at 50% 30%,#15151a 0,#0a0a0c 55%,#060607 100%)}
+.transl{--pn:rgba(9,9,11,var(--a))}
+.chapado{--pn:#0d0d0f}
+/* telas que mostram o mundo (Sede): véu mais leve no meio */
+.transl.light .veil{background:linear-gradient(90deg,rgba(5,5,6,.85),rgba(5,5,6,.3) 30%,rgba(5,5,6,.15) 50%,rgba(5,5,6,.3) 70%,rgba(5,5,6,.85))}
+
+.scr{position:absolute;left:0;top:0;width:1920px;height:1080px;display:none}
+.scr.act{display:block}
+
+/* tipografia */
+.t1{font-family:Cinzel,serif;font-weight:500;text-transform:uppercase;letter-spacing:.09em;line-height:1.05}
+.lab{font-size:12.5px;text-transform:uppercase;letter-spacing:.24em;color:var(--mu);font-weight:500;display:flex;align-items:center;gap:8px}
+.lab::before{content:"";width:7px;height:7px;border:1px solid var(--mu);transform:rotate(45deg);flex:none}
+.lab.n::before{display:none}
+.mu{color:var(--mu)}.dim{color:var(--dim)}.gd{color:var(--gd)}
+.num{font-variant-numeric:tabular-nums}
+.row{display:flex;align-items:center;gap:12px}.sp{flex:1}.col{display:flex;flex-direction:column}
+.kv{display:flex;justify-content:space-between;gap:16px;padding:6px 0;font-size:15.5px}
+.kv span:first-child{color:var(--mu)}
+.rule{height:1px;background:linear-gradient(90deg,transparent,var(--ln2),transparent);position:relative;margin:14px 0}
+.rule.d::after{content:"";position:absolute;left:50%;top:-4px;width:7px;height:7px;border:1px solid var(--ln2);background:#0b0b0d;transform:translateX(-50%) rotate(45deg)}
+
+/* moldura com cantos e losangos */
+.fr{position:relative;background:var(--pn);border:1px solid var(--ln)}
+.fr .c{position:absolute;width:22px;height:22px;border-color:var(--ln2);border-style:solid;pointer-events:none}
+.fr .c1{left:-7px;top:-7px;border-width:1px 0 0 1px}.fr .c2{right:-7px;top:-7px;border-width:1px 1px 0 0}
+.fr .c3{left:-7px;bottom:-7px;border-width:0 0 1px 1px}.fr .c4{right:-7px;bottom:-7px;border-width:0 1px 1px 0}
+.fr .dt,.fr .db{position:absolute;left:50%;width:11px;height:11px;border:1px solid var(--ln2);background:#0b0b0d;transform:translateX(-50%) rotate(45deg)}
+.fr .dt{top:-6px}.fr .db{bottom:-6px}
+
+/* linhas de lista (cursor = .on) */
+.it{position:relative;padding:12px 16px;display:flex;align-items:center;gap:14px}
+.it.on{background:linear-gradient(90deg,rgba(232,229,222,.16),rgba(232,229,222,.04) 70%,transparent)}
+.it.on::before{content:"";position:absolute;left:0;top:0;bottom:0;width:2px;background:var(--tx)}
+.it .nm{font-weight:500;text-transform:uppercase;letter-spacing:.08em;font-size:15.5px}
+.it.off{color:var(--dim)}
+.bar{height:7px;border:1px solid var(--ln2);background:rgba(0,0,0,.4)}
+.bar>i{display:block;height:100%;background:linear-gradient(90deg,#9e9b94,#f1eee8)}
+.dmd{display:inline-block;width:8px;height:8px;border:1px solid currentColor;transform:rotate(45deg)}
+.dmd.f{background:currentColor}
+
+/* abas */
+.tabs{position:absolute;top:30px;left:0;right:0;display:flex;justify-content:center;align-items:center;gap:40px;font-size:13.5px;letter-spacing:.24em;text-transform:uppercase;color:var(--mu);font-weight:500}
+.tabs .on{color:var(--tx);position:relative}
+.tabs .on::after{content:"";position:absolute;left:0;right:0;bottom:-9px;height:1px;background:var(--tx)}
+.tabs .k{border:1px solid var(--ln2);padding:1px 7px;font-size:11.5px;letter-spacing:.05em;color:var(--mu)}
+.mask{position:absolute;left:0;right:0;top:0;height:110px;background:linear-gradient(rgba(5,5,6,.9) 55%,transparent)}
+.chapado .mask{display:none}
+
+/* barra de comandos */
+.keys{position:absolute;left:0;right:0;bottom:0;height:62px;display:flex;align-items:center;gap:30px;padding:0 40px;border-top:1px solid var(--ln);background:rgba(5,5,6,calc(var(--a) + .05));font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:var(--mu)}
+.chapado .keys{background:#08080a}
+.kb{display:inline-flex;align-items:center;gap:10px}
+.kb b{font-weight:500;color:var(--tx);border:1px solid var(--ln2);padding:3px 8px;font-size:11.5px;letter-spacing:.06em;min-width:28px;text-align:center}
+.kb b.g{border-radius:50%;width:26px;height:26px;padding:0;display:inline-flex;align-items:center;justify-content:center;min-width:0}
+
+/* botões */
+.btn{border:1px solid var(--ln2);padding:13px 18px;text-align:center;font-size:13.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--tx);background:rgba(232,229,222,.04)}
+.btn.dis{color:var(--dim);border-color:var(--ln)}
+.btn.pri{background:rgba(232,229,222,.1);border-color:rgba(232,229,222,.5)}
+.btn.on{background:rgba(232,229,222,.2);border-color:var(--tx);box-shadow:0 0 0 1px rgba(232,229,222,.25)}
+.btn.dis.on{background:rgba(232,229,222,.06);border-color:var(--ln2)}
+
+/* aviso curto (ações falsas, ajustes de teste) */
+#toast{position:absolute;left:50%;bottom:92px;transform:translateX(-50%);padding:12px 26px;background:rgba(5,5,6,.92);border:1px solid var(--ln2);font-size:13.5px;letter-spacing:.18em;text-transform:uppercase;opacity:0;transition:opacity .2s;white-space:nowrap}
+#toast.show{opacity:1}
+/* faixa de teste (some no produto final) */
+#dbg{position:absolute;right:24px;top:6px;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--dim);text-align:right;line-height:1.7}
+#dbg b{color:var(--mu);font-weight:500}
