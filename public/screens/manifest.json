@@ -197,6 +197,11 @@
       "description": "Menu unificado com todas as abas: v3 (mais fiel ao jogo), v2 e os primeiros mockups (v1.1).",
       "sets": [
         {
+          "id": "tween",
+          "name": "Tween menu (teste)",
+          "path": "ui-overhaul/tween/"
+        },
+        {
           "id": "v3",
           "name": "Menu unificado v3 (fiel ao jogo)",
           "path": "ui-overhaul/v3/"
@@ -213,6 +218,20 @@
         }
       ],
       "screens": [
+        {
+          "topic": "Tween menu",
+          "set": "tween",
+          "file": "09-tween-cruz.html",
+          "variant": "Cruz + widgets",
+          "description": "Os 4 itens do jogo em cruz. O braço em foco mostra sub-itens que abrem as abas do menu unificado. Widgets nos cantos, incluindo um da guilda."
+        },
+        {
+          "topic": "Tween menu",
+          "set": "tween",
+          "file": "10-tween-anel.html",
+          "variant": "Anel (inspirado no Dawnwalker)",
+          "description": "As 8 abas do menu unificado em anel em volta do nível. Cada uma abre direto na aba; a letra é o atalho de teclado."
+        },
         {
           "topic": "Mapa",
           "set": "v3",
