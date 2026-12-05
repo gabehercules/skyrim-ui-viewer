@@ -197,6 +197,11 @@
       "description": "Menu unificado com todas as abas: v3 (mais fiel ao jogo), v2 e os primeiros mockups (v1.1).",
       "sets": [
         {
+          "id": "pausa2",
+          "name": "Pausa: novos conceitos",
+          "path": "ui-overhaul/pausa2/"
+        },
+        {
           "id": "tween",
           "name": "Tween menu (teste)",
           "path": "ui-overhaul/tween/"
@@ -218,6 +223,20 @@
         }
       ],
       "screens": [
+        {
+          "topic": "Menu de pausa",
+          "set": "pausa2",
+          "file": "11-pausa-cinema.html",
+          "variant": "Cinematográfico",
+          "description": "O jogo aparece atrás. O nome do lugar em destaque, as ações no centro e cartões com missão, tempo, nível e guilda embaixo."
+        },
+        {
+          "topic": "Menu de pausa",
+          "set": "pausa2",
+          "file": "12-pausa-colunas.html",
+          "variant": "Colunas em cascata",
+          "description": "Cada ação abre a próxima coluna (Configurações › Vídeo › opções), sem telas por cima de telas. Mudanças salvas na hora."
+        },
         {
           "topic": "Tween menu",
           "set": "tween",

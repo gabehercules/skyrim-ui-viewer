@@ -1,0 +1,33 @@
+<!doctype html><html lang="pt-br"><head><meta charset="utf-8"><link rel="stylesheet" href="ui.css"><link rel="stylesheet" href="menu.css"><style>.world{position:absolute;inset:0;background:url(bg/base-03-vila.jpg) center/cover;filter:saturate(.6) brightness(.75)}
+.veil{background:linear-gradient(180deg,rgba(6,6,7,.96) 0,rgba(6,6,7,.9) 90px,rgba(6,6,7,.35) 220px,rgba(6,6,7,.45) 620px,rgba(6,6,7,.95) 1000px),linear-gradient(90deg,rgba(6,6,7,.0) 30%,rgba(6,6,7,.55) 50%,rgba(6,6,7,0) 70%)!important}
+.place{position:absolute;left:0;right:0;top:170px;text-align:center;text-shadow:0 2px 14px #000}
+.place .disp{font-size:84px;letter-spacing:.16em}
+.place .s{font-size:15px;letter-spacing:.32em;text-transform:uppercase;color:var(--mu);margin-top:14px}
+.acts{position:absolute;left:50%;transform:translateX(-50%);top:420px;display:flex;flex-direction:column;align-items:center;gap:6px}
+.acts .a{font-family:var(--f-disp);font-size:26px;letter-spacing:.24em;text-transform:uppercase;color:var(--mu);padding:9px 40px;text-shadow:0 1px 8px #000;display:flex;align-items:center;gap:18px}
+.acts .a.on{color:var(--tx)}
+.acts .a.on::before,.acts .a.on::after{content:"";width:9px;height:9px;border:1px solid var(--tx);transform:rotate(45deg)}
+.acts .sep{width:180px;height:1px;background:linear-gradient(90deg,transparent,var(--ln2),transparent);margin:10px 0}
+.chips{position:absolute;left:0;right:0;bottom:96px;display:flex;justify-content:center;gap:16px}
+.chip{background:rgba(11,11,13,.8);border:1px solid var(--ln);padding:14px 22px;min-width:220px}
+.chip .th{display:block;margin-bottom:6px}
+.chip .v{font-size:17px}
+.save{position:absolute;right:64px;top:432px;width:330px;padding:18px 22px;background:rgba(11,11,13,.85)}</style></head>
+<body class="theme-ceu theme-opaco"><div class="world"></div><div class="veil"></div><div class="L">
+<div data-top></div><nav class="tabs" data-tabs="Sistema"></nav><div class="topline"></div>
+
+<div class="place"><div class="disp">Whiterun</div><div class="s">Breezehome · Whiterun Hold · 21h40</div></div>
+<div class="acts">
+ <div class="a on">Continuar</div><div class="a">Salvar</div><div class="a">Carregar</div><div class="a">Configurações</div><div class="sep"></div><div class="a" style="font-size:20px">Sair</div>
+</div>
+<div class="save fr"><div class="lab">Último save</div><div style="font-size:17px;margin-top:8px">Whiterun · há 6 min</div><div class="mu" style="font-size:14px;margin-top:4px">Salvo automaticamente ao entrar em Breezehome</div><div class="rule"></div><div class="kv" style="font-size:14.5px"><span>Salvar agora</span><span class="k">F5</span></div></div>
+<div class="chips">
+ <div class="chip"><span class="th">Missão ativa</span><span class="v">A Garra Dourada</span><div class="mu" style="font-size:13.5px;margin-top:3px">2 de 4 objetivos</div></div>
+ <div class="chip"><span class="th">Tempo de jogo</span><span class="v num">41h 12m</span><div class="mu" style="font-size:13.5px;margin-top:3px">nesta sessão: 1h 05m</div></div>
+ <div class="chip"><span class="th">Nível 23</span><span class="v num">68%</span><div class="bar" style="margin-top:8px"><i style="width:68%"></i></div></div>
+ <div class="chip"><span class="th">Guilda <span class="tag ac" style="font-size:9.5px;padding:1px 5px;margin-left:6px">Mod</span></span><span class="v">3 em missão</span><div class="mu" style="font-size:13.5px;margin-top:3px">relatório em 6 h</div></div>
+</div>
+<span class="idea" style="left:50%;transform:translateX(-50%);top:120px">O jogo aparece atrás. Pausa como uma tela de título, com o lugar onde você está</span>
+
+<div class="keys"><span class="kb"><b class="g">A</b>Selecionar</span><span class="kb"><b>↑</b><b>↓</b>Navegar</span><span class="kb"><b>LB</b><b>RB</b>Abas</span><span class="sp"></span><span>Start / Esc fecha · abre na última aba</span></div>
+</div><script src="menu.js"></script></body></html>
