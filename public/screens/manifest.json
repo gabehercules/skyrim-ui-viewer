@@ -289,7 +289,7 @@
           "set": "sistema",
           "file": "21-sair.html",
           "variant": "Sair",
-          "description": "Menu principal ou desktop, com confirmação e o tempo desde o último save."
+          "description": "Confirmação centralizada nos dois eixos, por cima da tela escurecida e sem caixa: título, texto e os botões Sim e Cancelar."
         },
         {
           "topic": "Menu de pausa",
