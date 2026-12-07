@@ -233,7 +233,21 @@
           "set": "sistema",
           "file": "13-salvar.html",
           "variant": "Salvar",
-          "description": "Lista de saves com prévia do momento atual e botão de salvar aqui."
+          "description": "Novo save em foco: a terceira coluna mostra a prévia do momento atual. A ação só acontece ao pressionar."
+        },
+        {
+          "topic": "Sistema",
+          "set": "sistema",
+          "file": "23-salvar-novo-confirmar.html",
+          "variant": "Salvar: novo save (confirmação)",
+          "description": "Opcional. No jogo original o novo save é criado direto, sem perguntar. Se quisermos confirmar, fica centralizada na terceira coluna, como no Sair."
+        },
+        {
+          "topic": "Sistema",
+          "set": "sistema",
+          "file": "24-salvar-sobrescrever.html",
+          "variant": "Salvar: sobrescrever",
+          "description": "Ao pressionar um save existente, os detalhes dele ficam e a confirmação aparece embaixo (o jogo original também pergunta)."
         },
         {
           "topic": "Sistema",
@@ -247,7 +261,7 @@
           "set": "sistema",
           "file": "22-carregar-confirmar.html",
           "variant": "Carregar: confirmação",
-          "description": "Ao escolher um save, a terceira coluna vira a confirmação. O mesmo padrão serve para sobrescrever e apagar."
+          "description": "Ao pressionar um save, os detalhes dele ficam e a confirmação aparece embaixo (o jogo original também pergunta)."
         },
         {
           "topic": "Sistema",
