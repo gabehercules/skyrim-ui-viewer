@@ -1,0 +1,39 @@
+<!doctype html><html lang="pt-br"><head><meta charset="utf-8"><link rel="stylesheet" href="ui.css"><link rel="stylesheet" href="menu.css"><style>.cols{position:absolute;left:64px;right:64px;top:112px;bottom:92px;display:grid;grid-template-columns:330px 400px 1fr}
+.c1,.c2{border-right:1px solid var(--ln);overflow:hidden}
+.c1 .it{padding:11px 24px}.c1 .it .nm{font-size:16.5px;letter-spacing:.1em;white-space:nowrap}
+.c2 .it{padding:12px 24px;font-size:16.5px}
+.chev{color:var(--dim);font-size:18px}.it.on .chev{color:var(--tx)}
+.ext{color:var(--dim);font-size:13px;letter-spacing:.1em}
+.crumb{font-size:12.5px;letter-spacing:.24em;text-transform:uppercase;color:var(--mu);padding:0 24px 12px;display:flex;gap:10px;align-items:center}
+.c3{padding:0 0 0 44px;position:relative;overflow:hidden}
+.c3 .crumb{padding-left:0}
+.opt{display:grid;grid-template-columns:1fr 300px;gap:24px;align-items:center;padding:13px 0;border-bottom:1px solid var(--ln);font-size:16.5px}
+.opt .d{font-size:13.5px;color:var(--mu);margin-top:2px}
+.opt.on{background:linear-gradient(90deg,var(--hl),transparent);margin:0 -20px;padding:13px 20px}
+.tog{width:52px;height:26px;border:1px solid var(--ln2);position:relative;justify-self:end}
+.tog i{position:absolute;top:3px;left:3px;width:18px;height:18px;background:var(--mu)}
+.tog.on{border-color:var(--ac)}.tog.on i{left:29px;background:var(--ac)}
+.sl{display:flex;align-items:center;gap:14px}.sl .bar{flex:1}
+.sel{border:1px solid var(--ln2);padding:8px 14px;display:flex;justify-content:space-between;font-size:15px}
+.pv{background-size:cover;background-position:center;border:1px solid var(--ln2);filter:saturate(.75)}
+.thumb{width:104px;height:58px;flex:none}
+.sv{display:grid;grid-template-columns:64px 1fr auto;gap:14px;align-items:center}
+.sv .ty{font-size:12px;letter-spacing:.18em;color:var(--dim);text-transform:uppercase}
+.sv .lc{font-size:16.5px}.sv .mt{font-size:13px;color:var(--mu)}
+.dtl h2{font-family:var(--f-disp);font-weight:500;text-transform:uppercase;letter-spacing:.1em;font-size:30px;margin-bottom:6px}
+.dtl .sub2{color:var(--mu);font-size:16px;margin-bottom:22px}
+.txt{font-size:17px;line-height:1.7;color:var(--tx);max-width:760px}.txt p{margin-bottom:16px}
+.scroll{position:absolute;right:6px;top:0;bottom:0;width:3px;background:var(--ln)}.scroll i{display:block;width:3px;height:70px;background:var(--mu)}
+.btns{display:flex;gap:14px;margin-top:26px}.btns .btn{min-width:200px}
+.kc{white-space:nowrap;display:inline-grid;place-items:center;min-width:46px;height:34px;padding:0 10px;border:1px solid var(--ln2);font-size:14px;letter-spacing:.06em}
+.kc.act{border-color:var(--ac);color:var(--ac);background:rgba(200,168,104,.08)}
+.ctl{display:grid;grid-template-columns:1fr 200px 150px;gap:16px;align-items:center;padding:11px 0;border-bottom:1px solid var(--ln);font-size:16.5px}
+.ctl.on{background:linear-gradient(90deg,var(--hl),transparent);margin:0 -20px;padding:11px 20px}
+.warn{border:1px solid var(--ln2);padding:22px 26px;max-width:620px;margin-top:20px;background:rgba(255,255,255,.02)}
+.warn .t{font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:var(--ac);margin-bottom:10px}
+.sep{height:1px;background:var(--ln);margin:12px 24px}
+.th{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--dim);padding:0 24px 6px}</style></head>
+<body class="theme-ceu theme-opaco"><div class="veil"></div><div class="L">
+<div data-top></div><nav class="tabs" data-tabs="Sistema"></nav><div class="topline"></div>
+<div class="cols"><div class="c1"><div class="crumb">Sistema</div><div class="it "><span class="nm">Salvar rápido</span><span class="sp"></span><span class="chev"></span></div><div class="it "><span class="nm">Salvar</span><span class="sp"></span><span class="chev">›</span></div><div class="it "><span class="nm">Carregar</span><span class="sp"></span><span class="chev">›</span></div><div class="it "><span class="nm">Conteúdo instalado</span><span class="sp"></span><span class="chev">›</span></div><div class="it "><span class="nm">Creations</span><span class="sp"></span><span class="ext">↗</span></div><div class="it on"><span class="nm">Configurações</span><span class="sp"></span><span class="chev">›</span></div><div class="it "><span class="nm">Mod Configuration</span><span class="sp"></span><span class="ext">↗</span></div><div class="it "><span class="nm">Controles</span><span class="sp"></span><span class="chev">›</span></div><div class="it "><span class="nm">Ajuda</span><span class="sp"></span><span class="chev">›</span></div><div class="it "><span class="nm">Sair</span><span class="sp"></span><span class="chev">›</span></div><div class="sep"></div><div class="th">Seus mods</div><div class="it"><span class="nm">Guilda</span><span class="sp"></span><span class="chev">›</span></div></div><div class="c2"><div class="crumb">Configurações</div><div class="it "><span>Jogabilidade</span><span class="sp"></span><span class="chev" style="margin-left:10px">›</span></div><div class="it on"><span>Tela</span><span class="sp"></span><span class="chev" style="margin-left:10px">›</span></div><div class="it "><span>Áudio</span><span class="sp"></span><span class="chev" style="margin-left:10px">›</span></div></div><div class="c3"><div class="crumb">Configurações <span class="dim">›</span> Tela</div><div class="opt "><div><div>Brilho</div><div class="d">Ajuste até o símbolo da esquerda sumir.</div></div><div class="sl"><div class="bar"><i style="width:50%"></i></div><span class="num" style="width:40px;text-align:right">50</span></div></div><div class="opt on"><div><div>Opacidade do HUD</div></div><div class="sl"><div class="bar"><i style="width:100%"></i></div><span class="num" style="width:40px;text-align:right">100</span></div></div><div class="opt "><div><div>Distância de atores</div></div><div class="sl"><div class="bar"><i style="width:100%"></i></div><span class="num" style="width:40px;text-align:right">100</span></div></div><div class="opt "><div><div>Distância de itens</div></div><div class="sl"><div class="bar"><i style="width:100%"></i></div><span class="num" style="width:40px;text-align:right">100</span></div></div><div class="opt "><div><div>Distância de objetos</div></div><div class="sl"><div class="bar"><i style="width:100%"></i></div><span class="num" style="width:40px;text-align:right">100</span></div></div><div class="opt "><div><div>Distância da grama</div></div><div class="sl"><div class="bar"><i style="width:100%"></i></div><span class="num" style="width:40px;text-align:right">100</span></div></div><div class="opt "><div><div>Mira</div></div><div class="tog "><i></i></div></div><div class="opt "><div><div>Legendas de diálogo</div></div><div class="tog on"><i></i></div></div></div></div>
+<span class="idea" style="left:64px;top:84px">A prévia ao vivo fica no mundo atrás, como no jogo original</span><div class="keys"><span class="kb"><b class=g>A</b>Alterar</span><span class="kb"><b>◀ ▶</b>Valor</span><span class="kb"><b class=g>Y</b>Padrões</span><span class="kb"><b class=g>B</b>Voltar</span><span class="sp"></span><span>Esc volta uma coluna</span></div></div><script src="menu.js"></script></body></html>

@@ -197,6 +197,11 @@
       "description": "Menu unificado com todas as abas: v3 (mais fiel ao jogo), v2 e os primeiros mockups (v1.1).",
       "sets": [
         {
+          "id": "sistema",
+          "name": "Sistema: telas internas",
+          "path": "ui-overhaul/sistema/"
+        },
+        {
           "id": "pausa2",
           "name": "Pausa: novos conceitos",
           "path": "ui-overhaul/pausa2/"
@@ -223,6 +228,69 @@
         }
       ],
       "screens": [
+        {
+          "topic": "Sistema",
+          "set": "sistema",
+          "file": "13-salvar.html",
+          "variant": "Salvar",
+          "description": "Lista de saves com prévia do momento atual e botão de salvar aqui."
+        },
+        {
+          "topic": "Sistema",
+          "set": "sistema",
+          "file": "14-carregar.html",
+          "variant": "Carregar",
+          "description": "Miniatura em cada save, detalhe com tempo de jogo, data e ações. T troca de personagem."
+        },
+        {
+          "topic": "Sistema",
+          "set": "sistema",
+          "file": "15-conteudo.html",
+          "variant": "Conteúdo instalado",
+          "description": "Lista de conteúdos com descrição e rolagem. Só leitura."
+        },
+        {
+          "topic": "Sistema",
+          "set": "sistema",
+          "file": "16-config-jogabilidade.html",
+          "variant": "Configurações: Jogabilidade",
+          "description": "Interruptores, deslizantes e seletores. Mudanças salvas na hora; Y volta ao padrão."
+        },
+        {
+          "topic": "Sistema",
+          "set": "sistema",
+          "file": "17-config-tela.html",
+          "variant": "Configurações: Tela",
+          "description": "Brilho, opacidade do HUD, distâncias de atores, itens, objetos e grama."
+        },
+        {
+          "topic": "Sistema",
+          "set": "sistema",
+          "file": "18-config-audio.html",
+          "variant": "Configurações: Áudio",
+          "description": "Geral, efeitos, passos, voz e música."
+        },
+        {
+          "topic": "Sistema",
+          "set": "sistema",
+          "file": "19-controles.html",
+          "variant": "Controles",
+          "description": "Ações por grupo, com teclado e controle lado a lado. A tecla é redefinida na própria linha."
+        },
+        {
+          "topic": "Sistema",
+          "set": "sistema",
+          "file": "20-ajuda.html",
+          "variant": "Ajuda",
+          "description": "Tópicos de ajuda do jogo com texto grande e rolagem."
+        },
+        {
+          "topic": "Sistema",
+          "set": "sistema",
+          "file": "21-sair.html",
+          "variant": "Sair",
+          "description": "Menu principal ou desktop, com confirmação e o tempo desde o último save."
+        },
         {
           "topic": "Menu de pausa",
           "set": "pausa2",
