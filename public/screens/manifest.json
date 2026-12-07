@@ -245,6 +245,13 @@
         {
           "topic": "Sistema",
           "set": "sistema",
+          "file": "22-carregar-confirmar.html",
+          "variant": "Carregar: confirmação",
+          "description": "Ao escolher um save, a terceira coluna vira a confirmação. O mesmo padrão serve para sobrescrever e apagar."
+        },
+        {
+          "topic": "Sistema",
+          "set": "sistema",
           "file": "15-conteudo.html",
           "variant": "Conteúdo instalado",
           "description": "Lista de conteúdos com descrição e rolagem. Só leitura."
@@ -289,7 +296,7 @@
           "set": "sistema",
           "file": "21-sair.html",
           "variant": "Sair",
-          "description": "Confirmação centralizada nos dois eixos, por cima da tela escurecida e sem caixa: título, texto e os botões Sim e Cancelar."
+          "description": "A confirmação ocupa a terceira coluna, centralizada nos dois eixos e sem caixa: título, texto e os botões Sim e Cancelar."
         },
         {
           "topic": "Menu de pausa",
