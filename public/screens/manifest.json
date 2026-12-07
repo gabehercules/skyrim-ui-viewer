@@ -238,13 +238,6 @@
         {
           "topic": "Sistema",
           "set": "sistema",
-          "file": "23-salvar-novo-confirmar.html",
-          "variant": "Salvar: novo save (confirmação)",
-          "description": "Opcional. No jogo original o novo save é criado direto, sem perguntar. Se quisermos confirmar, fica centralizada na terceira coluna, como no Sair."
-        },
-        {
-          "topic": "Sistema",
-          "set": "sistema",
           "file": "24-salvar-sobrescrever.html",
           "variant": "Salvar: sobrescrever",
           "description": "Ao pressionar um save existente, os detalhes dele ficam e a confirmação aparece embaixo (o jogo original também pergunta)."
