@@ -415,14 +415,14 @@
           "set": "v3",
           "file": "05h-hab-C-arvore.html",
           "variant": "Versão C: três colunas sobre o céu do jogo",
-          "description": "Categorias em cima (Combate, Magia, Furtividade), as 6 habilidades da categoria à esquerda, só a constelação no meio e o cartão à direita. As constelações são as 3D do jogo; os painéis cobrem as vizinhas."
+          "description": "Categorias em cima, as 6 habilidades à esquerda, só a constelação no meio e o cartão à direita. Constelação redesenhada: estrelas em camadas (halo, raios que cintilam, núcleo, anel de graus) e hastes de luz com partículas correndo; bloqueadas viram trilha de poeira."
         },
         {
           "topic": "Habilidades",
           "set": "v3",
           "file": "05i-hab-C-talento.html",
           "variant": "Versão C: talento escolhido",
-          "description": "O cartão da direita vira o talento: graus, descrição, requisitos e o botão de pegar."
+          "description": "O cartão da direita vira o talento. A estrela escolhida ganha uma mira que gira devagar."
         },
         {
           "topic": "Habilidades",
