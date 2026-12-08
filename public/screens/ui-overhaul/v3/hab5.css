@@ -1,0 +1,80 @@
+/* Habilidades v5 (05d–05g): três colunas, categorias em cima, só a constelação no meio */
+.under{position:absolute;left:0;top:0}
+.veil5{position:absolute;inset:0;pointer-events:none}
+.sky-jogo .veil5{background:
+  linear-gradient(180deg,rgba(6,6,7,.96) 0,rgba(6,6,7,.9) 90px,rgba(6,6,7,0) 190px,rgba(6,6,7,0) 960px,rgba(6,6,7,.9) 1016px),
+  linear-gradient(90deg,rgba(6,7,9,.97) 0,rgba(6,7,9,.93) 470px,rgba(6,7,9,0) 640px,rgba(6,7,9,0) 1280px,rgba(6,7,9,.93) 1450px,rgba(6,7,9,.97) 100%)}
+.sky-mod .veil5{background:
+  linear-gradient(180deg,rgba(6,6,7,.96) 0,rgba(6,6,7,.85) 90px,rgba(6,6,7,0) 190px,rgba(6,6,7,0) 960px,rgba(6,6,7,.9) 1016px),
+  linear-gradient(90deg,rgba(6,7,9,.85) 0,rgba(6,7,9,.6) 470px,rgba(6,7,9,0) 600px,rgba(6,7,9,0) 1320px,rgba(6,7,9,.6) 1450px,rgba(6,7,9,.85) 100%)}
+
+/* categorias (sub-abas da tela) */
+.cats{position:absolute;left:470px;right:470px;top:112px;display:flex;justify-content:center;gap:46px;font-size:13px;letter-spacing:.24em;text-transform:uppercase;color:var(--mu);font-weight:500}
+.cats span{position:relative;display:flex;align-items:center;gap:9px}
+.cats .on{color:var(--tx)}.cats .on::after{content:"";position:absolute;left:0;right:0;bottom:-9px;height:1px;background:var(--tx)}
+.cats i{font-style:normal;color:var(--ac);font-size:12px;letter-spacing:.04em}
+.cats .k{font-size:11px;letter-spacing:.04em}
+
+/* título da árvore */
+.thead{position:absolute;left:470px;right:470px;top:166px;text-align:center;text-shadow:0 1px 8px #000}
+.thead .t{font-family:var(--f-disp);font-size:38px;letter-spacing:.16em;text-transform:uppercase}
+.thead .s{margin-top:8px;font-size:15px;color:var(--mu);letter-spacing:.06em}
+.thead .s b{font-weight:400;color:var(--tx)}.thead .s .ac{color:var(--ac)}
+
+/* coluna da esquerda */
+.lcol{position:absolute;left:64px;top:118px;width:380px;bottom:96px;display:flex;flex-direction:column}
+.me .nm{font-family:var(--f-disp);font-size:26px;letter-spacing:.12em;text-transform:uppercase}
+.me .lv{display:flex;justify-content:space-between;margin-top:14px;font-size:14.5px;color:var(--mu)}
+.me .lv b{font-weight:400;color:var(--tx)}
+.me .bar{margin-top:8px}
+.kv5{display:flex;justify-content:space-between;align-items:center;padding:9px 0;border-bottom:1px solid rgba(232,229,222,.08);font-size:15px}
+.kv5 span:first-child{color:var(--mu)}
+.kv5 .pts{font-family:var(--f-disp);font-size:20px;color:var(--ac)}
+.att{display:grid;grid-template-columns:62px 1fr 74px;align-items:center;gap:12px;padding:6px 0;font-size:14px}
+.att span:first-child{color:var(--mu)}.att .bar{height:5px}.att .num{text-align:right;color:var(--mu)}
+.sks{margin-top:4px}
+.sk5{position:relative;padding:12px 16px 13px;display:grid;grid-template-columns:1fr auto;row-gap:8px;align-items:baseline}
+.sk5 .n{font-family:var(--f-disp);font-size:18px;letter-spacing:.12em;text-transform:uppercase;color:var(--mu)}
+.sk5 .v{font-size:19px;color:var(--mu)}.sk5 .v i{font-style:normal;font-size:12.5px;color:var(--ac);margin-left:6px}
+.sk5 .bar{grid-column:1/3;height:4px;border:0;background:rgba(232,229,222,.1)}
+.sk5 .bar>i{background:rgba(232,229,222,.55)}
+.sk5 .sub5{grid-column:1/3;margin-top:-2px;font-size:12.5px;letter-spacing:.08em;color:var(--dim);display:flex;gap:14px}
+.sk5.on{background:var(--hl)}.sk5.on::before{content:"";position:absolute;left:0;top:0;bottom:0;width:2px;background:var(--hl-bar)}
+.sk5.on .n,.sk5.on .v{color:var(--tx)}.sk5.on .bar>i{background:var(--bar)}
+.leg{color:var(--ac)}
+
+/* cartão da direita */
+.rcard{position:absolute;right:64px;width:390px;padding:26px 30px 28px}
+.rcard .t{font-family:var(--f-disp);font-size:30px;letter-spacing:.1em;text-transform:uppercase;margin-top:12px;line-height:1.1}
+.rcard .d{margin-top:14px;font-size:16px;line-height:1.55;color:#ddd6c6}
+.rcard .kv5{font-size:14.5px}
+.rcard .ok{color:#9fc48f}.rcard .no{color:#d0806f}
+.rk5{display:flex;align-items:center;gap:7px;margin-top:14px;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--mu)}
+.rk5 .dmd{width:9px;height:9px;color:var(--mu)}.rk5 .dmd.f{color:var(--tx)}
+.rcard .btn{margin-top:22px;display:flex;align-items:center;justify-content:center;gap:12px}
+.rcard .btn b{font-weight:500;border:1px solid currentColor;padding:1px 7px;font-size:11px;letter-spacing:.06em}
+
+/* rótulos dos talentos */
+.plabels .pl{position:absolute;transform:translate(-50%,-38px);white-space:nowrap;font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;text-shadow:0 1px 6px #000,0 0 14px #000}
+.plabels .pl i{font-style:normal;letter-spacing:.04em;opacity:.8}
+.sky-jogo .pl{color:#dcd2b8}.sky-jogo .pl.own,.sky-jogo .pl.part{color:#e8d3a2}.sky-jogo .pl.lock{color:#7d8794}
+.sky-mod .pl{color:#9b978f}.sky-mod .pl.own,.sky-mod .pl.part{color:#efe6cf}.sky-mod .pl.avail{color:#e2c27e}.sky-mod .pl.lock{color:#6b6862}
+.plabels .pl.on{color:#fff;font-size:14px}
+
+/* legenda (versão B) */
+.legend{position:absolute;left:470px;right:470px;bottom:96px;display:flex;justify-content:center;gap:34px;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--mu)}
+.legend span{display:flex;align-items:center;gap:9px}
+.legend i{width:10px;height:10px;transform:rotate(45deg);display:inline-block}
+
+/* pedras-guardiãs (versão B) */
+.stones{position:absolute;left:470px;right:470px;top:104px;display:flex;justify-content:center;gap:16px}
+.stone{display:flex;align-items:center;gap:12px;padding:8px 18px 8px 12px;border:1px solid transparent;color:var(--mu)}
+.stone svg{flex:none}
+.stone .sn{font-family:var(--f-disp);font-size:15px;letter-spacing:.16em;text-transform:uppercase}
+.stone .sc{font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);margin-top:2px}
+.stone .sc b{font-weight:400;color:var(--ac)}
+.stone.on{border-color:var(--ln2);background:rgba(232,229,222,.05);color:var(--tx)}
+.stones .k{align-self:center}
+
+.cur5{position:absolute;z-index:99;width:26px;height:26px;pointer-events:none;filter:drop-shadow(0 1px 3px #000)}
+.idea5{position:absolute;right:64px;bottom:76px;font-size:12.5px;line-height:1.45;color:var(--mu);max-width:390px;text-align:right;z-index:5}
