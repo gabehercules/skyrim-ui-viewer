@@ -369,6 +369,20 @@
           "description": "As constelações do jogo continuam. Só o texto por cima (habilidades, talento, atributos) ganha o nosso estilo."
         },
         {
+          "topic": "Habilidades",
+          "set": "v3",
+          "file": "05b-habilidades-visao.html",
+          "variant": "Constelações v4: visão geral",
+          "description": "Sem cartão lateral. A descrição da habilidade fica no centro, e o cursor do jogo aparece por cima de tudo."
+        },
+        {
+          "topic": "Habilidades",
+          "set": "v3",
+          "file": "05c-habilidades-talento.html",
+          "variant": "Constelações v4: dentro da constelação",
+          "description": "Rótulos centralizados acima de cada estrela. Nome, descrição e situação do talento no centro."
+        },
+        {
           "topic": "Personagem",
           "set": "v3",
           "file": "06-personagem.html",
