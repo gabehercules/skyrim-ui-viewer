@@ -15,6 +15,9 @@
 @keyframes k5brth{0%,100%{opacity:.78}50%{opacity:1}}
 @keyframes k5tw{0%,100%{opacity:.25}50%{opacity:1}}
 @keyframes k5spin{to{transform:rotate(360deg)}}
+/* luz percorrendo cada fio do veio, com entrada e saída suaves */
+.cons .veio{animation:k5veio 6s cubic-bezier(.45,.05,.55,.95) infinite}
+@keyframes k5veio{0%{stroke-dashoffset:100;opacity:0}12%{opacity:1}80%{opacity:1}100%{stroke-dashoffset:-22;opacity:0}}
 @keyframes k5comet{from{stroke-dashoffset:101}to{stroke-dashoffset:0}}
 
 /* rótulos: tidos em marfim quente, disponíveis em prata, bloqueados apagados */

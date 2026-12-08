@@ -427,6 +427,20 @@
         {
           "topic": "Habilidades",
           "set": "v3",
+          "file": "05l-hab-C-veio-arvore.html",
+          "variant": "Versão C + veio de luz: árvore",
+          "description": "Mesmas estrelas da versão C, com as ligações em fios de luz entrelaçados que ondulam e acendem em sequência."
+        },
+        {
+          "topic": "Habilidades",
+          "set": "v3",
+          "file": "05m-hab-C-veio-talento.html",
+          "variant": "Versão C + veio de luz: talento escolhido",
+          "description": "O mesmo, com um talento selecionado."
+        },
+        {
+          "topic": "Habilidades",
+          "set": "v3",
           "file": "05j-hab-D-arvore.html",
           "variant": "Versão D: constelação desenhada pelo mod",
           "description": "As categorias viram as três pedras-guardiãs (Guerreiro, Mago, Ladrão). A constelação é nossa, sobre um astrolábio: tido, disponível, bloqueado e os graus de cada talento."

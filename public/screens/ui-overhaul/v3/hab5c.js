@@ -4,7 +4,7 @@
 // e brilhante chegando na estrela de destino, poeira estelar espalhada em volta e um brilho correndo pelo rastro.
 // <body data-sel="índice do talento escolhido ou vazio">
 (function () {
-  const B = document.body, SEL = B.dataset.sel === '' || B.dataset.sel == null ? -1 : +B.dataset.sel;
+  const B = document.body, VEIO = document.body.dataset.trail === 'veio', SEL = B.dataset.sel === '' || B.dataset.sel == null ? -1 : +B.dataset.sel;
   const CX = 960, CY = 595;
   // talentos de Uma Mão: nome, graus tidos, graus totais, x, y, pais
   const P = [
@@ -53,6 +53,7 @@
 <radialGradient id="kCore"><stop offset="0" stop-color="#fff"/><stop offset=".5" stop-color="#fffaf0"/><stop offset="1" stop-color="#fff2d6" stop-opacity="0"/></radialGradient>
 <linearGradient id="kRay" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity="1"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
 <linearGradient id="kRayW" x1="0" x2="1"><stop offset="0" stop-color="#ffe3ad" stop-opacity="0"/><stop offset=".5" stop-color="#fff4dc" stop-opacity=".9"/><stop offset="1" stop-color="#ffe3ad" stop-opacity="0"/></linearGradient>
+<filter id="kSoft" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="2.2"/></filter><filter id="kSoft2" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="5"/></filter>
 <radialGradient id="kSel"><stop offset="0" stop-color="#ffe2a8" stop-opacity=".18"/><stop offset="1" stop-color="#ffe2a8" stop-opacity="0"/></radialGradient>`;
   let trails = '', dust = '', stars = '';
 
@@ -79,17 +80,44 @@
     const p0 = Q(t0), p1 = Q(t1);
     const gseg = `gradientUnits="userSpaceOnUse" x1="${f(p0[0])}" y1="${f(p0[1])}" x2="${f(p1[0])}" y2="${f(p1[1])}"`;
     const curve = `M${f(p0[0])} ${f(p0[1])}Q${f(cx)} ${f(cy)} ${f(p1[0])} ${f(p1[1])}`;
+    if (VEIO && kind !== 'dim') {
+      // veio de luz: fios que se entrelaçam, convergem nas estrelas, com bordas suaves e uma luz que percorre cada fio em tempos diferentes
+      const strong = kind === 'lit';
+      const nS = strong ? 3 : 2, amp = strong ? 7 : 4.5, waves = strong ? 2.5 : 2;
+      defs += `<linearGradient id="${id}v" ${gseg}><stop offset="0" stop-color="${strong ? '#f6d9a6' : '#cfe0f6'}" stop-opacity="${strong ? .55 : .3}"/><stop offset=".5" stop-color="${strong ? '#d9f3ee' : '#d6e6f7'}" stop-opacity="${strong ? .75 : .45}"/><stop offset="1" stop-color="#ffffff" stop-opacity="${strong ? .95 : .7}"/></linearGradient>`;
+      const strand = (ph, ext) => {
+        let d = '';
+        for (let s2 = 0; s2 <= 48; s2++) {
+          const t = t0 + (t1 - t0) * s2 / 48, q = Q(t), n = D(t), env = Math.sin(Math.PI * s2 / 48);
+          const w = amp * env * Math.sin(s2 / 48 * Math.PI * 2 * waves + ph + ext);
+          d += (s2 ? 'L' : 'M') + f(q[0] + n[0] * w) + ' ' + f(q[1] + n[1] * w);
+        }
+        return d;
+      };
+      // halo comum, largo e desfocado
+      trails += `<path d="${curve}" fill="none" stroke="url(#${id}v)" stroke-width="${strong ? 16 : 10}" stroke-opacity="${strong ? .22 : .14}" filter="url(#kSoft2)"/>`;
+      for (let k = 0; k < nS; k++) {
+        const ph = k * Math.PI * 2 / nS, dur = (strong ? 5 : 7) + k * 1.3, del = -(gi * 1.7 + k * 2.1);
+        const a = strand(ph, 0), b = strand(ph, Math.PI * .5), c2 = strand(ph, Math.PI);
+        const morph = `<animate attributeName="d" values="${a};${b};${c2};${b};${a}" dur="${(9 + k * 2.5).toFixed(1)}s" repeatCount="indefinite"/>`;
+        // borda suave: o mesmo fio desfocado por baixo
+        trails += `<path d="${a}" fill="none" stroke="url(#${id}v)" stroke-width="${strong ? 4.5 : 3}" stroke-opacity=".5" filter="url(#kSoft)">${morph}</path>`;
+        trails += `<path d="${a}" fill="none" stroke="url(#${id}v)" stroke-width="${strong ? 1.1 : .8}" stroke-linecap="round">${morph}</path>`;
+        // luz que percorre o fio, suave e longa, em tempo diferente para cada fio
+        trails += `<path class="veio" d="${a}" pathLength="100" fill="none" stroke="${strong ? '#fff4dc' : '#eef5ff'}" stroke-opacity="${strong ? .85 : .55}" stroke-width="${strong ? 5 : 3.5}" stroke-linecap="round" stroke-dasharray="22 78" filter="url(#kSoft)" style="animation-duration:${dur.toFixed(1)}s;animation-delay:${del.toFixed(1)}s">${morph}</path>`;
+      }
+    } else
     if (kind === 'lit') {
       defs += `<linearGradient id="${id}" ${gseg}><stop offset="0" stop-color="#f2c888" stop-opacity=".05"/><stop offset=".45" stop-color="#f6d6a0" stop-opacity=".32"/><stop offset=".85" stop-color="#fff0d4" stop-opacity=".85"/><stop offset="1" stop-color="#fff" stop-opacity="1"/></linearGradient>`;
       defs += `<linearGradient id="${id}g" ${gseg}><stop offset="0" stop-color="#9dbdf0" stop-opacity="0"/><stop offset=".6" stop-color="#cfe0ff" stop-opacity=".1"/><stop offset="1" stop-color="#fff2d6" stop-opacity=".22"/></linearGradient>`;
       trails += `<path d="${ribbon(3.2)}" fill="url(#${id}g)"/>`;           // névoa larga
       trails += `<path d="${ribbon(1)}" fill="url(#${id})"/>`;              // corpo da cauda
       trails += `<path d="${curve}" fill="none" stroke="url(#${id})" stroke-width=".9"/>`; // fio
-      trails += `<path class="comet" d="${curve}" pathLength="100" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="1.2 98.8" style="animation-delay:-${(gi * .9).toFixed(1)}s"/>`;
+      trails += `<path class="comet" d="${curve}" pathLength="100" fill="none" stroke="#fff3da" stroke-opacity=".55" stroke-width="9" stroke-linecap="round" stroke-dasharray="14 86" filter="url(#kSoft2)" style="animation-delay:-${(gi * .9).toFixed(1)}s"/><path class="comet" d="${curve}" pathLength="100" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="2" stroke-linecap="round" stroke-dasharray="8 92" filter="url(#kSoft)" style="animation-delay:-${(gi * .9 - .15).toFixed(2)}s"/>`;
     } else if (kind === 'next') {
       defs += `<linearGradient id="${id}" ${gseg}><stop offset="0" stop-color="#f2c888" stop-opacity=".04"/><stop offset=".5" stop-color="#c8dbf6" stop-opacity=".26"/><stop offset="1" stop-color="#e6f0ff" stop-opacity=".8"/></linearGradient>`;
       trails += `<path d="${ribbon(1)}" fill="url(#${id})"/>`;
-      trails += `<path class="comet slow" d="${curve}" pathLength="100" fill="none" stroke="#e6f0ff" stroke-opacity=".75" stroke-width="1.6" stroke-linecap="round" stroke-dasharray="1 99" style="animation-delay:-${(gi * 1.3).toFixed(1)}s"/>`;
+      trails += `<path class="comet slow" d="${curve}" pathLength="100" fill="none" stroke="#e6f0ff" stroke-opacity=".45" stroke-width="6" stroke-linecap="round" stroke-dasharray="12 88" filter="url(#kSoft2)" style="animation-delay:-${(gi * 1.3).toFixed(1)}s"/>`;
     }
     // poeira estelar em volta do rastro (nas bloqueadas, é só ela)
     const n = kind === 'lit' ? 34 : kind === 'next' ? 22 : 16;
