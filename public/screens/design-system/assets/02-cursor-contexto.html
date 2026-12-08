@@ -1,0 +1,30 @@
+<!doctype html><html lang="pt-br"><head><meta charset="utf-8"><link rel="stylesheet" href="../../ui-overhaul/v3/ui.css"><link rel="stylesheet" href="ds.css"></head>
+<body class="theme-ceu"><div class="sheet">
+ <div class="sh-head"><span class="t">Cursor em uso</span><span class="s">Tamanho real, sobre telas nossas e do jogo. No viewer, clique duas vezes na tela (Interagir) e passe o mouse em cada linha: o seu cursor vira o daquela opção.</span><span class="r">Assets · contexto</span></div>
+ <div id="rows"></div>
+</div>
+<script src="cursors.js"></script>
+<script>
+var stars = '';
+for (var i = 0; i < 60; i++) stars += '<circle cx="' + (i * 97 % 560) + '" cy="' + (i * 53 % 190) + '" r="' + (i % 3 ? .8 : 1.4) + '" fill="#eaf3ff" opacity="' + (.3 + (i % 5) / 8) + '"/>';
+var sky = '<svg class="terr" width="100%" height="190" style="position:absolute;left:0;top:0">' + stars +
+  '<line x1="180" y1="170" x2="250" y2="90" stroke="#cfe6ff" stroke-opacity=".6" stroke-width="1.5"/><line x1="250" y1="90" x2="340" y2="120" stroke="#cfe6ff" stroke-opacity=".25" stroke-width="1.5"/>' +
+  '<circle cx="180" cy="170" r="16" fill="#e6f2ff" opacity=".25"/><circle cx="180" cy="170" r="5" fill="#fff"/><circle cx="250" cy="90" r="5" fill="#fff"/><circle cx="340" cy="120" r="4" fill="#9fb6cc" opacity=".6"/>' +
+  '<text x="250" y="68" fill="#dcd2b8" font-size="11" letter-spacing="1.5" text-anchor="middle" font-family="Jost">POSTURA DE LUTA</text></svg>';
+var list = '<div class="lst" style="padding-top:22px"><div class="it5">Take Up Arms</div><div class="it5 on">The Black Star</div><div class="it5">Bleak Falls Barrow</div></div>';
+var map = '<svg class="terr" width="100%" height="190"><path d="M0 150 C80 120 140 170 220 130 S360 90 560 140" stroke="#7a6a4a" stroke-opacity=".5" fill="none" stroke-width="1.5"/><path d="M60 40 l20 -22 l20 22 M300 60 l26 -30 l26 30 M420 50 l18 -20 l18 20" stroke="#5d4f36" stroke-opacity=".55" fill="none" stroke-width="1.4"/><circle cx="250" cy="120" r="5" fill="none" stroke="#3b2f1c" stroke-width="1.5"/><text x="262" y="124" fill="#3b2f1c" font-size="13" font-family="Cinzel">Whiterun</text></svg>';
+var h = '';
+['orig', 'a', 'b', 'c'].forEach(function (k) {
+  var c = CURSORS[k];
+  var url = 'data:image/svg+xml;utf8,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="' + c.w + '" height="' + c.h + '" viewBox="' + c.vb + '">' + c.svg + '</svg>');
+  var vb = c.vb.split(' ').map(Number), hx = Math.round(c.hot[0] / vb[2] * c.w), hy = Math.round(c.hot[1] / vb[3] * c.h);
+  var cur = 'cursor:url("' + url + '") ' + hx + ' ' + hy + ',auto';
+  h += '<div class="ctx" style=\'' + cur + '\'>' +
+    '<div class="who5"><div class="nm">' + c.name + '</div><div class="tg">' + c.tag + '</div></div>' +
+    '<div class="scene bg-sky">' + sky + cursorSVG(k, 1, 'left:262px;top:100px') + '</div>' +
+    '<div class="scene bg-dark">' + list + cursorSVG(k, 1, 'left:210px;top:84px') + '</div>' +
+    '<div class="scene mapx">' + map + cursorSVG(k, 1, 'left:258px;top:126px') + '</div>' +
+    '</div>';
+});
+document.getElementById('rows').innerHTML = h;
+</script></body></html>

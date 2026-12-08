@@ -1,0 +1,29 @@
+<!doctype html><html lang="pt-br"><head><meta charset="utf-8"><link rel="stylesheet" href="../../ui-overhaul/v3/ui.css"><link rel="stylesheet" href="ds.css"></head>
+<body class="theme-ceu"><div class="sheet">
+ <div class="sh-head"><span class="t">Cursor</span><span class="s">Um desenho só para o jogo todo: menus do jogo (cursormenu.swf), nossas telas (cursor.png do Prisma) e a tela de Habilidades.</span><span class="r">Assets · comparação</span></div>
+ <div class="cols" id="cols"></div>
+ <div class="hint5">Em cima, cada cursor ampliado 6× com o <b>ponto de clique</b> marcado em vermelho. Embaixo, no tamanho real (1080p) sobre o céu das constelações, um painel escuro e um fundo claro (mapa, livro). O número ao lado é o tamanho em pixels.</div>
+</div>
+<script src="cursors.js"></script>
+<script>
+var h = '';
+['orig', 'a', 'b', 'c'].forEach(function (k) {
+  var c = CURSORS[k], S = 6, W = c.w * S, H = c.h * S;
+  var vb = c.vb.split(' ').map(Number), hx = c.hot[0] / vb[2] * W, hy = c.hot[1] / vb[3] * H;
+  h += '<div class="cc' + (k === 'orig' ? '' : '') + '">' +
+    '<div class="big"><div style="position:relative;width:' + W + 'px;height:' + H + 'px">' + cursorSVG(k, S) + '<i class="hot" style="left:' + hx + 'px;top:' + hy + 'px"></i></div><span class="px">' + c.w + '×' + c.h + ' px</span></div>' +
+    '<div><div class="nm">' + c.name + '</div><div class="tg">' + c.tag + '</div></div>' +
+    '<div class="nt">' + c.note + '</div>' +
+    '<div class="tiles">' +
+      '<div class="tile bg-sky">' + cursorSVG(k, 1, 'left:46%;top:34%') + '<span class="lb">Céu</span></div>' +
+      '<div class="tile bg-dark">' + cursorSVG(k, 1, 'left:46%;top:34%') + '<span class="lb">Painel</span></div>' +
+      '<div class="tile bg-light">' + cursorSVG(k, 1, 'left:46%;top:34%') + '<span class="lb">Claro</span></div>' +
+    '</div>' +
+    '<div class="tiles">' +
+      '<div class="tile bg-sky">' + cursorSVG(k, 2, 'left:40%;top:22%') + '<span class="lb">2× (4K)</span></div>' +
+      '<div class="tile bg-dark">' + cursorSVG(k, 2, 'left:40%;top:22%') + '<span class="lb">2×</span></div>' +
+      '<div class="tile bg-light">' + cursorSVG(k, 2, 'left:40%;top:22%') + '<span class="lb">2×</span></div>' +
+    '</div></div>';
+});
+document.getElementById('cols').innerHTML = h;
+</script></body></html>

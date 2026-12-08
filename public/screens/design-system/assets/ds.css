@@ -1,0 +1,42 @@
+/* Design System: folhas de assets (cursor, ícones, ornamentos). Usa os tokens do tema Céu. */
+body{background:#0b0b0d}
+.sheet{position:absolute;inset:0;padding:64px 72px}
+.sh-head{display:flex;align-items:baseline;gap:22px;border-bottom:1px solid var(--ln);padding-bottom:20px}
+.sh-head .t{font-family:var(--f-disp);font-size:34px;letter-spacing:.12em;text-transform:uppercase}
+.sh-head .s{color:var(--mu);font-size:15px}
+.sh-head .r{margin-left:auto;font-size:12.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--dim)}
+.cols{display:grid;grid-template-columns:repeat(4,1fr);gap:28px;margin-top:34px}
+.cc{display:flex;flex-direction:column;gap:16px}
+.cc .nm{font-family:var(--f-disp);font-size:20px;letter-spacing:.1em;text-transform:uppercase}
+.cc .tg{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--dim)}
+.cc .nt{font-size:14.5px;line-height:1.5;color:var(--mu);min-height:66px}
+.cc.pick .nm{color:var(--ac)}
+.big{position:relative;height:330px;border:1px solid var(--ln);display:grid;place-items:center;
+  background:linear-gradient(45deg,#121216 25%,transparent 25%,transparent 75%,#121216 75%),linear-gradient(45deg,#121216 25%,#0e0e11 25%,#0e0e11 75%,#121216 75%);background-size:24px 24px;background-position:0 0,12px 12px}
+.big .cz{image-rendering:pixelated}
+.hot{position:absolute;width:9px;height:9px;border:1.5px solid #e05a4f;border-radius:50%;transform:translate(-50%,-50%)}
+.big .px{position:absolute;right:10px;bottom:8px;font-size:11.5px;letter-spacing:.14em;color:var(--dim);text-transform:uppercase}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.tile{position:relative;height:108px;border:1px solid var(--ln);overflow:hidden}
+.tile .cz{position:absolute}
+.tile .lb{position:absolute;left:8px;bottom:6px;font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:rgba(232,229,222,.55)}
+.bg-sky{background:radial-gradient(ellipse at 30% 40%,rgba(60,110,160,.55),transparent 60%),radial-gradient(ellipse at 80% 70%,rgba(90,140,80,.35),transparent 60%),#08111d}
+.bg-dark{background:#0d0d0f}
+.bg-light{background:radial-gradient(ellipse at 50% 40%,#e3d6b8,#c9b893)}
+.bg-light .lb{color:rgba(40,30,15,.6)!important}
+.rowx{display:flex;gap:10px;align-items:center;font-size:12.5px;color:var(--mu)}
+
+/* contexto */
+.ctx{display:grid;grid-template-columns:260px repeat(3,1fr);gap:18px;margin-top:22px;align-items:stretch}
+.ctx .who5{display:flex;flex-direction:column;justify-content:center;gap:8px;padding-right:10px}
+.ctx .who5 .nm{font-family:var(--f-disp);font-size:22px;letter-spacing:.1em;text-transform:uppercase}
+.ctx .who5 .tg{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--dim)}
+.scene{position:relative;height:190px;border:1px solid var(--ln);overflow:hidden}
+.scene .cz{position:absolute;pointer-events:none}
+.lst .it5{padding:12px 22px;font-family:var(--f-disp);font-size:17px;letter-spacing:.12em;text-transform:uppercase;color:var(--mu);position:relative}
+.lst .it5.on{color:var(--tx);background:linear-gradient(90deg,rgba(232,229,222,.16),transparent)}
+.lst .it5.on::before{content:"";position:absolute;left:0;top:0;bottom:0;width:2px;background:var(--tx)}
+.mapx{background:radial-gradient(ellipse at 40% 50%,#ded1b1,#b9a77e);}
+.mapx svg.terr{position:absolute;inset:0}
+.hint5{margin-top:26px;font-size:14px;color:var(--mu);line-height:1.6;max-width:1400px}
+.hint5 b{color:var(--tx);font-weight:400}

@@ -562,6 +562,11 @@
           "id": "cursores",
           "name": "Cursores",
           "path": "design-system/cursores/"
+        },
+        {
+          "id": "assets",
+          "name": "Comparação",
+          "path": "design-system/assets/"
         }
       ],
       "screens": [
@@ -585,6 +590,20 @@
           "file": "cursor-C.html",
           "variant": "Opção C: Ponta fina com losango",
           "description": "Proposta nova, com o losango dos marcadores da UI."
+        },
+        {
+          "topic": "Cursor",
+          "set": "assets",
+          "file": "01-cursor-comparacao.html",
+          "variant": "Comparação: original, A, B e D",
+          "description": "Original do jogo, A (marfim com filete), B (seta branca do Prisma) e D (lâmina, novo), ampliados com o ponto de clique e no tamanho real sobre três fundos."
+        },
+        {
+          "topic": "Cursor",
+          "set": "assets",
+          "file": "02-cursor-contexto.html",
+          "variant": "Em uso: original, A, B e D",
+          "description": "Cada opção sobre o céu de Habilidades, a lista do Diário e o mapa. Em Interagir, o seu mouse vira o cursor da linha."
         }
       ]
     }
