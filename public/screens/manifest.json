@@ -551,6 +551,42 @@
           "description": "Troca de tema em jogo. Os temas variam fundo, ornamento e cor de destaque."
         }
       ]
+    },
+    {
+      "id": "design-system",
+      "slug": "design-system",
+      "name": "Design System / Assets",
+      "description": "Assets e elementos base do UI Remaster: cursores, ornamentos e o que mais formos desenhando.",
+      "sets": [
+        {
+          "id": "cursores",
+          "name": "Cursores",
+          "path": "design-system/cursores/"
+        }
+      ],
+      "screens": [
+        {
+          "topic": "Cursor",
+          "set": "cursores",
+          "file": "cursor-A.html",
+          "variant": "Opção A: Seta marfim com filete dourado",
+          "description": "A que a tela de Habilidades desenha hoje."
+        },
+        {
+          "topic": "Cursor",
+          "set": "cursores",
+          "file": "cursor-B.html",
+          "variant": "Opção B: Seta branca do Prisma",
+          "description": "A que as telas Diário e Configurações mostram hoje."
+        },
+        {
+          "topic": "Cursor",
+          "set": "cursores",
+          "file": "cursor-C.html",
+          "variant": "Opção C: Ponta fina com losango",
+          "description": "Proposta nova, com o losango dos marcadores da UI."
+        }
+      ]
     }
   ]
 }
