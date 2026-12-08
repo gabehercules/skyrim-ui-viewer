@@ -383,6 +383,34 @@
           "description": "Rótulos centralizados acima de cada estrela. Nome, descrição e situação do talento no centro."
         },
         {
+          "topic": "Habilidades",
+          "set": "v3",
+          "file": "05d-habilidades-A-visao.html",
+          "variant": "Versão A: lista + painel (visão geral)",
+          "description": "Categorias no alto da lista à esquerda, uma só constelação no centro e painel de detalhes à direita."
+        },
+        {
+          "topic": "Habilidades",
+          "set": "v3",
+          "file": "05e-habilidades-A-talento.html",
+          "variant": "Versão A: lista + painel (talento)",
+          "description": "Rótulos nas estrelas e o painel da direita mostra o talento selecionado."
+        },
+        {
+          "topic": "Habilidades",
+          "set": "v3",
+          "file": "05f-habilidades-B-visao.html",
+          "variant": "Versão B: faixa de habilidades (visão geral)",
+          "description": "Sem lista lateral: as 18 habilidades numa faixa embaixo, agrupadas por categoria. Constelação livre."
+        },
+        {
+          "topic": "Habilidades",
+          "set": "v3",
+          "file": "05g-habilidades-B-talento.html",
+          "variant": "Versão B: faixa de habilidades (talento)",
+          "description": "O detalhe do talento flutua ao lado da estrela escolhida."
+        },
+        {
           "topic": "Personagem",
           "set": "v3",
           "file": "06-personagem.html",
