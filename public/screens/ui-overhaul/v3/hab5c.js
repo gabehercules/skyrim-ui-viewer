@@ -1,6 +1,7 @@
-// Habilidades v5, versão C (05h/05i): céu do jogo + constelação desenhada pela página, com estrelas
-// em camadas (halo, raios, núcleo, anel de graus) e hastes de luz (feixe com gradiente, brilho e
-// partículas correndo). Só gradientes, traços e animação CSS: nada de filtro SVG pesado.
+// Habilidades v5, versão C (05h/05i): céu do jogo + constelação desenhada pela página.
+// Estrelas: bloom frio + brilho quente + raios longos que cintilam, somados com mix-blend-mode:screen (luz soma, não cobre).
+// Conexões: rastro de cometa em curva leve: cauda que se abre e some perto da estrela de origem, fio fino
+// e brilhante chegando na estrela de destino, poeira estelar espalhada em volta e um brilho correndo pelo rastro.
 // <body data-sel="índice do talento escolhido ou vazio">
 (function () {
   const B = document.body, SEL = B.dataset.sel === '' || B.dataset.sel == null ? -1 : +B.dataset.sel;
@@ -26,6 +27,7 @@
   let r = 7; const rnd = () => (r = (r * 16807) % 2147483647) / 2147483647;
   const ns = 'http://www.w3.org/2000/svg';
   const mk = (cls) => { const s = document.createElementNS(ns, 'svg'); s.setAttribute('class', cls); s.setAttribute('viewBox', '0 0 1920 1080'); s.setAttribute('width', 1920); s.setAttribute('height', 1080); return s; };
+  const f = n => n.toFixed(1);
 
   /* ---------- céu do jogo (igual ao das outras versões) ---------- */
   let h = `<defs><filter id="neb" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".0026 .0042" numOctaves="5" seed="4"/><feColorMatrix values="0 0 0 0 .08  0 0 0 0 .32  0 0 0 0 .52  0 0 0 1.25 -.42"/></filter>
@@ -45,91 +47,110 @@
   const sky = mk('under'); sky.innerHTML = h; B.insertBefore(sky, B.firstChild);
 
   /* ---------- constelação ---------- */
-  let d = `<defs>
-<radialGradient id="cHaloOwn"><stop offset="0" stop-color="#ffe9c2" stop-opacity=".55"/><stop offset=".35" stop-color="#ffd99a" stop-opacity=".16"/><stop offset="1" stop-color="#ffd99a" stop-opacity="0"/></radialGradient>
-<radialGradient id="cHaloAv"><stop offset="0" stop-color="#bcd6ff" stop-opacity=".42"/><stop offset=".4" stop-color="#9fc2ff" stop-opacity=".1"/><stop offset="1" stop-color="#9fc2ff" stop-opacity="0"/></radialGradient>
-<radialGradient id="cHaloSel"><stop offset="0" stop-color="#ffe2a8" stop-opacity=".22"/><stop offset="1" stop-color="#ffe2a8" stop-opacity="0"/></radialGradient>
-<radialGradient id="cCoreOwn"><stop offset="0" stop-color="#ffffff"/><stop offset=".45" stop-color="#fff6e2"/><stop offset=".8" stop-color="#f1d49a" stop-opacity=".9"/><stop offset="1" stop-color="#e8c27a" stop-opacity="0"/></radialGradient>
-<radialGradient id="cCoreAv"><stop offset="0" stop-color="#ffffff"/><stop offset=".55" stop-color="#e2eeff"/><stop offset="1" stop-color="#a9c6f0" stop-opacity="0"/></radialGradient>
-<radialGradient id="cSpk"><stop offset="0" stop-color="#ffffff" stop-opacity=".95"/><stop offset=".25" stop-color="#fff3da" stop-opacity=".55"/><stop offset="1" stop-color="#fff3da" stop-opacity="0"/></radialGradient>
-<radialGradient id="cSpkAv"><stop offset="0" stop-color="#eef5ff" stop-opacity=".85"/><stop offset="1" stop-color="#cfe0ff" stop-opacity="0"/></radialGradient>
-<radialGradient id="cDust" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#f6d9a0" stop-opacity=".09"/><stop offset="1" stop-color="#f6d9a0" stop-opacity="0"/></radialGradient>
-</defs>`;
+  let defs = `<radialGradient id="kBloom"><stop offset="0" stop-color="#cfe3ff" stop-opacity=".34"/><stop offset=".35" stop-color="#8fb6ec" stop-opacity=".12"/><stop offset="1" stop-color="#6f9ad8" stop-opacity="0"/></radialGradient>
+<radialGradient id="kWarm"><stop offset="0" stop-color="#fff3d8" stop-opacity=".9"/><stop offset=".22" stop-color="#ffdfa3" stop-opacity=".42"/><stop offset=".6" stop-color="#f0bf72" stop-opacity=".08"/><stop offset="1" stop-color="#f0bf72" stop-opacity="0"/></radialGradient>
+<radialGradient id="kCool"><stop offset="0" stop-color="#f2f7ff" stop-opacity=".85"/><stop offset=".3" stop-color="#bcd5ff" stop-opacity=".25"/><stop offset="1" stop-color="#9dbdf0" stop-opacity="0"/></radialGradient>
+<radialGradient id="kCore"><stop offset="0" stop-color="#fff"/><stop offset=".5" stop-color="#fffaf0"/><stop offset="1" stop-color="#fff2d6" stop-opacity="0"/></radialGradient>
+<linearGradient id="kRay" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity="1"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+<linearGradient id="kRayW" x1="0" x2="1"><stop offset="0" stop-color="#ffe3ad" stop-opacity="0"/><stop offset=".5" stop-color="#fff4dc" stop-opacity=".9"/><stop offset="1" stop-color="#ffe3ad" stop-opacity="0"/></linearGradient>
+<radialGradient id="kSel"><stop offset="0" stop-color="#ffe2a8" stop-opacity=".18"/><stop offset="1" stop-color="#ffe2a8" stop-opacity="0"/></radialGradient>`;
+  let trails = '', dust = '', stars = '';
 
-  // poeira dourada atrás do caminho já aprendido
-  P.forEach((p, i) => { if (lit(st(i))) d += `<circle cx="${CX + p[3]}" cy="${CY + p[4]}" r="95" fill="url(#cDust)"/>`; });
-
-  // hastes: começam e terminam fora do núcleo; feixe com gradiente ao longo da linha
+  // rastro de A (origem) até B (destino)
   let gi = 0;
-  P.forEach((p, i) => p[5].forEach(j => {
-    const a = P[j], ax = CX + a[3], ay = CY + a[4], bx = CX + p[3], by = CY + p[4];
-    const L = Math.hypot(bx - ax, by - ay), ux = (bx - ax) / L, uy = (by - ay) / L;
-    const g0 = lit(st(j)) ? 11 : 8, g1 = lit(st(i)) ? 11 : st(i) === 'avail' ? 10 : 7;
-    const x1 = ax + ux * g0, y1 = ay + uy * g0, x2 = bx - ux * g1, y2 = by - uy * g1;
-    const kind = lit(st(j)) && lit(st(i)) ? 'lit' : lit(st(j)) && st(i) === 'avail' ? 'next' : 'dim';
-    const id = 'cl' + (gi++);
-    const seg = `x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}"`;
+  const trail = (ax, ay, bx, by, kind) => {
+    const id = 'kt' + (gi++);
+    const L = Math.hypot(bx - ax, by - ay), ux = (bx - ax) / L, uy = (by - ay) / L, nx = -uy, ny = ux;
+    const bend = L * .07 * (gi % 2 ? 1 : -1);
+    const cx = (ax + bx) / 2 + nx * bend, cy = (ay + by) / 2 + ny * bend;
+    const Q = t => [(1 - t) * (1 - t) * ax + 2 * (1 - t) * t * cx + t * t * bx, (1 - t) * (1 - t) * ay + 2 * (1 - t) * t * cy + t * t * by];
+    const D = t => { const dx = 2 * (1 - t) * (cx - ax) + 2 * t * (bx - cx), dy = 2 * (1 - t) * (cy - ay) + 2 * t * (by - cy), l = Math.hypot(dx, dy); return [-dy / l, dx / l]; };
+    const t0 = kind === 'dim' ? .08 : .05, t1 = kind === 'dim' ? .92 : .965;
+    const W = kind === 'lit' ? 11 : kind === 'next' ? 7.5 : 0;
+    const wid = t => W * Math.pow(1 - t, 1.4) + (kind === 'lit' ? .9 : .5);
+    const ribbon = (k) => {
+      const Ls = [], Rs = [];
+      for (let s = 0; s <= 24; s++) {
+        const t = t0 + (t1 - t0) * s / 24, q = Q(t), n = D(t), w = wid(t) * k / 2;
+        Ls.push(f(q[0] + n[0] * w) + ' ' + f(q[1] + n[1] * w)); Rs.unshift(f(q[0] - n[0] * w) + ' ' + f(q[1] - n[1] * w));
+      }
+      return 'M' + Ls.join('L') + 'L' + Rs.join('L') + 'Z';
+    };
+    const p0 = Q(t0), p1 = Q(t1);
+    const gseg = `gradientUnits="userSpaceOnUse" x1="${f(p0[0])}" y1="${f(p0[1])}" x2="${f(p1[0])}" y2="${f(p1[1])}"`;
+    const curve = `M${f(p0[0])} ${f(p0[1])}Q${f(cx)} ${f(cy)} ${f(p1[0])} ${f(p1[1])}`;
     if (kind === 'lit') {
-      d += `<linearGradient id="${id}" gradientUnits="userSpaceOnUse" ${seg}><stop offset="0" stop-color="#fff1d6" stop-opacity=".95"/><stop offset=".5" stop-color="#f3d9a6" stop-opacity=".5"/><stop offset="1" stop-color="#fff1d6" stop-opacity=".95"/></linearGradient>`;
-      d += `<line ${seg} stroke="#f0cf8f" stroke-opacity=".10" stroke-width="9" stroke-linecap="round"/>`;
-      d += `<line ${seg} stroke="#f0cf8f" stroke-opacity=".16" stroke-width="3.5" stroke-linecap="round"/>`;
-      d += `<line ${seg} stroke="url(#${id})" stroke-width="1.4" stroke-linecap="round"/>`;
-      d += `<line class="flow" ${seg} stroke="#fffaf0" stroke-width="2" stroke-linecap="round" stroke-dasharray="0.1 34" style="animation-delay:-${(gi * .37).toFixed(2)}s"/>`;
+      defs += `<linearGradient id="${id}" ${gseg}><stop offset="0" stop-color="#f2c888" stop-opacity=".05"/><stop offset=".45" stop-color="#f6d6a0" stop-opacity=".32"/><stop offset=".85" stop-color="#fff0d4" stop-opacity=".85"/><stop offset="1" stop-color="#fff" stop-opacity="1"/></linearGradient>`;
+      defs += `<linearGradient id="${id}g" ${gseg}><stop offset="0" stop-color="#9dbdf0" stop-opacity="0"/><stop offset=".6" stop-color="#cfe0ff" stop-opacity=".1"/><stop offset="1" stop-color="#fff2d6" stop-opacity=".22"/></linearGradient>`;
+      trails += `<path d="${ribbon(3.2)}" fill="url(#${id}g)"/>`;           // névoa larga
+      trails += `<path d="${ribbon(1)}" fill="url(#${id})"/>`;              // corpo da cauda
+      trails += `<path d="${curve}" fill="none" stroke="url(#${id})" stroke-width=".9"/>`; // fio
+      trails += `<path class="comet" d="${curve}" pathLength="100" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="1.2 98.8" style="animation-delay:-${(gi * .9).toFixed(1)}s"/>`;
     } else if (kind === 'next') {
-      d += `<linearGradient id="${id}" gradientUnits="userSpaceOnUse" ${seg}><stop offset="0" stop-color="#fff1d6" stop-opacity=".8"/><stop offset=".6" stop-color="#c9dcf6" stop-opacity=".32"/><stop offset="1" stop-color="#c9dcf6" stop-opacity=".55"/></linearGradient>`;
-      d += `<line ${seg} stroke="#bcd3f2" stroke-opacity=".07" stroke-width="6" stroke-linecap="round"/>`;
-      d += `<line ${seg} stroke="url(#${id})" stroke-width="1.1" stroke-linecap="round"/>`;
-      d += `<line class="flow slow" ${seg} stroke="#e8f1ff" stroke-opacity=".7" stroke-width="1.6" stroke-linecap="round" stroke-dasharray="0.1 46" style="animation-delay:-${(gi * .53).toFixed(2)}s"/>`;
-    } else {
-      // ainda fora de alcance: trilha de poeira (pontinhos)
-      d += `<line ${seg} stroke="#a9bdd6" stroke-opacity=".38" stroke-width="1.6" stroke-linecap="round" stroke-dasharray="0.1 7"/>`;
+      defs += `<linearGradient id="${id}" ${gseg}><stop offset="0" stop-color="#f2c888" stop-opacity=".04"/><stop offset=".5" stop-color="#c8dbf6" stop-opacity=".26"/><stop offset="1" stop-color="#e6f0ff" stop-opacity=".8"/></linearGradient>`;
+      trails += `<path d="${ribbon(1)}" fill="url(#${id})"/>`;
+      trails += `<path class="comet slow" d="${curve}" pathLength="100" fill="none" stroke="#e6f0ff" stroke-opacity=".75" stroke-width="1.6" stroke-linecap="round" stroke-dasharray="1 99" style="animation-delay:-${(gi * 1.3).toFixed(1)}s"/>`;
     }
+    // poeira estelar em volta do rastro (nas bloqueadas, é só ela)
+    const n = kind === 'lit' ? 34 : kind === 'next' ? 22 : 16;
+    for (let k = 0; k < n; k++) {
+      const t = t0 + (t1 - t0) * (kind === 'dim' ? k / (n - 1) : Math.pow(rnd(), .8));
+      const q = Q(t), nn = D(t), spread = kind === 'dim' ? 2.5 : wid(t) * 1.6 + 3;
+      const o = (rnd() - .5) * 2 * spread, rr = kind === 'dim' ? .7 + rnd() * .5 : .4 + rnd() * (kind === 'lit' ? 1.3 : .9);
+      const op = kind === 'dim' ? .28 + rnd() * .2 : (kind === 'lit' ? .35 : .25) + rnd() * .5 * (1 - Math.abs(o) / (spread + .01));
+      const col = kind === 'lit' ? (rnd() < .5 ? '#fff4dc' : '#dbe8ff') : '#d6e4f7';
+      dust += `<circle class="tw" cx="${f(q[0] + nn[0] * o)}" cy="${f(q[1] + nn[1] * o)}" r="${rr.toFixed(2)}" fill="${col}" opacity="${op.toFixed(2)}" style="animation-delay:-${(rnd() * 4).toFixed(2)}s;animation-duration:${(2.4 + rnd() * 2.6).toFixed(2)}s"/>`;
+    }
+  };
+  P.forEach((p, i) => p[5].forEach(j => {
+    const a = P[j];
+    const kind = lit(st(j)) && lit(st(i)) ? 'lit' : lit(st(j)) && st(i) === 'avail' ? 'next' : 'dim';
+    trail(CX + a[3], CY + a[4], CX + p[3], CY + p[4], kind);
   }));
 
   // estrelas
-  const arc = (rr, a0, a1) => {
-    const p0 = [Math.cos(a0) * rr, Math.sin(a0) * rr], p1 = [Math.cos(a1) * rr, Math.sin(a1) * rr];
-    return `M${p0[0].toFixed(2)} ${p0[1].toFixed(2)}A${rr} ${rr} 0 0 1 ${p1[0].toFixed(2)} ${p1[1].toFixed(2)}`;
-  };
-  const spikes = (len, len2, grad, delay) =>
-    `<g class="spk" style="animation-delay:-${delay}s"><ellipse rx="${len}" ry="1.1" fill="url(#${grad})"/><ellipse rx="1.1" ry="${len}" fill="url(#${grad})"/>` +
-    `<ellipse rx="${len2}" ry=".6" fill="url(#${grad})" transform="rotate(45)"/><ellipse rx="${len2}" ry=".6" fill="url(#${grad})" transform="rotate(-45)"/></g>`;
+  const ray = (len, th, rot, grad) => `<rect x="${-len}" y="${-th / 2}" width="${2 * len}" height="${th}" rx="${th / 2}" fill="url(#${grad})" transform="rotate(${rot})"/>`;
+  const arc = (rr, a0, a1) => `M${f(Math.cos(a0) * rr)} ${f(Math.sin(a0) * rr)}A${rr} ${rr} 0 0 1 ${f(Math.cos(a1) * rr)} ${f(Math.sin(a1) * rr)}`;
   P.forEach((p, i) => {
-    const x = CX + p[3], y = CY + p[4], s = st(i);
+    const x = CX + p[3], y = CY + p[4], s = st(i), dl = (i * .83 % 4).toFixed(2);
     let g = `<g transform="translate(${x} ${y})">`;
-    if (i === SEL) g += `<circle r="60" fill="url(#cHaloSel)"/>`;
+    if (i === SEL) g += `<circle r="70" fill="url(#kSel)"/>`;
     if (lit(s)) {
-      const big = s === 'own' ? 1 : .8;
-      g += `<circle class="brth" r="${38 * big}" fill="url(#cHaloOwn)" style="animation-delay:-${(i * .7).toFixed(1)}s"/>`;
-      g += spikes(34 * big, 13 * big, 'cSpk', (i * .9).toFixed(1));
-      g += `<circle r="7.5" fill="url(#cCoreOwn)"/><circle r="2.4" fill="#fff"/>`;
+      const k = s === 'own' ? 1 : .82;
+      g += `<circle r="${74 * k}" fill="url(#kBloom)"/>`;
+      g += `<circle class="brth" r="${30 * k}" fill="url(#kWarm)" style="animation-delay:-${dl}s"/>`;
+      g += `<g class="spk" style="animation-delay:-${dl}s">${ray(58 * k, 2, 0, 'kRay')}${ray(46 * k, 2, 90, 'kRay')}${ray(20 * k, 1.3, 45, 'kRayW')}${ray(20 * k, 1.3, -45, 'kRayW')}</g>`;
+      g += `<g class="spk2" style="animation-delay:-${dl}s">${ray(30 * k, 1, 22, 'kRayW')}${ray(30 * k, 1, -68, 'kRayW')}</g>`;
+      g += `<circle r="${8 * k}" fill="url(#kCore)"/><circle r="2.6" fill="#fff"/>`;
     } else if (s === 'avail') {
-      g += `<circle r="26" fill="url(#cHaloAv)"/>`;
-      g += spikes(17, 7, 'cSpkAv', (i * .9).toFixed(1));
-      g += `<circle r="5" fill="url(#cCoreAv)"/><circle r="1.8" fill="#fff"/>`;
-      g += `<g class="spin"><circle r="12.5" fill="none" stroke="#d8e6ff" stroke-opacity=".55" stroke-width="1" stroke-dasharray="1.5 4.5"/></g>`;
+      g += `<circle r="44" fill="url(#kBloom)" opacity=".8"/>`;
+      g += `<circle class="brth" r="16" fill="url(#kCool)" style="animation-delay:-${dl}s"/>`;
+      g += `<g class="spk" style="animation-delay:-${dl}s">${ray(26, 1.4, 0, 'kRay')}${ray(22, 1.4, 90, 'kRay')}</g>`;
+      g += `<circle r="4.2" fill="url(#kCore)"/><circle r="1.7" fill="#fff"/>`;
+      g += `<g class="spin"><circle r="13" fill="none" stroke="#dbe8ff" stroke-opacity=".5" stroke-width=".9" stroke-dasharray="1.2 4.6"/></g>`;
     } else {
-      g += `<circle r="7" fill="none" stroke="#9fb3cc" stroke-opacity=".22" stroke-width="1"/><circle r="2.6" fill="#a9bbd2" fill-opacity=".55"/>`;
+      g += `<circle r="14" fill="url(#kBloom)" opacity=".45"/>`;
+      g += `<g class="tw2" style="animation-delay:-${dl}s">${ray(8, .8, 0, 'kRay')}${ray(8, .8, 90, 'kRay')}</g><circle r="1.9" fill="#c4d3e6" opacity=".75"/>`;
     }
-    // graus: anel em segmentos em volta da estrela
+    // graus: anel em segmentos em volta
     if (p[2] > 1) {
-      const R = lit(s) ? 17 : 13, n = p[2], gap = .32, step = Math.PI * 2 / n;
-      for (let k = 0; k < n; k++) {
-        const a0 = -Math.PI / 2 + k * step + gap / 2, a1 = a0 + step - gap;
-        const on = k < p[1];
-        g += `<path d="${arc(R, a0, a1)}" fill="none" stroke="${on ? '#f6dfae' : '#c9d6e6'}" stroke-opacity="${on ? .95 : .45}" stroke-width="${on ? 2 : 1.4}" stroke-linecap="round"/>`;
+      const R = lit(s) ? 17 : 13, n = p[2], gap = .34, step = Math.PI * 2 / n;
+      for (let kk = 0; kk < n; kk++) {
+        const a0 = -Math.PI / 2 + kk * step + gap / 2, a1 = a0 + step - gap, on = kk < p[1];
+        g += `<path d="${arc(R, a0, a1)}" fill="none" stroke="${on ? '#ffe7b8' : '#c9d6e6'}" stroke-opacity="${on ? .95 : .4}" stroke-width="${on ? 1.8 : 1.2}" stroke-linecap="round"/>`;
       }
     }
     if (i === SEL) {
-      g += `<g class="spin slow"><circle r="24" fill="none" stroke="#e8d3a2" stroke-opacity=".85" stroke-width="1"/>` +
-        [0, 90, 180, 270].map(a => `<path d="M0 -28 L0 -35" stroke="#e8d3a2" stroke-width="1.4" transform="rotate(${a})"/>`).join('') +
-        `<path d="M0 -38 L3.2 -34.5 L0 -31 L-3.2 -34.5 Z" fill="#e8d3a2"/></g><circle r="31" fill="none" stroke="#e8d3a2" stroke-opacity=".18"/>`;
+      g += `<g class="spin slow"><circle r="25" fill="none" stroke="#e8d3a2" stroke-opacity=".8" stroke-width="1" stroke-dasharray="26 13.3"/>` +
+        `<path d="M0 -36 L3.2 -32.5 L0 -29 L-3.2 -32.5 Z" fill="#e8d3a2"/><path d="M0 36 L3.2 32.5 L0 29 L-3.2 32.5 Z" fill="#e8d3a2" opacity=".6"/></g>`;
     }
-    d += g + '</g>';
+    stars += g + '</g>';
   });
-  const cons = mk('under cons'); cons.innerHTML = d;
-  const L = document.querySelector('.L');
-  L.insertBefore(cons, L.firstChild);
+
+  const cons = mk('under cons');
+  cons.innerHTML = `<defs>${defs}</defs><g class="add">${trails}</g><g class="add">${dust}</g><g class="add">${stars}</g>`;
+  const Lr = document.querySelector('.L');
+  Lr.insertBefore(cons, Lr.firstChild);
 
   // rótulos
   const lab = document.createElement('div');
@@ -138,5 +159,5 @@
     const s = st(i), rk = p[2] > 1 ? ` <i>${p[1]}/${p[2]}</i>` : '';
     return `<span class="pl ${s}${i === SEL ? ' on' : ''}" style="left:${CX + p[3]}px;top:${CY + p[4]}px">${p[0]}${rk}</span>`;
   }).join('');
-  L.appendChild(lab);
+  Lr.appendChild(lab);
 })();

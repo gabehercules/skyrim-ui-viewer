@@ -1,22 +1,26 @@
-/* Versão C: animações da constelação (estrelas cintilam, halos respiram, partículas correm nas hastes) */
+/* Versão C: luz da constelação. mix-blend-mode:screen faz brilho somar com o céu (como luz de verdade). */
 .cons{z-index:0;pointer-events:none}
-.cons .spk{animation:c5twk 4.2s ease-in-out infinite;transform-origin:0 0}
-.cons .brth{animation:c5brth 5s ease-in-out infinite}
-.cons .spin{animation:c5spin 16s linear infinite;transform-origin:0 0}
-.cons .spin.slow{animation-duration:30s}
-.cons .flow{animation:c5flow 2.6s linear infinite}
-.cons .flow.slow{animation-duration:4.4s}
-@keyframes c5twk{0%,100%{opacity:.6;transform:scale(.86) rotate(0deg)}50%{opacity:1;transform:scale(1.06) rotate(4deg)}}
-@keyframes c5brth{0%,100%{opacity:.75}50%{opacity:1}}
-@keyframes c5spin{to{transform:rotate(360deg)}}
-@keyframes c5flow{to{stroke-dashoffset:-34}}
-.cons .flow.slow{animation-name:c5flow2}
-@keyframes c5flow2{to{stroke-dashoffset:-46}}
+.cons .add{mix-blend-mode:screen}
+.cons .spk{animation:k5twk 3.8s ease-in-out infinite;transform-origin:0 0}
+.cons .spk2{animation:k5twk2 5.2s ease-in-out infinite;transform-origin:0 0}
+.cons .tw2{animation:k5tw 3.2s ease-in-out infinite}
+.cons .brth{animation:k5brth 4.6s ease-in-out infinite}
+.cons .tw{animation:k5tw 3.4s ease-in-out infinite}
+.cons .spin{animation:k5spin 16s linear infinite;transform-origin:0 0}
+.cons .spin.slow{animation-duration:28s}
+.cons .comet{animation:k5comet 3.2s cubic-bezier(.45,.05,.55,.95) infinite}
+.cons .comet.slow{animation-duration:5s}
+@keyframes k5twk{0%,100%{opacity:.7;transform:scale(.88)}45%{opacity:1;transform:scale(1.08)}60%{opacity:.85;transform:scale(1)}}
+@keyframes k5twk2{0%,100%{opacity:.25;transform:rotate(-6deg)}50%{opacity:.8;transform:rotate(6deg)}}
+@keyframes k5brth{0%,100%{opacity:.78}50%{opacity:1}}
+@keyframes k5tw{0%,100%{opacity:.25}50%{opacity:1}}
+@keyframes k5spin{to{transform:rotate(360deg)}}
+@keyframes k5comet{from{stroke-dashoffset:101}to{stroke-dashoffset:0}}
 
 /* rótulos: tidos em marfim quente, disponíveis em prata, bloqueados apagados */
-.plabels.c5 .pl{transform:translate(-50%,-44px);font-size:12px;letter-spacing:.18em;text-shadow:0 1px 4px #000,0 0 12px rgba(0,0,0,.9)}
+.plabels.c5 .pl{transform:translate(-50%,-46px);font-size:12px;letter-spacing:.18em;text-shadow:0 1px 4px #000,0 0 12px rgba(0,0,0,.9)}
 .plabels.c5 .pl.own,.plabels.c5 .pl.part{color:#f3dfb4}
 .plabels.c5 .pl.avail{color:#d6e2f2}
 .plabels.c5 .pl.lock{color:#7f8c9c}
-.plabels.c5 .pl.on{color:#fff;font-size:13.5px;transform:translate(-50%,-54px)}
+.plabels.c5 .pl.on{color:#fff;font-size:13.5px;transform:translate(-50%,-58px)}
 .plabels.c5 .pl i{color:inherit;opacity:.7}
