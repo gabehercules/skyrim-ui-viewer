@@ -15,8 +15,8 @@ window.CURSORS = {
   b: {
     name: 'B · Seta branca', tag: 'o do Prisma (cursor.png)',
     vb: '0 0 21 27', w: 21, h: 27, hot: [1, 1],
-    svg: '<path d="M1.5 1.5 L1.5 22 L6.3 17.4 L10 25.5 L13.2 24.1 L9.6 16.2 L16.2 16.2 Z" fill="#fff" stroke="#000" stroke-width="1.3" stroke-linejoin="round"/>',
-    note: 'A setinha do sistema que o Prisma desenha nas nossas telas com foco. Neutra, sem cara de Skyrim.'
+    svg: '<path d="M2.2 2.2 L2.2 24.2 L8.6 18.2 L18.6 18.2 Z" fill="#fff" stroke="#000" stroke-width="1.6" stroke-linejoin="miter"/>',
+    note: 'A ponta de seta sem haste que o Prisma desenha nas nossas telas com foco (vem pronta com o Prisma). Neutra, sem cara de Skyrim.'
   },
   c: {
     name: 'D · Lâmina', tag: 'novo',
