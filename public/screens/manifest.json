@@ -604,6 +604,13 @@
           "file": "02-cursor-contexto.html",
           "variant": "Em uso: original, A, B e D",
           "description": "Cada opção sobre o céu de Habilidades, a lista do Diário e o mapa. Em Interagir, o seu mouse vira o cursor da linha."
+        },
+        {
+          "topic": "Constelação",
+          "set": "cursores",
+          "file": "estrelas-rastros.html",
+          "variant": "Estrelas e rastros (A, B, C)",
+          "description": "Três tratamentos para estrelas e ligações: cometa, poeira estelar e veio de luz."
         }
       ]
     }
